@@ -626,6 +626,11 @@ html,body{overflow-x:clip;max-width:100%}
 }
 .marcas{gap:14px!important;margin-bottom:10px!important}.marcas button{height:52px!important;padding:4px 8px!important}.marcas button img{height:40px!important;max-width:120px!important}
 @media (max-width:760px){.marcas button{height:40px!important}.marcas button img{height:30px!important;max-width:96px!important}}
+.card .bmark{max-width:46%!important;height:30px!important}.card .bmark img{height:26px!important;max-width:100%!important;object-fit:contain;object-position:right center}
+.pt{flex-wrap:nowrap!important;white-space:nowrap}.pt span,.pt em{white-space:nowrap}
+.cbody .pcard,.pills em,.envio{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbody .prev{white-space:nowrap}.cbody .rating,.cbody .sold{white-space:nowrap;font-size:12px}
+@media (max-width:760px){.card .bmark img{height:22px!important}.pt{font-size:11px!important;gap:4px!important}.pt em{font-size:10px!important;padding:1px 4px!important}.cbody .price{font-size:18px!important}}
 </style>
 
 </head>
@@ -754,7 +759,7 @@ function priceHTML(p,big){
   if(!p.p) return `<div class="ask">Consultar precio</div>`;
   let h="";
   if(p.pp&&p.pp>p.p*1.03) h+=`<div class="prev">${fmt(p.pp)}<span class="off">${Math.round((1-p.p/p.pp)*100)}% OFF</span></div>`;
-  h+=`<div class="price">${fmt(Math.round(p.p*0.9))}</div><div class="pt"><span>con transferencia</span><em>10% OFF</em></div>`;
+  h+=`<div class="price">${fmt(Math.round(p.p*0.9))}</div><div class="pt"><span>Transferencia</span><em>10% OFF</em></div>`;
   h+=`<div class="pcard">${fmt(p.p)} con tarjeta</div><div class="pills"><em class="cuo">Cuotas con tarjeta</em></div><div class="envio">Envíos a todo el país</div>`;
   return h;
 }
