@@ -4,7 +4,7 @@ Corre solo en cada deploy (prebuild). Saca los productos marcados ELIMINAR en la
 Uso: python3 scripts/paginas_producto.py"""
 import json, os, re, unicodedata, html, urllib.request
 D = os.path.dirname(os.path.abspath(__file__)); PUB = os.path.join(D, '..', 'public'); OUT = os.path.join(PUB, 'p')
-SITE = 'https://tecnoshow.vercel.app'; WA = '5492614189999'
+SITE = 'https://tecnoshow.com.ar'; WA = '5492614189999'
 os.makedirs(OUT, exist_ok=True)
 cat = json.load(open(os.path.join(PUB, 'catalogo-ml.json')))
 ocultos = set()

@@ -26,6 +26,6 @@ with open(os.path.join(R, 'catalogo-meta.csv'), 'w', newline='', encoding='utf-8
         desc = (r.get('descripcion') or r['nombre']).strip()
         desc = re.sub(r'\s+\n', '\n', desc)[:4900]
         w.writerow([r['sku'], r['nombre'].strip()[:150], desc, 'in stock', 'new', f"{num(r['precio']):.2f} ARS",
-                    f"https://tecnoshow.vercel.app/#{r['sku']}", imgs[0], ','.join(imgs[1:10]),
+                    f"https://tecnoshow.com.ar/#{r['sku']}", imgs[0], ','.join(imgs[1:10]),
                     (r.get('marca') or 'TecnoShow').strip()[:100], r.get('categoria', '')])
 print(len(ok), 'productos en catalogo-meta.csv')
