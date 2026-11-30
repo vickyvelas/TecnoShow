@@ -903,5 +903,195 @@
 "sku": "MLA1606312666",
 "video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/0e84c0a7-7c17-40b9-921f-065dd9b3d1f7/NotzSk.m3u8",
 "th": "https://http2.mlstatic.com/D_NQ_NP_759546-MLA109313638210_042026-B.jpg"
+},
+{
+"sku": "MLA2007201920",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/91faed6f-411b-4063-885b-2abe275c5b20/B0SadL.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_822146-MLA116642454908_092026-B.jpg"
+},
+{
+"sku": "MLA1913263454",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/92349064-2dc2-41c7-8f22-8af2916ea5ca/k1YAsp.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_850381-MLA110127378677_042026-B.jpg"
+},
+{
+"sku": "MLA1913263454",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/93d650a9-c4aa-444a-bc91-44212f99cdc1/wpiEwv.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_711197-MLA110127610891_042026-B.jpg"
+},
+{
+"sku": "MLA1392691543",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/cd14e7b2-46e3-42ed-80fb-0f2bf4b5c9ed/fPhERM.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_850479-MLA110127669903_042026-B.jpg"
+},
+{
+"sku": "MLA818052808",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/8a398d3e-16d4-4286-85b9-f203d3f44a59/W2fUOC.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_606321-MLA110128054491_042026-B.jpg"
+},
+{
+"sku": "MLA1540046436",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/d5c3bc1b-bbe7-4e68-b84c-dcc9c8ecda91/WkmpNJ.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_680160-MLA110127988327_042026-B.jpg"
+},
+{
+"sku": "MLA3158544622",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/ff99ecfa-3a22-434b-9a33-0420a6a83fe2/q3B41k.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_862587-MLA109275551070_042026-B.jpg"
+},
+{
+"sku": "MLA3153261582",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/a554f65c-9dde-4c13-86fd-eef1fd094ee5/w0hIhU.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_874565-MLA109275409104_042026-B.jpg"
+},
+{
+"sku": "MLA2060360694",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/a9bd6dd6-a319-426d-8eb0-e48a1244917b/ONfIP8.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_664963-MLA110125811045_042026-B.jpg"
+},
+{
+"sku": "MLA1163454148",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/1f45d0c7-3900-4a6e-b16a-891b1084d29a/S4BKFE.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_916467-MLA110125576131_042026-B.jpg"
+},
+{
+"sku": "MLA1876099402",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/3b08a5b9-c1a1-459a-a5f3-88ad0a429599/XRAoPE.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_799294-MLA119080491008_112026-B.jpg"
+},
+{
+"sku": "MLA1655076982",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/4ef790b7-a8a9-4b68-aaf3-c9e192554266/xUO6as.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_981206-MLA119342431206_112026-B.jpg"
+},
+{
+"sku": "MLA1368820723",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/6ad077de-7c00-4953-8115-9b7ef25f469d/OoMNSt.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_614523-MLA118988997582_112026-B.jpg"
+},
+{
+"sku": "MLA1380518709",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/0d5bd47c-e253-44b9-8c36-3d944fcd7d50/Y9seVr.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_896125-MLA109272942060_042026-B.jpg"
+},
+{
+"sku": "MLA1380518709",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/48b97395-ac3e-4301-a41c-0e7e2ec8069b/q6TyE9.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_952916-MLA119289826696_112026-B.jpg"
+},
+{
+"sku": "MLA896397039",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/8952a6d3-5683-4142-a9d6-53c790ffb4dc/ifaqFY.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_631335-MLA109273974208_042026-B.jpg"
+},
+{
+"sku": "MLA907129173",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/ae14e83a-ad70-4647-a565-7d1573f1af21/0Wse3O.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_688744-MLA115453852264_082026-B.jpg"
+},
+{
+"sku": "MLA882064189",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/6d5014a6-a08a-4740-936d-afd7bbd087f4/GBkBTQ.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_846729-MLA117170590748_102026-B.jpg"
+},
+{
+"sku": "MLA833882337",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/5edb7ff8-6e8e-467e-86fe-cade6807cefd/weVI0E.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_622918-MLA119338324030_112026-B.jpg"
+},
+{
+"sku": "MLA833882337",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/be95f081-c483-466f-b7b8-b6da9a882ea6/4aKQD7.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_689302-MLA115838530514_092026-B.jpg"
+},
+{
+"sku": "MLA1737735459",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/63a5b783-882f-43dc-8f44-5cc3fa97e246/7NyM5t.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_923294-MLA109272260688_042026-B.jpg"
+},
+{
+"sku": "MLA1737699813",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/024d69ce-dbea-4a2c-ad42-b552dbdffc53/CkaldL.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_847187-MLA116783542196_092026-B.jpg"
+},
+{
+"sku": "MLA1695003492",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/ec8d76ef-b3c4-4143-88a1-a25949cd3e9b/M8BgO0.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_936798-MLA120421579057_102026-B.jpg"
+},
+{
+"sku": "MLA728671035",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/0fdec53d-7d87-4c3c-8495-0e6ed1bcf69c/rNN9hc.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_634225-MLA110123131735_042026-B.jpg"
+},
+{
+"sku": "MLA2705182874",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/eae1cd34-4c92-482e-8cfc-42880eb2072b/MaXKhf.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_665143-MLA109269852424_042026-B.jpg"
+},
+{
+"sku": "MLA2964418550",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/621d20cd-f960-4e4f-92d3-97af29e64770/4owHtD.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_787184-MLA109269043668_042026-B.jpg"
+},
+{
+"sku": "MLA3153569040",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/5cd64197-ae82-42c3-a5ee-d12377d6e864/bCONRH.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_631025-MLA120842902577_112026-B.jpg"
+},
+{
+"sku": "MLA3153279498",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/b2bdb61c-ccca-4795-918e-0adc254cd37f/1fQIkV.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_854487-MLA119742050729_102026-B.jpg"
+},
+{
+"sku": "MLA3153279498",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/71ae7af4-5397-4cc7-8d4f-d6b0e7ad5fb6/TIAf2r.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_928417-MLA110080339541_042026-B.jpg"
+},
+{
+"sku": "MLA1731070699",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/816ba330-fd3a-4b04-b7ae-4e74ce4c6fb9/bFO32T.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_805846-MLA110076929071_042026-B.jpg"
+},
+{
+"sku": "MLA3132345360",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/52afe888-ff09-4262-9c11-e2ee579e3fae/epiqXE.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_816110-MLA120890734143_112026-B.jpg"
+},
+{
+"sku": "MLA3132087842",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/2aaa8338-2127-485f-aefb-659281b9a7c5/GTlIEL.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_683185-MLA109090102016_042026-B.jpg"
+},
+{
+"sku": "MLA1730997671",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/66d2fc13-d7f4-40f9-aa5f-83492d6b46d9/Etp2fY.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_668628-MLA109089866696_042026-B.jpg"
+},
+{
+"sku": "MLA2016962360",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/321bd39e-c5ea-4a0e-b92b-555fc3a8c4fe/NPq9Sa.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_949952-MLA118753734206_102026-B.jpg"
+},
+{
+"sku": "MLA3131296348",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/1d245f54-7c58-4346-b347-52c25d416521/oajpFh.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_940173-MLA109086554612_042026-B.jpg"
+},
+{
+"sku": "MLA1729402383",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/1f230a41-75d4-4b74-b6ba-b7bcc53e2bd4/zOujvi.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_831182-MLA121060292837_112026-B.jpg"
+},
+{
+"sku": "MLA3127730672",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/5ab82512-5ff0-4f79-95f9-f060c29eed96/9zkf2M.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_708000-MLA120327479277_102026-B.jpg"
+},
+{
+"sku": "MLA1729509867",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/ea9bad9a-cb2e-495e-8fc8-25f0c756c762/m6p4vx.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_632723-MLA120964263559_112026-B.jpg"
 }
 ]
