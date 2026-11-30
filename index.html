@@ -1203,6 +1203,8 @@ function aItem(f,i){
   if(o.of&&!o.pp&&o.p)o.pp=Math.round(o.p/0.8);
   o.c=categoria(g("categoria"),g("subcategoria"),t);
   let sc=g("subcategoria");if(sc.includes(" - "))sc=sc.split(" - ").pop().trim();o.sc=sc?sc.charAt(0).toUpperCase()+sc.slice(1):o.c;
+  // morsas y accesorios para colgar luces
+  if(!/bater|micr[oó]f|drum/i.test(o.t)&&(/\bmor[sz]a|\bclam[oó]\b|\bomega\b|cable de seguridad/i.test(o.t)||(/\bclamp/i.test(o.t)&&/ilumin|efecto|cabezal|acero|gancho/i.test(o.t)))){o.c="Iluminación";o.sc="Morsas"}
   // todas las fichas (audio, video, red, telefonía, eléctricas) juntas en una sola sección
   if(/conector|telefon|ficha/i.test(o.sc)||/^(pack\s+\d+\s+)?fichas?\b/i.test(o.t)||/^conector/i.test(o.t)){o.c="Cables y conectores";o.sc="Fichas y conectores"}
   if(g("marca"))o.b=g("marca");
