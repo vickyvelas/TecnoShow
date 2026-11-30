@@ -1203,6 +1203,8 @@ function aItem(f,i){
   if(o.of&&!o.pp&&o.p)o.pp=Math.round(o.p/0.8);
   o.c=categoria(g("categoria"),g("subcategoria"),t);
   let sc=g("subcategoria");if(sc.includes(" - "))sc=sc.split(" - ").pop().trim();o.sc=sc?sc.charAt(0).toUpperCase()+sc.slice(1):o.c;
+  // todas las fichas (audio, video, red, telefonía, eléctricas) juntas en una sola sección
+  if(/conector|telefon|ficha/i.test(o.sc)||/^(pack\s+\d+\s+)?fichas?\b/i.test(o.t)||/^conector/i.test(o.t)){o.c="Cables y conectores";o.sc="Fichas y conectores"}
   if(g("marca"))o.b=g("marca");
   o.ph=g("imagenes").split(/[\s,]+/).filter(x=>/^https?:\/\//.test(x)).map(foto).slice(0,6);
   if(g("descripcion"))o.d=g("descripcion");
