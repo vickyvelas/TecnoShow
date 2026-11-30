@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="TecnoShow Mendoza: venta de audio profesional, iluminación, DJ, micrófonos, máquinas de humo y pantallas LED. Salta 1577, Ciudad de Mendoza. 40 años de experiencia. 10% OFF por transferencia.">
@@ -633,6 +634,41 @@ html,body{overflow-x:clip;max-width:100%}
 @media (max-width:760px){.card .bmark img{height:22px!important}.pt{font-size:11px!important;gap:4px!important}.pt em{font-size:10px!important;padding:1px 4px!important}.cbody .price{font-size:18px!important}}
 .card .bmark{top:4px!important;right:4px!important;justify-content:flex-end}
 .cats .wrap:hover .cat-it:not(:hover) .mega{display:none!important}
+
+/* ===== modo oscuro ===== */
+:root[data-theme="dark"]{--bg:#0d0c17;--surface:#17162a;--surface-2:#1e1c33;--tint:#1c1934;--fg:#ecebf5;--muted:#a3a1b8;--line:#2c2a44;--night:#ecebf5;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0c17;--surface:#17162a;--surface-2:#1e1c33;--tint:#1c1934;--fg:#ecebf5;--muted:#a3a1b8;--line:#2c2a44;--night:#ecebf5;color-scheme:dark}}
+:root[data-theme="dark"] body{background:var(--bg);color:var(--fg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:var(--bg);color:var(--fg)}}
+:root[data-theme="dark"] .top,:root[data-theme="dark"] header.top{background:var(--surface)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .top,:root:not([data-theme="light"]) header.top{background:var(--surface)!important}}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .segs button,:root[data-theme="dark"] .fact,:root[data-theme="dark"] .pcard-c,:root[data-theme="dark"] .paybox,:root[data-theme="dark"] .po,:root[data-theme="dark"] .vermas,:root[data-theme="dark"] .dest .vermas,:root[data-theme="dark"] .chips button,:root[data-theme="dark"] .side,:root[data-theme="dark"] .fgroup,:root[data-theme="dark"] .sort,:root[data-theme="dark"] .facets,:root[data-theme="dark"] .drawer,:root[data-theme="dark"] .ip,:root[data-theme="dark"] .rp-info,:root[data-theme="dark"] .reelv-info,:root[data-theme="dark"] .filters,:root[data-theme="dark"] .pager button,:root[data-theme="dark"] .pager a{background:var(--surface)!important;color:var(--fg)!important;border-color:var(--line)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .segs button,:root:not([data-theme="light"]) .fact,:root:not([data-theme="light"]) .pcard-c,:root:not([data-theme="light"]) .paybox,:root:not([data-theme="light"]) .po,:root:not([data-theme="light"]) .vermas,:root:not([data-theme="light"]) .dest .vermas,:root:not([data-theme="light"]) .chips button,:root:not([data-theme="light"]) .side,:root:not([data-theme="light"]) .fgroup,:root:not([data-theme="light"]) .sort,:root:not([data-theme="light"]) .facets,:root:not([data-theme="light"]) .drawer,:root:not([data-theme="light"]) .ip,:root:not([data-theme="light"]) .rp-info,:root:not([data-theme="light"]) .reelv-info,:root:not([data-theme="light"]) .filters,:root:not([data-theme="light"]) .pager button,:root:not([data-theme="light"]) .pager a{background:var(--surface)!important;color:var(--fg)!important;border-color:var(--line)!important}}
+:root[data-theme="dark"] .po.best{background:#12261b!important}.po.best .pbig{color:#fff!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .po.best{background:#12261b!important}.po.best .pbig{color:#fff!important}}
+:root[data-theme="dark"] .strip,:root[data-theme="dark"] .strip.conhero{background:var(--tint)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .strip,:root:not([data-theme="light"]) .strip.conhero{background:var(--tint)!important}}
+:root[data-theme="dark"] .search{background:var(--surface-2)!important;border-color:var(--line)!important}.search input{color:var(--fg)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .search{background:var(--surface-2)!important;border-color:var(--line)!important}.search input{color:var(--fg)!important}}
+:root[data-theme="dark"] select,:root[data-theme="dark"] input{background:var(--surface-2);color:var(--fg);border-color:var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) select,:root:not([data-theme="light"]) input{background:var(--surface-2);color:var(--fg);border-color:var(--line)}}
+:root[data-theme="dark"] .cbody .price,:root[data-theme="dark"] .ip-pr span,:root[data-theme="dark"] .pv h1,:root[data-theme="dark"] .side h2,:root[data-theme="dark"] .todos,:root[data-theme="dark"] .dest h2{color:var(--fg)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cbody .price,:root:not([data-theme="light"]) .ip-pr span,:root:not([data-theme="light"]) .pv h1,:root:not([data-theme="light"]) .side h2,:root:not([data-theme="light"]) .todos,:root:not([data-theme="light"]) .dest h2{color:var(--fg)!important}}
+:root[data-theme="dark"] .pt em,:root[data-theme="dark"] .pills em{background:#143a24!important;color:#7be39e!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pt em,:root:not([data-theme="light"]) .pills em{background:#143a24!important;color:#7be39e!important}}
+:root[data-theme="dark"] .thumb,:root[data-theme="dark"] .gmain,:root[data-theme="dark"] .ip-main,:root[data-theme="dark"] .gthumbs button,:root[data-theme="dark"] .ip-th img{background:#fff!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .thumb,:root:not([data-theme="light"]) .gmain,:root:not([data-theme="light"]) .ip-main,:root:not([data-theme="light"]) .gthumbs button,:root:not([data-theme="light"]) .ip-th img{background:#fff!important}}
+:root[data-theme="dark"] .bmark img,:root[data-theme="dark"] .marcas button img,:root[data-theme="dark"] .bmark.st img{background:#fff;border-radius:6px;padding:2px 5px;filter:none!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bmark img,:root:not([data-theme="light"]) .marcas button img,:root:not([data-theme="light"]) .bmark.st img{background:#fff;border-radius:6px;padding:2px 5px;filter:none!important}}
+:root[data-theme="dark"] .marcas button img{padding:5px 10px;border-radius:8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .marcas button img{padding:5px 10px;border-radius:8px}}
+:root[data-theme="dark"] .mega-in{background:#1b1a2b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mega-in{background:#1b1a2b}}
+:root[data-theme="dark"] .brand img{filter:brightness(0) invert(1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand img{filter:brightness(0) invert(1)}}
+:root[data-theme="dark"] .brand small{color:#a99cff!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand small{color:#a99cff!important}}
+.tema{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);font-size:17px;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center}
 </style>
 
 </head>
@@ -646,6 +682,7 @@ html,body{overflow-x:clip;max-width:100%}
       <button type="submit" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
     </form>
     <a class="reels-top" href="#reels" aria-label="Ver reels"><i></i>Reels</a>
+    <button class="tema" id="tema" aria-label="Cambiar modo claro / oscuro" title="Modo claro / oscuro">🌙</button>
     <a class="ig-top" href="https://www.instagram.com/tecnoshowarg/" target="_blank" rel="noopener" aria-label="Instagram de TecnoShow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a class="contact-top" href="https://wa.me/5492614189999" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>
@@ -1364,5 +1401,10 @@ window.abrirIntro=function(){var d=document.getElementById("intro");if(!d)return
  if(!visto)setTimeout(window.abrirIntro,900);})();
 </script>
 <script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#cats button");if(b)setTimeout(function(){b.blur()},0)});</script>
+<script>(function(){var b=document.getElementById("tema");if(!b)return;
+function actual(){var t=document.documentElement.getAttribute("data-theme");if(t)return t;return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}
+function pinta(){b.textContent=actual()==="dark"?"☀️":"🌙"}pinta();
+b.onclick=function(){var n=actual()==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("tema",n)}catch(e){}pinta()};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",pinta)})();</script>
 </body>
 </html>
