@@ -1145,7 +1145,7 @@ function promosRow(){const l=PROMOS.map((x,i)=>[x,i]).filter(([x])=>promoProd(x)
 let pmi=-1;
 function abrirPromo(i){const n=PROMOS.length;if(!n)return;pmi=(i+n)%n;const x=PROMOS[pmi],p=promoProd(x);if(!p)return abrirPromo(pmi+1);
   document.querySelector(".reelv-box").classList.remove("h");soltar($("#rvF"));
-  $("#rvF").innerHTML=`<img class="promo-fl" src="${esc(x.img)}" alt="TecnoPromo ${esc(x.titulo)}">`;
+  $("#rvF").innerHTML=x.video?`<video class="promo-fl" src="${esc(x.video)}" poster="${esc(x.img)}" autoplay muted loop playsinline controlslist="nodownload" oncontextmenu="return false"></video>`:`<img class="promo-fl" src="${esc(x.img)}" alt="TecnoPromo ${esc(x.titulo)}">`;
   $("#rvI").innerHTML=infoProd(p,`<span class="ip-promo">⚡ TECNOPROMO</span>`).replace(/<em>[^<]*con transferencia<\/em>/,"<em>Precio especial TecnoPromo</em>").replace("Vi%20el%20video%20de%3A%20","Vi%20la%20TecnoPromo%20de%3A%20").replace(/href="#[^"]*" class="ip-go"/,`href="#${p._ps[0].slug}" class="ip-go"`);
   $("#rvP").hidden=$("#rvN").hidden=n<2;$("#rvP").onclick=()=>abrirPromo(pmi-1);$("#rvN").onclick=()=>abrirPromo(pmi+1);
   $("#rv").hidden=false;document.body.style.overflow="hidden"}
