@@ -1518,5 +1518,20 @@
 "sku": "MLA2007086024",
 "video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/49484666-d04d-49a6-851a-32b19c3935a1/8UN9eW.m3u8",
 "th": "https://http2.mlstatic.com/D_NQ_NP_798251-MLA116291435914_092026-B.jpg"
+},
+{
+"sku": "MLA1654819154",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/13582564-0eba-4582-814b-423ec99a1eac/umn10f.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_920607-MLA121036187243_112026-B.jpg"
+},
+{
+"sku": "MLA1379114317",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/5991f376-0abd-4c33-abf7-3a1b39957c22/0DIGVL.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_642447-MLA104336657966_012026-B.jpg"
+},
+{
+"sku": "MLA825000262",
+"video": "https://http2.mlstatic.com/storage/shorts-api/videos-middleware/playlists/d6aef1b3-2e5a-4ff8-a1b8-ecb65b0f77a2/qTEvkh.m3u8",
+"th": "https://http2.mlstatic.com/D_NQ_NP_804638-MLA120999234157_112026-B.jpg"
 }
 ]
