@@ -939,7 +939,7 @@ function renderProduct(id){
     $("#gthumbs").innerHTML=imgs.map((s,k)=>`<button data-k="${k}" aria-label="Foto ${k+1}" style="background-image:url('${src(s)}')"></button>`).join("");
     $("#gthumbs").onclick=e=>{const b=e.target.closest("button[data-k]");if(b){soltar(gm);show(+b.dataset.k)}};
     // si el producto tiene video, aparece primero en la galería y arranca solo
-    const r=REELS.find(x=>x.ps.includes(p)&&/\.m3u8$/.test(x.src))||REELS.find(x=>x.ps.includes(p));
+    const r=REELS.find(x=>x.ps.includes(p)&&/\.mp4$/.test(x.src))||REELS.find(x=>x.ps.includes(p)&&/\.m3u8$/.test(x.src))||REELS.find(x=>x.ps.includes(p));
     if(r){const vb=document.createElement("button");vb.className="gvid";vb.setAttribute("aria-label","Ver video");vb.innerHTML="<i></i>";if(r.th)vb.style.backgroundImage=`url('${r.th}')`;
       $("#gthumbs").prepend(vb);
       const showV=()=>{soltar(gm);gm.style.background="#000";gm.innerHTML=`<div class="gm-vid${r.h?" h":""}">${reelFrame(r)}</div>`;montarVideo(gm);
@@ -1074,11 +1074,13 @@ function buscarProducto(v){
 const driveId=u=>{const m=String(u||"").match(/drive\.google\.com\/file\/d\/([\w-]+)/)||String(u||"").match(/drive\.google\.com\/.*[?&]id=([\w-]+)/);return m?m[1]:""};
 const mezclar=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let RAW_REELS=null,reelsPedidos=false;
+let DRIVE_MP4={};
 function armarReels(){
   if(!RAW_REELS)return;const [rows,ex]=RAW_REELS;
   const col=(f,re)=>{const k=Object.keys(f).find(k=>re.test(norm(k)));return k?String(f[k]||"").trim():""};
   const out=[],vistos=new Set();
-  const add=(p,ps,u,th)=>{const src=videoSrc(u);if(!p||!src||vistos.has(src))return;vistos.add(src);const id=driveId(u);
+  const add=(p,ps,u,th)=>{let src=videoSrc(u);if(!p||!src||vistos.has(src))return;vistos.add(src);const id=driveId(u);const loc=id&&DRIVE_MP4[id];
+    if(loc){out.push({p,ps,src:`/videos/${id}.mp4`,th:`/videos/${id}.jpg`,h:!!loc.h});return}
     out.push({p,ps,src,th:th||(id?`https://drive.google.com/thumbnail?id=${id}&sz=w480`:""),h:false})};
   (Array.isArray(rows)?rows:[]).forEach(f=>{
     if(/^(no|ocultar|borrar)/.test(norm(col(f,/mostrar|ocultar|estado/))))return;
@@ -1092,23 +1094,24 @@ function armarReels(){
   // videos que están en tus publicaciones de Mercado Libre
   (Array.isArray(RAW_REELS[2])?RAW_REELS[2]:[]).forEach(e=>{const p=byId[e.sku];if(p)add(p,[p],e.video,e.th)});
   // primero los de Mercado Libre (arrancan solos), después los de Drive
-  {const hls=r=>/\.m3u8$/.test(r.src);REELS=mezclar(out.filter(hls)).concat(mezclar(out.filter(r=>!hls(r))))}
+  {const hls=r=>/\.(m3u8|mp4)$/.test(r.src);REELS=mezclar(out.filter(hls)).concat(mezclar(out.filter(r=>!hls(r))))}
 }
 function cargarReels(){
   if(reelsPedidos){armarReels();return}reelsPedidos=true;
   const planilla=REELS_SHEET.startsWith("__")?Promise.resolve([]):hoja(REELS_SHEET);
   // reels.json: videos vinculados a mano (un video puede ir a varias publicaciones del mismo producto)
   const extra=fetch("reels.json").then(r=>r.ok?r.json():[]).catch(()=>[]);
+  const dm=fetch("videos-drive.json").then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{DRIVE_MP4=j||{}});
   const ml=fetch("reels-ml.json").then(r=>r.ok?r.json():[]).catch(()=>[]);
-  Promise.all([planilla,extra,ml]).then(d=>{RAW_REELS=d;armarReels();if(REELS.length&&$("#rv").hidden)route()});
+  Promise.all([planilla,extra,ml,dm]).then(d=>{RAW_REELS=d;armarReels();if(REELS.length&&$("#rv").hidden)route()});
 }
 const reelThumb=(r,i)=>`<button class="reel-t" data-reel="${i}" aria-label="Ver video: ${esc(r.p.t)}">${r.p.ph&&r.p.ph[0]?`<img src="${esc(r.p.ph[0])}" alt="" loading="lazy">`:(r.th?`<img class="vid" src="${esc(r.th)}" alt="" loading="lazy">`:"")}<img class="lg" src="/logo.png" alt="TecnoShow"><i class="play"></i><span>${esc(r.p.t)}</span></button>`;
-const esHls=s=>/\.m3u8$/.test(s);
+const esHls=s=>/\.(m3u8|mp4)$/.test(s);
 const reelFrame=r=>(esHls(r.src)?`<video playsinline autoplay muted loop controls controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture disableremoteplayback oncontextmenu="return false" onplaying="const c=this.parentNode.querySelector('.rcov');c&&c.remove()" poster="${esc(r.th||"")}" data-hls="${esc(r.src)}"></video>${r.p.ph&&r.p.ph[0]?`<div class="rcov"><img src="${esc(r.p.ph[0])}" alt=""><img class="lg" src="/logo.png" alt="TecnoShow"></div>`:""}<button class="snd" onclick="const v=this.parentNode.querySelector('video');v.muted=false;v.play();this.remove()">🔊 Activar sonido</button>`:`<iframe src="${r.src}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video: ${esc(r.p.t)}"></iframe>${/drive\.google/.test(r.src)?'<i class="rv-block" aria-hidden="true"></i>':""}`)+`<img class="wm" src="logo.png" alt="" aria-hidden="true" draggable="false"><i class="wm-tile" aria-hidden="true"></i>`;
 let hlsLib=null;
 const soltar=b=>{const v=b&&b.querySelector("video");if(v&&v._h)v._h.destroy()};
 function montarVideo(box){const v=box&&box.querySelector("video[data-hls]");if(!v)return;const src=v.dataset.hls;v.muted=true;
-  if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=src;v.play().catch(()=>{});return}
+  if(/\.mp4$/.test(src)||v.canPlayType("application/vnd.apple.mpegurl")){v.src=src;v.play().catch(()=>{});return}
   (hlsLib||(hlsLib=new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="hls.min.js";sc.onload=()=>ok(window.Hls);sc.onerror=no;document.head.appendChild(sc)})))
    .then(H=>{if(!H||!H.isSupported()||!v.isConnected)return;const h=new H();h.loadSource(src);h.attachMedia(v);v._h=h;v.play().catch(()=>{})}).catch(()=>{})}
 function reelsRow(){
