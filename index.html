@@ -1109,7 +1109,7 @@ function armarReels(){
   const col=(f,re)=>{const k=Object.keys(f).find(k=>re.test(norm(k)));return k?String(f[k]||"").trim():""};
   const out=[],vistos=new Set();
   const add=(p,ps,u,th)=>{let src=videoSrc(u);if(!p||!src||vistos.has(src))return;vistos.add(src);const id=driveId(u);const loc=id&&DRIVE_MP4[id];
-    if(loc){out.push({p,ps,src:`/videos/${id}.mp4`,th:`/videos/${id}.jpg`,h:!!loc.h});return}
+    if(loc){const V="https://cdn.jsdelivr.net/gh/vickyvelas/TecnoShow@main/public/videos/";out.push({p,ps,src:`${V}${id}.mp4`,th:`${V}${id}.jpg`,h:!!loc.h});return}
     out.push({p,ps,src,th:th||(id?`https://drive.google.com/thumbnail?id=${id}&sz=w480`:""),h:false})};
   (Array.isArray(rows)?rows:[]).forEach(f=>{
     if(/^(no|ocultar|borrar)/.test(norm(col(f,/mostrar|ocultar|estado/))))return;

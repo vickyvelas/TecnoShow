@@ -29,7 +29,7 @@ for i in ids:
     rot=str(vs[0].get("tags",{}).get("rotate","0"))+json.dumps(vs[0].get("side_data_list",[]))
     if re.search(r'"rotation": -?90|^-?90',rot): w,h=h,w
     sc="scale=-2:'min(1280,ih)'" if w>=h else "scale='min(720,iw)':-2"
-    r=subprocess.run(["ffmpeg","-y","-v","error","-i",raw,"-vf",sc,"-c:v","libx264","-preset","slow","-crf","25","-profile:v","high","-pix_fmt","yuv420p",
+    r=subprocess.run(["ffmpeg","-y","-v","error","-i",raw,"-vf",sc,"-c:v","libx264","-preset","slow","-crf","28","-maxrate","3M","-bufsize","6M","-profile:v","high","-pix_fmt","yuv420p",
         "-c:a","aac","-b:a","96k","-t","90","-movflags","+faststart",mp4])
     if r.returncode: print("ffmpeg falló",i); continue
     subprocess.run(["ffmpeg","-y","-v","error","-ss","1","-i",mp4,"-frames:v","1","-vf","scale='min(480,iw)':-2","-q:v","4",f"public/videos/{i}.jpg"])
