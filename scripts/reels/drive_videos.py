@@ -7,10 +7,11 @@ ids=[]
 def add(u):
     m=re.search(r'(?:id=|/d/)([\w-]{20,})',u or "")
     if m and m.group(1) not in ids: ids.append(m.group(1))
+for u in open("scripts/reels/drive_ids.txt").read().split(): add("id="+u)
 try:
-    t=urllib.request.urlopen(f"https://opensheet.elk.sh/{SHEET}/1",timeout=60).read()
-    for f in json.loads(t):
-        for v in f.values(): add(str(v))
+    t=urllib.request.urlopen(f"https://docs.google.com/spreadsheets/d/{SHEET}/export?format=csv",timeout=60).read().decode()
+    for row in csv.reader(io.StringIO(t)):
+        for v in row: add(v)
 except Exception as e: print("planilla:",e)
 for e in json.load(open("public/reels.json")): add(e.get("video"))
 os.makedirs("public/videos",exist_ok=True)
