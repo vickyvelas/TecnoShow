@@ -35,5 +35,23 @@
   ],
   "precio": 79999,
   "titulo": "Auriculares Behringer BDJ1000"
+ },
+ {
+  "img": "/promos/pioneer-ddj-flx4.jpg",
+  "mini": "/promos/pioneer-ddj-flx4-mini.jpg",
+  "productos": [
+   "MLA2104048141"
+  ],
+  "precio": 799999,
+  "titulo": "Pioneer DJ DDJ-FLX4"
+ },
+ {
+  "img": "/promos/behringer-c1-demo.jpg",
+  "mini": "/promos/behringer-c1-demo-mini.jpg",
+  "productos": [
+   "MLA825000262"
+  ],
+  "precio": 99999,
+  "titulo": "Micrófono Behringer C-1 (usado en demo)"
  }
 ]
