@@ -670,6 +670,13 @@ html,body{overflow-x:clip;max-width:100%}
 :root[data-theme="dark"] .brand small{color:#a99cff!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand small{color:#a99cff!important}}
 .tema{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);color:var(--fg);font-size:17px;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center}
+
+/* video en la ficha del producto: entero, sin recortes ni tapar el equipo */
+.gmain:has(.gm-vid){aspect-ratio:auto;max-height:none;background:#000!important;border-radius:8px}
+.gmain .gm-vid{height:min(74vh,620px);border-radius:0}
+.gmain .gm-vid .snd{top:auto;bottom:52px;left:8px;font-size:11px;padding:5px 9px;background:rgba(0,0,0,.45)}
+.gmain .gm-vid .wm{width:22%;max-width:110px;bottom:auto;top:8px;right:8px;opacity:.5}
+.gmain .gm-vid .wm-tile{opacity:.06}
 </style>
 
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
