@@ -1,0 +1,39 @@
+[
+ {
+  "img": "/promos/07-behringer-hpm1000.jpg",
+  "mini": "/promos/07-behringer-hpm1000-mini.jpg",
+  "productos": [
+   "MLA1660149640"
+  ],
+  "precio": 34999,
+  "titulo": "Auriculares Behringer HPM1000"
+ },
+ {
+  "img": "/promos/08-combo-lexsen-soportes.jpg",
+  "mini": "/promos/08-combo-lexsen-soportes-mini.jpg",
+  "productos": [
+   "MLA899207459",
+   "MLA2007201920"
+  ],
+  "precio": 399999,
+  "titulo": "Combo Bafle Lexsen X5 + Soportes SKP STD-4S"
+ },
+ {
+  "img": "/promos/11-behringer-hpx2000.jpg",
+  "mini": "/promos/11-behringer-hpx2000-mini.jpg",
+  "productos": [
+   "MLA878749913"
+  ],
+  "precio": 49999,
+  "titulo": "Auriculares Behringer HPX2000"
+ },
+ {
+  "img": "/promos/12-behringer-bdj1000.jpg",
+  "mini": "/promos/12-behringer-bdj1000-mini.jpg",
+  "productos": [
+   "MLA1450651093"
+  ],
+  "precio": 79999,
+  "titulo": "Auriculares Behringer BDJ1000"
+ }
+]
