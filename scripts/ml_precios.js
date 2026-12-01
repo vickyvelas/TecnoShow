@@ -8,17 +8,19 @@
 window.__P={hechos:0,total:0,captcha:false,fin:false,res:{}};
 (async()=>{
   const P=window.__P;
-  const cat=await fetch('https://raw.githubusercontent.com/vickyvelas/TecnoShow/main/public/catalogo-ml.json').then(r=>r.json());
+  const cat=(await fetch('https://raw.githubusercontent.com/vickyvelas/TecnoShow/main/public/catalogo-ml.json').then(r=>r.json())).map(x=>window.__L&&__L.m&&__L.m[x.sku]?{...x,precio:String(__L.m[x.sku])}:x);
   const mios=new Set(cat.map(x=>x.sku));
   const stop=new Set('nuevo nueva nuevos envio gratis oferta garantia original exhibido de del la el para con y en x a un una oficial profesional pro tecshow tecnoshow color negro negra'.split(' '));
   const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
   const toks=s=>norm(s).split(/[^a-z0-9]+/).filter(t=>t&&!stop.has(t));
   // cantidad de unidades del título (pack 5, x2, 2un, par = 2); tiene que coincidir
-  const cant=s=>{s=norm(s);let m=s.match(/\b(?:x|pack|pak|kit|combo|set|juego)\s?(\d{1,2})(?=\s?(?:u|un|uni|unid|unidades)?\b)/)||s.match(/\b(\d{1,2})\s?(?:u|un|uni|unid|unidades)\b/);
-    if(m)return +m[1];return /\b(par|pares)\b/.test(s)?2:1};
+  const cant=s=>{s=norm(s);let m=s.match(/\b(?:x|pack|pak|kit|combo|set|juego|paquete|caja|bolsa)\s?(?:de\s?|x\s?)?(\d{1,3})(?=\s?(?:u|un|uni|unid|unidades|unds?)?\b)/)||s.match(/\b(\d{1,3})\s?(?:u|un|uni|unid|unidades|unds?|piezas|pzs)\b/)||s.match(/^(\d{1,3})\s+(?!w\b|v\b|mts?\b|m\b|canales|ch\b)[a-z]/);
+    if(m&&+m[1]>1)return +m[1];return /\b(par|pares)\b/.test(s)?2:1};
+  // unidades de medida (110v, 1mt, 25mm, 600w): no son modelo, cuentan como palabras comunes
+  const unidad=t=>/^\d+(?:[.,]\d+)?(?:v|vac|a|w|wts?|watts?|mm|cm|m|mt|mts|metros?|lt|lts?|l|kg|db|hz|khz|ch|u|un|unid|p|pulg|pulgadas|in|mah|gb|tb|k|x)$/.test(t);
   // palabras de tipo: si la otra publicación las tiene y la mía no, es otro producto (adaptador, repuesto, etc.)
-  const tipo=new Set('plug adaptador repuesto reparo reparacion tapa funda soporte base control estuche bolso cubierta membrana diafragma bobina kit'.split(' '));
-  const items=cat.filter(x=>x.stock!=='No'&&+x.precio>0);
+  const tipo=new Set('plug adaptador repuesto reparo reparacion tapa funda soporte base control estuche bolso cubierta membrana diafragma bobina kit chasis esponja accesorio antipop'.split(' '));
+  const items=cat.filter(x=>x.stock!=='No'&&+x.precio>0&&(!window.__SOLO||__SOLO.has(x.sku)));
   P.total=items.length;
   const parse=h=>{const u=h.replace(/\\\\\\"/g,'"').replace(/\\"/g,'"');
     return u.split('"metadata":{"id":"').slice(1).map(b=>{const g=re=>{const m=b.match(re);return m?m[1]:''};
@@ -29,8 +31,11 @@ window.__P={hechos:0,total:0,captcha:false,fin:false,res:{}};
     const tod=[...new Set(toks(x.nombre))];const q=tod.slice(0,7);const p=+x.precio;
     const miPid=(x.link.match(/\/p\/(MLA\d+)/)||[])[1]||'';const miUsado=/usado/i.test(x.nombre);const miCant=cant(x.nombre);
     const marca=toks(x.marca||'')[0];
-    // modelo/números de TODO el título (no solo las primeras 7 palabras): f11, 2200mah, 1500...
-    const clave=tod.filter(t=>/\d/.test(t)&&t.length>1);const miTok=new Set(tod);if(marca&&q.includes(marca))clave.push(marca);
+    // modelo: códigos con letras y números (x2222usb, dmc100, 021b) o números de 3+ cifras; los números chicos (12 canales) no
+    const cod=tod.filter(t=>t.length>1&&!unidad(t)&&((/\d/.test(t)&&/[a-z]/.test(t))||/^\d{3,}$/.test(t)));
+    // sin código de modelo: como antes, todos los números del título (90 grados, 110v, 1mt) tienen que estar
+    const clave=cod.length?cod:tod.filter(t=>/\d/.test(t)&&t.length>1);const miTok=new Set(tod);
+    const conMarca=marca&&miTok.has(marca);
     const buscar=async(qq,minHit)=>{
       const h=await fetch('https://listado.mercadolibre.com.ar/'+qq.join('-')+'_NoIndex_True').then(r=>r.text());
       if(/captcha|account-verification/.test(h.slice(0,5000))&&!h.includes('"metadata"')){P.captcha=true;return []}
@@ -39,9 +44,13 @@ window.__P={hechos:0,total:0,captcha:false,fin:false,res:{}};
         if(r.usado!==miUsado||cant(r.t)!==miCant)return false;
         if(r.p<p*0.35||r.p>p*3)return false;
         if(miPid&&r.pid)return r.pid===miPid;
-        const tt=new Set(toks(r.t));if([...tt].some(t=>tipo.has(t)&&!miTok.has(t)))return false;
+        const tl=toks(r.t);const tt=new Set(tl);for(let k=0;k+1<tl.length;k++)tt.add(tl[k]+tl[k+1]);
+        if([...tt].some(t=>tipo.has(t)&&!miTok.has(t)))return false;
+        if(conMarca&&!tt.has(marca))return false;
+        if(!clave.every(t=>tt.has(t)))return false;
         const hit=q.filter(t=>tt.has(t)).length/q.length;
-        return hit>=minHit&&clave.every(t=>tt.has(t))})};
+        // con modelo exacto alcanza con menos palabras en común
+        return hit>=(cod.length?Math.min(minHit,0.5):minHit)})};
     let ok=await buscar(q,0.75);
     // segunda búsqueda más corta (marca + modelo) si la primera trajo pocos
     if(ok.length<2&&!P.captcha){const corta=[...new Set([marca,...q.slice(0,2),...clave].filter(Boolean))].slice(0,5);
