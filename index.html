@@ -898,7 +898,7 @@ function destacados(){
   const fila=(t,l,extra)=>l.length?`<section class="dest"><h2>${t}${extra||""}</h2><div class="car"><button class="carb" onclick="carMover(this,-1)" aria-label="Anterior">‹</button><div class="rel">${l.map(card).join("")}</div><button class="carb nx" onclick="carMover(this,1)" aria-label="Siguiente">›</button></div></section>`:"";
   const segs=`<div class="segs">${Object.entries(SEG).map(([k,v])=>`<button data-seg="${k}">${SEGI[k]||""}${v.t}</button>`).join("")}</div>`;
   const cnt={};P.forEach(x=>{if(logoDe(x.b))cnt[x.b]=(cnt[x.b]||0)+(x.a?1:.1)});
-  const vist=new Set();const marcas=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).filter(([m])=>{const l=logoDe(m);return vist.has(l)?0:vist.add(l)});
+  const vist=new Set();const marcas=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).filter(([m])=>{const l=logoDe(m);return vist.has(l)?0:vist.add(l)}).sort((a,b)=>norm(a[0]).localeCompare(norm(b[0])));
   const mk=marcas.length?`<div class="marcas">${marcas.map(([m])=>`<button data-f="brand" data-v="${esc(m)}" title="${esc(m)}"><img src="${logoDe(m)}" alt="${esc(m)}"></button>`).join("")}</div>`:"";
   return segs+mk+promosRow()+fila("🔥 Ofertas",uno(of),` <button class="vermas" onclick="document.querySelector('#cats .ofertas').click()">Ver todas</button>`)+fila("Equipos destacados",uno(fu))+`<h2 class="todos">Todos los productos</h2>`;
 }
