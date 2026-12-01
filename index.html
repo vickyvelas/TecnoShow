@@ -459,7 +459,7 @@ footer .qrs img{background:#fff}footer .qrs figure{color:#b9b9cc}
 footer .legal{border-top:1px solid #23232f!important;color:#8d8da3!important}
 .segs button{display:inline-flex;align-items:center;justify-content:center;gap:8px}.segs button svg{width:20px;height:20px;color:var(--violet);flex:none;pointer-events:none}
 .intro-v{min-height:0;overflow:hidden;position:relative!important}.intro-v video,.intro-v iframe{position:absolute;inset:0;height:100%!important}
-.intro-box{width:min(380px,100%)!important}@media (max-width:760px){.intro-box{width:66vw!important}}
+.intro-box{width:var(--iw,min(380px,100%))!important}@media (max-width:760px){.intro-box{width:var(--iw,66vw)!important}}
 /* hero carrusel de bienvenida: escenas con productos en acción */
 .hero{position:relative;overflow:hidden;background:#07060f;user-select:none;touch-action:pan-y}
 .hero-track{display:flex;transition:transform .8s cubic-bezier(.65,0,.2,1)}
@@ -578,8 +578,9 @@ footer .legal{border-top:1px solid #23232f!important;color:#8d8da3!important}
 }
 @media (prefers-reduced-motion:reduce){.hs *,.hs *:before{animation:none!important}.hero-track{transition:none}}
 .intro-bt{display:flex;gap:10px;align-items:center}.intro-bt button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1}
-.intro-box{resize:horizontal;overflow:hidden;min-width:260px;max-width:96vw}
+.intro-box{position:relative;overflow:hidden;min-width:220px;max-width:96vw}
 .intro-box.big{width:min(1100px,94vw)!important}
+.intro-rs{position:absolute;right:0;bottom:0;width:34px;height:34px;cursor:nwse-resize;touch-action:none;z-index:3;background:linear-gradient(135deg,transparent 50%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.85) 58%,transparent 58%,transparent 70%,rgba(255,255,255,.85) 70%,rgba(255,255,255,.85) 78%,transparent 78%)}
 /* logos sin recuadro */
 .bmark{background:none!important;border:0!important;padding:0!important;height:30px!important}
 .bmark img{height:26px!important;max-width:90px!important;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 3px rgba(255,255,255,.8))}
@@ -1389,7 +1390,11 @@ pCopia.then(copia=>{
 
 <div id="intro" class="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introT">
   <div class="intro-box"><div class="intro-h"><b id="introT">Conocenos desde adentro</b><span class="intro-bt"><button id="introG" aria-label="Agrandar video" title="Agrandar" onclick="document.querySelector('.intro-box').classList.toggle('big')">⤢</button><button id="introX" aria-label="Cerrar">✕</button></span></div>
-  <div class="intro-v" id="introV"></div></div></div>
+  <div class="intro-v" id="introV"></div><div class="intro-rs" id="introR" title="Arrastrá para agrandar o achicar" aria-hidden="true"></div></div></div>
+<script>(function(){var r=document.getElementById("introR"),b=r&&r.parentNode;if(!r)return;var x0,w0;
+r.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();b.classList.remove("big");x0=e.clientX;w0=b.getBoundingClientRect().width;r.setPointerCapture(e.pointerId)});
+r.addEventListener("pointermove",function(e){if(x0==null)return;var w=Math.max(220,Math.min(innerWidth*.96,w0+(e.clientX-x0)*2));b.style.setProperty("--iw",w+"px")});
+var fin=function(){x0=null};r.addEventListener("pointerup",fin);r.addEventListener("pointercancel",fin);r.addEventListener("click",function(e){e.stopPropagation()})})();</script>
 <script>
 window.abrirIntro=function(){var d=document.getElementById("intro");if(!d)return;
   document.getElementById("introV").innerHTML='<video src="conocenos.mp4" poster="conocenos.jpg" autoplay muted playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false"></video><img class="wm" src="logo.png" alt="" aria-hidden="true"><button class="snd" onclick="var v=this.parentNode.querySelector(\'video\');v.muted=false;v.play();this.remove()">🔊 Activar sonido</button>';
