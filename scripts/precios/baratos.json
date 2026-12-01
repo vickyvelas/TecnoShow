@@ -1,57 +1,33 @@
 [
 {
-"sku": "MLA1144366396",
-"nombre": "Pack 10 Fichas Xlr Canon Hembra A Xlr Canon Hembra Metalico",
-"precio": 74999,
-"mediana": 170000
+"sku": "MLA1368452233",
+"nombre": "Antena Sintonizadora Tv Digital Abierta Hd 3.5 Dbi Coaxial",
+"precio": 39598,
+"mediana": 55000
 },
 {
 "sku": "MLA1450651093",
 "nombre": "Auricular Dj Cerrado Profesional Plegable Behringer Bdj1000 Color Negro",
-"precio": 99999,
+"precio": 109998,
 "mediana": 189025
 },
 {
-"sku": "MLA1543868326",
-"nombre": "Microfono Solapero Corbatero Skp Con Mini Plug Macho ",
-"precio": 69876,
-"mediana": 141733
+"sku": "MLA1476834955",
+"nombre": "Parlante Novik Neo Stage 8 Pro portátil con bluetooth negro",
+"precio": 698039,
+"mediana": 1029368
 },
 {
-"sku": "MLA1747084925",
-"nombre": "Auricular Sennheiser Mx80 Negros Con Miniplug Negro",
-"precio": 31498,
-"mediana": 37908
-},
-{
-"sku": "MLA1748578373",
-"nombre": "Flash Led Multicolor Rgb 20 Leds Ampro Mini Color Changer",
-"precio": 64048,
-"mediana": 75480
+"sku": "MLA1508620154",
+"nombre": "Control Inalambrico Maquina De Humo Gbr, Antari,mlb Tecshow ",
+"precio": 46198,
+"mediana": 117068
 },
 {
 "sku": "MLA1752264876",
 "nombre": "Cable De 2 Rca A 2 Rca De 5 Metros A 90 Grados Con Remoto ",
-"precio": 22219,
-"mediana": 64631
-},
-{
-"sku": "MLA1770761097",
-"nombre": "Cuerdas Guitarra Acustica Premiun Sit Royal Bronze Pro Light",
-"precio": 30448,
-"mediana": 49017
-},
-{
-"sku": "MLA1778994206",
-"nombre": "Soporte de Mesa para Micrófono con Brazo Articulado Moon Negro",
-"precio": 36750,
-"mediana": 47746
-},
-{
-"sku": "MLA2051878683",
-"nombre": "Bolsa Almacenamiento Platillo De 20 Pulgadas",
-"precio": 58999,
-"mediana": 143390
+"precio": 24441,
+"mediana": 63557
 },
 {
 "sku": "MLA2143932313",
@@ -62,26 +38,44 @@
 {
 "sku": "MLA2168969063",
 "nombre": "Combo 2 Sparta X L Cabezal Móvil Doble Cara: Wash & Strobo",
-"precio": 1799999,
+"precio": 1979998,
 "mediana": 2549000
 },
 {
 "sku": "MLA2287036191",
 "nombre": "Ficha Conector Coaxial Rf Mini Uhf Macho A N Hembra",
-"precio": 8999,
+"precio": 9899,
 "mediana": 16500
 },
 {
 "sku": "MLA3112005608",
 "nombre": "Bafle Activo Gbr Pl 1230 Dsp Bluetooth Sonido Potente",
-"precio": 729749,
+"precio": 802723,
 "mediana": 957599
 },
 {
 "sku": "MLA3205799222",
 "nombre": "Jbl Woofer 15cv5 150w Rms Color Negro",
-"precio": 262498,
+"precio": 288748,
 "mediana": 374953
+},
+{
+"sku": "MLA3304426952",
+"nombre": "Cable Microfono Audio Dmx Gbr 3 Mts Metros Canon Xlr Pro",
+"precio": 46198,
+"mediana": 89999
+},
+{
+"sku": "MLA3377554806",
+"nombre": "Soporte Montaje Estándar Para Cencerro, Pinza Para Cencerro",
+"precio": 40425,
+"mediana": 85662
+},
+{
+"sku": "MLA3453253678",
+"nombre": "Efecto Led Dual Gem Led American Dj",
+"precio": 577498,
+"mediana": 1185300
 },
 {
 "sku": "MLA3453757586",
@@ -90,22 +84,22 @@
 "mediana": 179110
 },
 {
-"sku": "MLA3649421646",
-"nombre": "Cuerdas para Guitarra Eléctrica Framus Light 9 de Acero Niquelado",
-"precio": 25198,
-"mediana": 33865
-},
-{
 "sku": "MLA3810987888",
 "nombre": "Laser Legend 2w Rgb Full Color Dmx Grafico App Telefono",
-"precio": 599999,
+"precio": 659998,
 "mediana": 939999
 },
 {
 "sku": "MLA4049204762",
 "nombre": "Cabezal Doble Cara Tecshow Sparta Xl 7 Leds 6-en-1 Rgbwa+uv",
-"precio": 899999,
+"precio": 989998,
 "mediana": 1245050
+},
+{
+"sku": "MLA616940822",
+"nombre": "Liquido Maquina De Humo - Usa Liquids Profesional Bidon 1 Lt",
+"precio": 23098,
+"mediana": 48240
 },
 {
 "sku": "MLA620334887",
@@ -116,25 +110,25 @@
 {
 "sku": "MLA671821096",
 "nombre": "Parábola Par 64 Reemplazo Óptica Lámpara Par 64 Sin Lampara ",
-"precio": 11548,
+"precio": 12703,
 "mediana": 20749
 },
 {
-"sku": "MLA850389690",
-"nombre": "Ficha Adaptador Xlr Canon Hembra A Xlr Canon Hembra Metalico",
-"precio": 7348,
-"mediana": 10104
+"sku": "MLA764540460",
+"nombre": "Paño De Bandeja Giradiscos Marca Stanton",
+"precio": 20998,
+"mediana": 36500
 },
 {
 "sku": "MLA856346771",
 "nombre": "Conector Pl259 Uhf Codo A 90 Macho / Hembra Metalico A Rosca",
-"precio": 9999,
-"mediana": 18573
+"precio": 10998,
+"mediana": 21982
 },
 {
 "sku": "MLA861793576",
 "nombre": "Conector Tnc Hembra A Rosca Para Chasis 4 Agujeros Soldable",
-"precio": 5999,
+"precio": 6598,
 "mediana": 9889
 },
 {
@@ -144,33 +138,21 @@
 "mediana": 320756
 },
 {
-"sku": "MLA872170426",
-"nombre": "Tira Luces Led 5050 Rgb 5 Metros Sumergible 4 Contactos 12 V",
-"precio": 35000,
-"mediana": 54675
-},
-{
 "sku": "MLA873003979",
 "nombre": " Adaptador Plug 3.5 Hembra Mono A Rca Macho Mono Plástico ",
-"precio": 2004,
+"precio": 2205,
 "mediana": 3159
 },
 {
 "sku": "MLA897428139",
 "nombre": "Cable Canon Macho/ Canon Hembra 1mt Profesional Mono",
-"precio": 10498,
-"mediana": 13791
-},
-{
-"sku": "MLA897428264",
-"nombre": "Cable Canon Macho/ Canon Hembra 6mts Profesional Mono",
-"precio": 20998,
-"mediana": 44999
+"precio": 11548,
+"mediana": 13858
 },
 {
 "sku": "MLA915766373",
 "nombre": "Laser A Bateria Ionify Btl-150  Con Parlante Y Bluetooth",
-"precio": 57748,
+"precio": 63523,
 "mediana": 141941
 }
 ]
