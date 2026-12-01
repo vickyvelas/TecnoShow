@@ -682,6 +682,7 @@ html,body{overflow-x:clip;max-width:100%}
 .tpromo .reel-t{background:#0d0c17}.tpromo .reel-t img{object-fit:cover;padding:0;background:#0d0c17}.tpromo .reel-t:after{display:none}
 .promo-fl{width:100%;height:100%;object-fit:contain;display:block;background:#0d0c17}
 .ip-promo{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#fff;border-radius:8px;padding:5px 10px;font-weight:800;font-size:13px;letter-spacing:.03em;align-self:flex-start}
+.tnav{padding:0;justify-content:center;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.15)}.tnav svg{display:block}
 </style>
 
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -819,7 +820,7 @@ function priceHTML(p,big){
 }
 function card(p){
   return `<a class="card${p.a?"":" out"}" href="#${p.slug}" data-id="${p.slug}">
-    <div class="thumb" data-i="0">${logoP(p)?`<span class="bmark"><img src="${logoP(p)}" alt="${esc(p.b)}" loading="lazy"></span>`:""}${p.ph&&p.ph[0]?`<img src="${esc(p.ph[0])}" alt="${esc(p.t)}" loading="lazy" decoding="async">`:""}${p.a?"":'<span class="tag out">Sin stock · Consultar</span>'}${p.of&&p.a?'<span class="tag of">OFERTA</span>':""}${p.ph&&p.ph.length>1?`<button class="tnav prev" data-nav="-1" aria-label="Foto anterior">‹</button><button class="tnav next" data-nav="1" aria-label="Foto siguiente">›</button><span class="tdots">${p.ph.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</span>`:""}</div>
+    <div class="thumb" data-i="0">${logoP(p)?`<span class="bmark"><img src="${logoP(p)}" alt="${esc(p.b)}" loading="lazy"></span>`:""}${p.ph&&p.ph[0]?`<img src="${esc(p.ph[0])}" alt="${esc(p.t)}" loading="lazy" decoding="async">`:""}${p.a?"":'<span class="tag out">Sin stock · Consultar</span>'}${p.of&&p.a?'<span class="tag of">OFERTA</span>':""}${p.ph&&p.ph.length>1?`<button class="tnav prev" data-nav="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="tnav next" data-nav="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="tdots">${p.ph.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</span>`:""}</div>
     <div class="cbody">
       <div class="ctitle">${esc(p.t)}</div>
       ${p.r?`<div class="rating"><b>${p.r.toFixed(1)}</b><span class="stars">${stars(p.r)}</span>${p.s?`<span>+${p.s} vendidos</span>`:""}</div>`:(p.s?`<div class="rating">+${p.s} vendidos</div>`:"")}
@@ -1044,7 +1045,7 @@ document.addEventListener("click",e=>{
   if(nb){e.preventDefault();e.stopPropagation();
     const card=nb.closest(".card"),p=byId[card.dataset.id],th=nb.closest(".thumb");if(!p||!p.ph)return;
     const n=p.ph.length,i=((+th.dataset.i||0)+(+nb.dataset.nav)+n)%n;th.dataset.i=i;
-    th.querySelector("img").src=p.ph[i];th.querySelectorAll(".tdots i").forEach((d,k)=>d.classList.toggle("on",k===i));return}
+    [...th.querySelectorAll("img")].find(x=>!x.closest(".bmark")).src=p.ph[i];th.querySelectorAll(".tdots i").forEach((d,k)=>d.classList.toggle("on",k===i));return}
   const t=e.target.closest("button,a"); if(!t) return;
   if(t.dataset.reel!==undefined){e.preventDefault();abrirReel(+t.dataset.reel);return}
   if(t.dataset.f){const k=t.dataset.f,v=t.dataset.v;st[k]=st[k]===v?"":v;if(k==="cat"){st.sub="";st.brand="";st.pul="";st.pot=""}if(k==="sub")st.brand=st.brand;closeF();go();}
