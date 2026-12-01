@@ -1,369 +1,387 @@
 [
- {
-  "img": "/promos/16-gbr-konor-900.jpg",
-  "mini": "/promos/16-gbr-konor-900-mini.jpg",
-  "productos": [
-   "MLA3922041400"
-  ],
-  "precio": 189999,
-  "titulo": "GBR Konor 900 – ¡Última unidad!"
- },
- {
-  "img": "/promos/13-combo-ddj-flx2-cue1.jpg",
-  "mini": "/promos/13-combo-ddj-flx2-cue1-mini.jpg",
-  "productos": [
-   "MLA2146773995",
-   "MLA2103994517"
-  ],
-  "precio": 599999,
-  "titulo": "Combo Pioneer DDJ-FLX2 + auricular HDJ-CUE1 de regalo"
- },
- {
-  "img": "/promos/15-dbx-driverack-pa2.jpg",
-  "mini": "/promos/15-dbx-driverack-pa2-mini.jpg",
-  "productos": [
-   "MLA805303679"
-  ],
-  "precio": 1199999,
-  "titulo": "dbx DriveRack PA2 – Procesador de sonido"
- },
- {
-  "img": "/promos/14-jbl-eon715.jpg",
-  "mini": "/promos/14-jbl-eon715-mini.jpg",
-  "productos": [
-   "MLA1736355443"
-  ],
-  "precio": 1399999,
-  "titulo": "JBL EON 715 – Bafle potenciado de 15\""
- },
- {
-  "img": "/promos/01-jbl-max15.jpg",
-  "mini": "/promos/01-jbl-max15-mini.jpg",
-  "productos": [
-   "MLA3168384374"
-  ],
-  "precio": 999999,
-  "titulo": "JBL Max 15 – Bafle potenciado 350 W"
- },
- {
-  "img": "/promos/07-behringer-hpm1000.jpg",
-  "mini": "/promos/07-behringer-hpm1000-mini.jpg",
-  "productos": [
-   "MLA1660149640"
-  ],
-  "precio": 34999,
-  "titulo": "Auriculares Behringer HPM1000",
-  "video": "/promos/07-behringer-hpm1000.mp4"
- },
- {
-  "img": "/promos/08-combo-lexsen-soportes.jpg",
-  "mini": "/promos/08-combo-lexsen-soportes-mini.jpg",
-  "productos": [
-   "MLA899207459",
-   "MLA2007201920"
-  ],
-  "precio": 399999,
-  "titulo": "Combo Bafle Lexsen X5 + Soportes SKP STD-4S",
-  "video": "/promos/08-combo-lexsen-soportes.mp4"
- },
- {
-  "img": "/promos/11-behringer-hpx2000.jpg",
-  "mini": "/promos/11-behringer-hpx2000-mini.jpg",
-  "productos": [
-   "MLA878749913"
-  ],
-  "precio": 49999,
-  "titulo": "Auriculares Behringer HPX2000",
-  "video": "/promos/11-behringer-hpx2000.mp4"
- },
- {
-  "img": "/promos/12-behringer-bdj1000.jpg",
-  "mini": "/promos/12-behringer-bdj1000-mini.jpg",
-  "productos": [
-   "MLA1450651093"
-  ],
-  "precio": 79999,
-  "titulo": "Auriculares Behringer BDJ1000",
-  "video": "/promos/12-behringer-bdj1000.mp4"
- },
- {
-  "img": "/promos/humo-stratus-400-led.jpg",
-  "mini": "/promos/humo-stratus-400-led-mini.jpg",
-  "productos": [
-   "MLA4222506114"
-  ],
-  "precio": 64999,
-  "titulo": "Máquina de humo Tecshow Stratus 400 LED"
- },
- {
-  "img": "/promos/tripode-parlante-gbr.jpg",
-  "mini": "/promos/tripode-parlante-gbr-mini.jpg",
-  "productos": [],
-  "precio": 49999,
-  "titulo": "Trípode de parlante GBR"
- },
- {
-  "img": "/promos/pandereta-rmx-pa99.jpg",
-  "mini": "/promos/pandereta-rmx-pa99-mini.jpg",
-  "productos": [],
-  "precio": 19999,
-  "titulo": "Pandereta de madera RMX PA-99"
- },
- {
-  "img": "/promos/shure-svx24-pg28.jpg",
-  "mini": "/promos/shure-svx24-pg28-mini.jpg",
-  "productos": [
-   "MLA4209583266"
-  ],
-  "precio": 999999,
-  "titulo": "Shure SVX24/PG28 inalámbrico"
- },
- {
-  "img": "/promos/gbr-pl1500.jpg",
-  "mini": "/promos/gbr-pl1500-mini.jpg",
-  "productos": [
-   "MLA3112009144"
-  ],
-  "precio": 749999,
-  "titulo": "Bafle activo GBR PL1500"
- },
- {
-  "img": "/promos/tripode-onn-camara.jpg",
-  "mini": "/promos/tripode-onn-camara-mini.jpg",
-  "productos": [],
-  "precio": 79999,
-  "titulo": "Trípode ONN para cámara"
- },
- {
-  "img": "/promos/proyector-woohug-vf240.jpg",
-  "mini": "/promos/proyector-woohug-vf240-mini.jpg",
-  "productos": [],
-  "precio": 199999,
-  "titulo": "Mini proyector Woohug VF240 (usado como nuevo)"
- },
- {
-  "img": "/promos/proyector-poyank-tp01.jpg",
-  "mini": "/promos/proyector-poyank-tp01-mini.jpg",
-  "productos": [],
-  "precio": 219999,
-  "titulo": "Proyector Poyank TP01 (usado como nuevo)"
- },
- {
-  "img": "/promos/proyector-tmy-v08.jpg",
-  "mini": "/promos/proyector-tmy-v08-mini.jpg",
-  "productos": [],
-  "precio": 169999,
-  "titulo": "Proyector mini Tmy V08 1080p Bluetooth (usado como nuevo)"
- },
- {
-  "img": "/promos/proyector-mini-multimedia.jpg",
-  "mini": "/promos/proyector-mini-multimedia-mini.jpg",
-  "productos": [],
-  "precio": 249999,
-  "titulo": "Proyector mini multimedia"
- },
- {
-  "img": "/promos/anvil-flightcase.jpg",
-  "mini": "/promos/anvil-flightcase-mini.jpg",
-  "productos": [],
-  "precio": 399999,
-  "titulo": "Anvil flightcase con ruedas 52x52x44"
- },
- {
-  "img": "/promos/crossover-behringer-cx3400.jpg",
-  "mini": "/promos/crossover-behringer-cx3400-mini.jpg",
-  "productos": [
-   "MLA1370027419"
-  ],
-  "precio": 399999,
-  "titulo": "Crossover Behringer CX3400"
- },
- {
-  "img": "/promos/proyector-led-control.jpg",
-  "mini": "/promos/proyector-led-control-mini.jpg",
-  "productos": [],
-  "precio": 199999,
-  "titulo": "Proyector LED con control remoto (usado como nuevo)"
- },
- {
-  "img": "/promos/capsula-portacapsula-at3600.jpg",
-  "mini": "/promos/capsula-portacapsula-at3600-mini.jpg",
-  "productos": [],
-  "precio": 99999,
-  "titulo": "Cápsula + portacápsula símil AT3600 con accesorios"
- },
- {
-  "img": "/promos/bandeja-tocadiscos-parlante.jpg",
-  "mini": "/promos/bandeja-tocadiscos-parlante-mini.jpg",
-  "productos": [],
-  "precio": 179999,
-  "titulo": "Bandeja tocadiscos con parlante (usada como nueva)"
- },
- {
-  "img": "/promos/bandeja-crosley.jpg",
-  "mini": "/promos/bandeja-crosley-mini.jpg",
-  "productos": [],
-  "precio": 179999,
-  "titulo": "Bandeja giradiscos Crosley con parlante"
- },
- {
-  "img": "/promos/tocadiscos-bass-jaxx.jpg",
-  "mini": "/promos/tocadiscos-bass-jaxx-mini.jpg",
-  "productos": [],
-  "precio": 149999,
-  "titulo": "Tocadiscos Bass Jaxx SP-0088A"
- },
- {
-  "img": "/promos/behringer-hpm1100.jpg",
-  "mini": "/promos/behringer-hpm1100-mini.jpg",
-  "productos": [
-   "MLA3347205130"
-  ],
-  "precio": 34999,
-  "titulo": "Auricular Behringer HPM1100"
- },
- {
-  "img": "/promos/rgblink-c1us.jpg",
-  "mini": "/promos/rgblink-c1us-mini.jpg",
-  "productos": [
-   "MLA4086392848"
-  ],
-  "precio": 2499999,
-  "titulo": "Procesador de video RGBlink C1US"
- },
- {
-  "img": "/promos/traktor-kontrol-s4.jpg",
-  "mini": "/promos/traktor-kontrol-s4-mini.jpg",
-  "productos": [],
-  "precio": 499999,
-  "titulo": "Controlador Traktor Kontrol S4"
- },
- {
-  "img": "/promos/microfonos-inalambricos-tw320.jpg",
-  "mini": "/promos/microfonos-inalambricos-tw320-mini.jpg",
-  "productos": [],
-  "precio": 109999,
-  "titulo": "2 micrófonos inalámbricos UHF TW320"
- },
- {
-  "img": "/promos/sanrai-mixer-kg4.jpg",
-  "mini": "/promos/sanrai-mixer-kg4-mini.jpg",
-  "productos": [
-   "MLA2185918861"
-  ],
-  "precio": 119999,
-  "titulo": "Mezcladora DJ Sanrai Mixer KG4"
- },
- {
-  "img": "/promos/tripode-de-parlante.jpg",
-  "mini": "/promos/tripode-de-parlante-mini.jpg",
-  "productos": [],
-  "precio": 37999,
-  "titulo": "Trípode de parlante 1,4 m"
- },
- {
-  "img": "/promos/pie-de-microfono.jpg",
-  "mini": "/promos/pie-de-microfono-mini.jpg",
-  "productos": [],
-  "precio": 19999,
-  "titulo": "Pie de micrófono con clip"
- },
- {
-  "img": "/promos/soporte-microfono-senon-ms02r.jpg",
-  "mini": "/promos/soporte-microfono-senon-ms02r-mini.jpg",
-  "productos": [
-   "MLA2154549139"
-  ],
-  "precio": 19999,
-  "titulo": "Soporte para micrófono Senon MS02R"
- },
- {
-  "img": "/promos/rack-transporte-profesional.jpg",
-  "mini": "/promos/rack-transporte-profesional-mini.jpg",
-  "productos": [],
-  "precio": 399999,
-  "titulo": "Rack de transporte profesional"
- },
- {
-  "img": "/promos/pioneer-pl-z85-usada.jpg",
-  "mini": "/promos/pioneer-pl-z85-usada-mini.jpg",
-  "productos": [
-   "MLA4044653628"
-  ],
-  "precio": 199999,
-  "titulo": "Bandeja Pioneer PL-Z85 (usada en excelente estado)"
- },
- {
-  "img": "/promos/baul-rack-56x53x96.jpg",
-  "mini": "/promos/baul-rack-56x53x96-mini.jpg",
-  "productos": [
-   "MLA2164862511"
-  ],
-  "precio": 399999,
-  "titulo": "Baúl rack de transporte 56x53x96"
- },
- {
-  "img": "/promos/humo-konor-600-pro.jpg",
-  "mini": "/promos/humo-konor-600-pro-mini.jpg",
-  "productos": [
-   "MLA1132890758"
-  ],
-  "precio": 70000,
-  "titulo": "Máquina de humo Konor 600 Pro + 1 L de líquido de regalo",
-  "video": "/promos/humo-konor-600-pro.mp4"
- },
- {
-  "img": "/promos/guitarra-gracia-m2.jpg",
-  "mini": "/promos/guitarra-gracia-m2-mini.jpg",
-  "productos": [
-   "MLA1123201158"
-  ],
-  "precio": 214999,
-  "titulo": "Guitarra criolla Gracia M2"
- },
- {
-  "img": "/promos/guitarra-gracia-m1.jpg",
-  "mini": "/promos/guitarra-gracia-m1-mini.jpg",
-  "productos": [
-   "MLA4040031254"
-  ],
-  "precio": 184999,
-  "titulo": "Guitarra criolla Gracia M1"
- },
- {
-  "img": "/promos/pioneer-xdj-rr.jpg",
-  "mini": "/promos/pioneer-xdj-rr-mini.jpg",
-  "productos": [
-   "MLA2104049287"
-  ],
-  "precio": 2499999,
-  "titulo": "Pioneer DJ XDJ-RR"
- },
- {
-  "img": "/promos/potencia-lexsen-lxa1200.jpg",
-  "mini": "/promos/potencia-lexsen-lxa1200-mini.jpg",
-  "productos": [
-   "MLA2470977604"
-  ],
-  "precio": 499999,
-  "titulo": "Potencia Lexsen LXA1200"
- },
- {
-  "img": "/promos/pioneer-ddj-flx4.jpg",
-  "mini": "/promos/pioneer-ddj-flx4-mini.jpg",
-  "productos": [
-   "MLA2104048141"
-  ],
-  "precio": 799999,
-  "titulo": "Pioneer DJ DDJ-FLX4"
- },
- {
-  "img": "/promos/behringer-c1-demo.jpg",
-  "mini": "/promos/behringer-c1-demo-mini.jpg",
-  "productos": [
-   "MLA825000262"
-  ],
-  "precio": 99999,
-  "titulo": "Micrófono Behringer C-1 (usado en demo)"
- }
+  {
+    "img": "/promos/17-gbr-beam4-doble-faz.jpg",
+    "mini": "/promos/17-gbr-beam4-doble-faz-mini.jpg",
+    "productos": [
+      "MLA3776178976"
+    ],
+    "precio": 799999,
+    "titulo": "GBR Beam 4 – Cabezal móvil doble faz"
+  },
+  {
+    "img": "/promos/18-jahro-bw1540.jpg",
+    "mini": "/promos/18-jahro-bw1540-mini.jpg",
+    "productos": [
+      "MLA1171695129"
+    ],
+    "precio": 89999,
+    "titulo": "Jahro BW-1540 – Woofer 15\""
+  },
+  {
+    "img": "/promos/16-gbr-konor-900.jpg",
+    "mini": "/promos/16-gbr-konor-900-mini.jpg",
+    "productos": [
+      "MLA3922041400"
+    ],
+    "precio": 189999,
+    "titulo": "GBR Konor 900 – ¡Última unidad!"
+  },
+  {
+    "img": "/promos/13-combo-ddj-flx2-cue1.jpg",
+    "mini": "/promos/13-combo-ddj-flx2-cue1-mini.jpg",
+    "productos": [
+      "MLA2146773995",
+      "MLA2103994517"
+    ],
+    "precio": 599999,
+    "titulo": "Combo Pioneer DDJ-FLX2 + auricular HDJ-CUE1 de regalo"
+  },
+  {
+    "img": "/promos/15-dbx-driverack-pa2.jpg",
+    "mini": "/promos/15-dbx-driverack-pa2-mini.jpg",
+    "productos": [
+      "MLA805303679"
+    ],
+    "precio": 1199999,
+    "titulo": "dbx DriveRack PA2 – Procesador de sonido"
+  },
+  {
+    "img": "/promos/14-jbl-eon715.jpg",
+    "mini": "/promos/14-jbl-eon715-mini.jpg",
+    "productos": [
+      "MLA1736355443"
+    ],
+    "precio": 1399999,
+    "titulo": "JBL EON 715 – Bafle potenciado de 15\""
+  },
+  {
+    "img": "/promos/01-jbl-max15.jpg",
+    "mini": "/promos/01-jbl-max15-mini.jpg",
+    "productos": [
+      "MLA3168384374"
+    ],
+    "precio": 999999,
+    "titulo": "JBL Max 15 – Bafle potenciado 350 W"
+  },
+  {
+    "img": "/promos/07-behringer-hpm1000.jpg",
+    "mini": "/promos/07-behringer-hpm1000-mini.jpg",
+    "productos": [
+      "MLA1660149640"
+    ],
+    "precio": 34999,
+    "titulo": "Auriculares Behringer HPM1000",
+    "video": "/promos/07-behringer-hpm1000.mp4"
+  },
+  {
+    "img": "/promos/08-combo-lexsen-soportes.jpg",
+    "mini": "/promos/08-combo-lexsen-soportes-mini.jpg",
+    "productos": [
+      "MLA899207459",
+      "MLA2007201920"
+    ],
+    "precio": 399999,
+    "titulo": "Combo Bafle Lexsen X5 + Soportes SKP STD-4S",
+    "video": "/promos/08-combo-lexsen-soportes.mp4"
+  },
+  {
+    "img": "/promos/11-behringer-hpx2000.jpg",
+    "mini": "/promos/11-behringer-hpx2000-mini.jpg",
+    "productos": [
+      "MLA878749913"
+    ],
+    "precio": 49999,
+    "titulo": "Auriculares Behringer HPX2000",
+    "video": "/promos/11-behringer-hpx2000.mp4"
+  },
+  {
+    "img": "/promos/12-behringer-bdj1000.jpg",
+    "mini": "/promos/12-behringer-bdj1000-mini.jpg",
+    "productos": [
+      "MLA1450651093"
+    ],
+    "precio": 79999,
+    "titulo": "Auriculares Behringer BDJ1000",
+    "video": "/promos/12-behringer-bdj1000.mp4"
+  },
+  {
+    "img": "/promos/humo-stratus-400-led.jpg",
+    "mini": "/promos/humo-stratus-400-led-mini.jpg",
+    "productos": [
+      "MLA4222506114"
+    ],
+    "precio": 64999,
+    "titulo": "Máquina de humo Tecshow Stratus 400 LED"
+  },
+  {
+    "img": "/promos/tripode-parlante-gbr.jpg",
+    "mini": "/promos/tripode-parlante-gbr-mini.jpg",
+    "productos": [],
+    "precio": 49999,
+    "titulo": "Trípode de parlante GBR"
+  },
+  {
+    "img": "/promos/pandereta-rmx-pa99.jpg",
+    "mini": "/promos/pandereta-rmx-pa99-mini.jpg",
+    "productos": [],
+    "precio": 19999,
+    "titulo": "Pandereta de madera RMX PA-99"
+  },
+  {
+    "img": "/promos/shure-svx24-pg28.jpg",
+    "mini": "/promos/shure-svx24-pg28-mini.jpg",
+    "productos": [
+      "MLA4209583266"
+    ],
+    "precio": 999999,
+    "titulo": "Shure SVX24/PG28 inalámbrico"
+  },
+  {
+    "img": "/promos/gbr-pl1500.jpg",
+    "mini": "/promos/gbr-pl1500-mini.jpg",
+    "productos": [
+      "MLA3112009144"
+    ],
+    "precio": 749999,
+    "titulo": "Bafle activo GBR PL1500"
+  },
+  {
+    "img": "/promos/tripode-onn-camara.jpg",
+    "mini": "/promos/tripode-onn-camara-mini.jpg",
+    "productos": [],
+    "precio": 79999,
+    "titulo": "Trípode ONN para cámara"
+  },
+  {
+    "img": "/promos/proyector-woohug-vf240.jpg",
+    "mini": "/promos/proyector-woohug-vf240-mini.jpg",
+    "productos": [],
+    "precio": 199999,
+    "titulo": "Mini proyector Woohug VF240 (usado como nuevo)"
+  },
+  {
+    "img": "/promos/proyector-poyank-tp01.jpg",
+    "mini": "/promos/proyector-poyank-tp01-mini.jpg",
+    "productos": [],
+    "precio": 219999,
+    "titulo": "Proyector Poyank TP01 (usado como nuevo)"
+  },
+  {
+    "img": "/promos/proyector-tmy-v08.jpg",
+    "mini": "/promos/proyector-tmy-v08-mini.jpg",
+    "productos": [],
+    "precio": 169999,
+    "titulo": "Proyector mini Tmy V08 1080p Bluetooth (usado como nuevo)"
+  },
+  {
+    "img": "/promos/proyector-mini-multimedia.jpg",
+    "mini": "/promos/proyector-mini-multimedia-mini.jpg",
+    "productos": [],
+    "precio": 249999,
+    "titulo": "Proyector mini multimedia"
+  },
+  {
+    "img": "/promos/anvil-flightcase.jpg",
+    "mini": "/promos/anvil-flightcase-mini.jpg",
+    "productos": [],
+    "precio": 399999,
+    "titulo": "Anvil flightcase con ruedas 52x52x44"
+  },
+  {
+    "img": "/promos/crossover-behringer-cx3400.jpg",
+    "mini": "/promos/crossover-behringer-cx3400-mini.jpg",
+    "productos": [
+      "MLA1370027419"
+    ],
+    "precio": 399999,
+    "titulo": "Crossover Behringer CX3400"
+  },
+  {
+    "img": "/promos/proyector-led-control.jpg",
+    "mini": "/promos/proyector-led-control-mini.jpg",
+    "productos": [],
+    "precio": 199999,
+    "titulo": "Proyector LED con control remoto (usado como nuevo)"
+  },
+  {
+    "img": "/promos/capsula-portacapsula-at3600.jpg",
+    "mini": "/promos/capsula-portacapsula-at3600-mini.jpg",
+    "productos": [],
+    "precio": 99999,
+    "titulo": "Cápsula + portacápsula símil AT3600 con accesorios"
+  },
+  {
+    "img": "/promos/bandeja-tocadiscos-parlante.jpg",
+    "mini": "/promos/bandeja-tocadiscos-parlante-mini.jpg",
+    "productos": [],
+    "precio": 179999,
+    "titulo": "Bandeja tocadiscos con parlante (usada como nueva)"
+  },
+  {
+    "img": "/promos/bandeja-crosley.jpg",
+    "mini": "/promos/bandeja-crosley-mini.jpg",
+    "productos": [],
+    "precio": 179999,
+    "titulo": "Bandeja giradiscos Crosley con parlante"
+  },
+  {
+    "img": "/promos/tocadiscos-bass-jaxx.jpg",
+    "mini": "/promos/tocadiscos-bass-jaxx-mini.jpg",
+    "productos": [],
+    "precio": 149999,
+    "titulo": "Tocadiscos Bass Jaxx SP-0088A"
+  },
+  {
+    "img": "/promos/behringer-hpm1100.jpg",
+    "mini": "/promos/behringer-hpm1100-mini.jpg",
+    "productos": [
+      "MLA3347205130"
+    ],
+    "precio": 34999,
+    "titulo": "Auricular Behringer HPM1100"
+  },
+  {
+    "img": "/promos/rgblink-c1us.jpg",
+    "mini": "/promos/rgblink-c1us-mini.jpg",
+    "productos": [
+      "MLA4086392848"
+    ],
+    "precio": 2499999,
+    "titulo": "Procesador de video RGBlink C1US"
+  },
+  {
+    "img": "/promos/traktor-kontrol-s4.jpg",
+    "mini": "/promos/traktor-kontrol-s4-mini.jpg",
+    "productos": [],
+    "precio": 499999,
+    "titulo": "Controlador Traktor Kontrol S4"
+  },
+  {
+    "img": "/promos/microfonos-inalambricos-tw320.jpg",
+    "mini": "/promos/microfonos-inalambricos-tw320-mini.jpg",
+    "productos": [],
+    "precio": 109999,
+    "titulo": "2 micrófonos inalámbricos UHF TW320"
+  },
+  {
+    "img": "/promos/sanrai-mixer-kg4.jpg",
+    "mini": "/promos/sanrai-mixer-kg4-mini.jpg",
+    "productos": [
+      "MLA2185918861"
+    ],
+    "precio": 119999,
+    "titulo": "Mezcladora DJ Sanrai Mixer KG4"
+  },
+  {
+    "img": "/promos/tripode-de-parlante.jpg",
+    "mini": "/promos/tripode-de-parlante-mini.jpg",
+    "productos": [],
+    "precio": 37999,
+    "titulo": "Trípode de parlante 1,4 m"
+  },
+  {
+    "img": "/promos/pie-de-microfono.jpg",
+    "mini": "/promos/pie-de-microfono-mini.jpg",
+    "productos": [],
+    "precio": 19999,
+    "titulo": "Pie de micrófono con clip"
+  },
+  {
+    "img": "/promos/soporte-microfono-senon-ms02r.jpg",
+    "mini": "/promos/soporte-microfono-senon-ms02r-mini.jpg",
+    "productos": [
+      "MLA2154549139"
+    ],
+    "precio": 19999,
+    "titulo": "Soporte para micrófono Senon MS02R"
+  },
+  {
+    "img": "/promos/rack-transporte-profesional.jpg",
+    "mini": "/promos/rack-transporte-profesional-mini.jpg",
+    "productos": [],
+    "precio": 399999,
+    "titulo": "Rack de transporte profesional"
+  },
+  {
+    "img": "/promos/pioneer-pl-z85-usada.jpg",
+    "mini": "/promos/pioneer-pl-z85-usada-mini.jpg",
+    "productos": [
+      "MLA4044653628"
+    ],
+    "precio": 199999,
+    "titulo": "Bandeja Pioneer PL-Z85 (usada en excelente estado)"
+  },
+  {
+    "img": "/promos/baul-rack-56x53x96.jpg",
+    "mini": "/promos/baul-rack-56x53x96-mini.jpg",
+    "productos": [
+      "MLA2164862511"
+    ],
+    "precio": 399999,
+    "titulo": "Baúl rack de transporte 56x53x96"
+  },
+  {
+    "img": "/promos/humo-konor-600-pro.jpg",
+    "mini": "/promos/humo-konor-600-pro-mini.jpg",
+    "productos": [
+      "MLA1132890758"
+    ],
+    "precio": 70000,
+    "titulo": "Máquina de humo Konor 600 Pro + 1 L de líquido de regalo",
+    "video": "/promos/humo-konor-600-pro.mp4"
+  },
+  {
+    "img": "/promos/guitarra-gracia-m2.jpg",
+    "mini": "/promos/guitarra-gracia-m2-mini.jpg",
+    "productos": [
+      "MLA1123201158"
+    ],
+    "precio": 214999,
+    "titulo": "Guitarra criolla Gracia M2"
+  },
+  {
+    "img": "/promos/guitarra-gracia-m1.jpg",
+    "mini": "/promos/guitarra-gracia-m1-mini.jpg",
+    "productos": [
+      "MLA4040031254"
+    ],
+    "precio": 184999,
+    "titulo": "Guitarra criolla Gracia M1"
+  },
+  {
+    "img": "/promos/pioneer-xdj-rr.jpg",
+    "mini": "/promos/pioneer-xdj-rr-mini.jpg",
+    "productos": [
+      "MLA2104049287"
+    ],
+    "precio": 2499999,
+    "titulo": "Pioneer DJ XDJ-RR"
+  },
+  {
+    "img": "/promos/potencia-lexsen-lxa1200.jpg",
+    "mini": "/promos/potencia-lexsen-lxa1200-mini.jpg",
+    "productos": [
+      "MLA2470977604"
+    ],
+    "precio": 499999,
+    "titulo": "Potencia Lexsen LXA1200"
+  },
+  {
+    "img": "/promos/pioneer-ddj-flx4.jpg",
+    "mini": "/promos/pioneer-ddj-flx4-mini.jpg",
+    "productos": [
+      "MLA2104048141"
+    ],
+    "precio": 799999,
+    "titulo": "Pioneer DJ DDJ-FLX4"
+  },
+  {
+    "img": "/promos/behringer-c1-demo.jpg",
+    "mini": "/promos/behringer-c1-demo-mini.jpg",
+    "productos": [
+      "MLA825000262"
+    ],
+    "precio": 99999,
+    "titulo": "Micrófono Behringer C-1 (usado en demo)"
+  }
 ]
