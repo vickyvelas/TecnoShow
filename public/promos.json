@@ -1,5 +1,56 @@
 [
  {
+  "img": "/promos/16-gbr-konor-900.jpg",
+  "mini": "/promos/16-gbr-konor-900-mini.jpg",
+  "productos": [
+   "MLA3922041400"
+  ],
+  "precio": 189999,
+  "titulo": "GBR Konor 900 – ¡Última unidad!",
+  "video": "/promos/16-gbr-konor-900.mp4"
+ },
+ {
+  "img": "/promos/13-combo-ddj-flx2-cue1.jpg",
+  "mini": "/promos/13-combo-ddj-flx2-cue1-mini.jpg",
+  "productos": [
+   "MLA2146773995",
+   "MLA2103994517"
+  ],
+  "precio": 599999,
+  "titulo": "Combo Pioneer DDJ-FLX2 + auricular HDJ-CUE1 de regalo",
+  "video": "/promos/13-combo-ddj-flx2-cue1.mp4"
+ },
+ {
+  "img": "/promos/15-dbx-driverack-pa2.jpg",
+  "mini": "/promos/15-dbx-driverack-pa2-mini.jpg",
+  "productos": [
+   "MLA805303679"
+  ],
+  "precio": 1199999,
+  "titulo": "dbx DriveRack PA2 – Procesador de sonido",
+  "video": "/promos/15-dbx-driverack-pa2.mp4"
+ },
+ {
+  "img": "/promos/14-jbl-eon715.jpg",
+  "mini": "/promos/14-jbl-eon715-mini.jpg",
+  "productos": [
+   "MLA1736355443"
+  ],
+  "precio": 1399999,
+  "titulo": "JBL EON 715 – Bafle potenciado de 15\"",
+  "video": "/promos/14-jbl-eon715.mp4"
+ },
+ {
+  "img": "/promos/01-jbl-max15.jpg",
+  "mini": "/promos/01-jbl-max15-mini.jpg",
+  "productos": [
+   "MLA3168384374"
+  ],
+  "precio": 999999,
+  "titulo": "JBL Max 15 – Bafle potenciado 350 W",
+  "video": "/promos/01-jbl-max15.mp4"
+ },
+ {
   "img": "/promos/07-behringer-hpm1000.jpg",
   "mini": "/promos/07-behringer-hpm1000-mini.jpg",
   "productos": [
