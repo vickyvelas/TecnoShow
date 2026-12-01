@@ -48,7 +48,7 @@ for x in cat:
 header{{background:#111;padding:10px 16px}}header a{{color:#fff;font-weight:700;text-decoration:none}}.g{{display:flex;gap:8px;overflow-x:auto}}.g img{{height:260px;background:#fff;border-radius:8px}}
 .pr{{font-size:28px;font-weight:700}}.tr{{color:#0a7d32}}.b{{display:inline-block;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:6px 6px 0 0}}
 .wa{{background:#25d366;color:#fff}}.st{{background:#111;color:#fff}}ul.c{{padding-left:18px}}table{{border-collapse:collapse;width:100%;background:#fff}}td,th{{border-bottom:1px solid #eee;padding:6px;text-align:left;font-size:14px}}pre{{white-space:pre-wrap;font:inherit}}</style>
-</head><body><header><a href="/">TecnoShow</a></header><main>
+<script defer src="/_vercel/insights/script.js"></script></head><body><header><a href="/">TecnoShow</a></header><main>
 <h1>{E(x['nombre'])}</h1><div class="g">{''.join(f'<img src="{E(u)}" alt="{E(x["nombre"])}" loading="lazy">' for u in imgs)}</div>
 {f'<p class="pr">{precio(p)}</p><p class="tr">{precio(round(p * .9))} pagando por transferencia (10% OFF)</p>' if p and stock else '<p><b>Sin stock por ahora.</b> Consultanos por reingreso.</p>'}
 <a class="b wa" href="https://wa.me/{WA}?text={msg}">Consultar por WhatsApp</a><a class="b st" href="/#{x['sku']}">Ver en la tienda</a>
