@@ -1123,7 +1123,10 @@ function armarReels(){
   // videos que están en tus publicaciones de Mercado Libre
   (Array.isArray(RAW_REELS[2])?RAW_REELS[2]:[]).forEach(e=>{const p=byId[e.sku];if(p)add(p,[p],e.video,e.th)});
   // primero los de Mercado Libre (arrancan solos), después los de Drive
-  {const hls=r=>/\.(m3u8|mp4)$/.test(r.src);REELS=mezclar(out.filter(hls)).concat(mezclar(out.filter(r=>!hls(r))))}
+  {const hls=r=>/\.(m3u8|mp4)$/.test(r.src);
+   const menor=r=>{const q=r.p;if(!q)return 1;return q.c==="Cables y conectores"||/^(pack\s+\d+\s+)?(fichas?|conector|adaptador|cable|l[aá]mparas?|lamparitas?|focos?|bombitas?|tubos?)\b/i.test(q.t)||/l[aá]mpara|foco|ficha|conector|cable/i.test(q.sc||"")?1:0};
+   const ord=l=>mezclar(l.filter(r=>!menor(r))).concat(mezclar(l.filter(menor)));
+   REELS=ord(out.filter(hls)).concat(ord(out.filter(r=>!hls(r))))}
 }
 function cargarReels(){
   if(reelsPedidos){armarReels();return}reelsPedidos=true;
