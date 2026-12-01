@@ -24,24 +24,6 @@
 "mediana": 1029368
 },
 {
-"sku": "MLA1751712359",
-"nombre": "Vivitar Bateria Portatil Power Bank 2200 Mah Color Rojo",
-"precio": 10498,
-"mediana": 14000
-},
-{
-"sku": "MLA1752264876",
-"nombre": "Cable De 2 Rca A 2 Rca De 5 Metros A 90 Grados Con Remoto ",
-"precio": 24441,
-"mediana": 63557
-},
-{
-"sku": "MLA2143932313",
-"nombre": "Ficha Conector Mini-uhf Macho A Cable Coaxial Adaptador Prof",
-"precio": 9999,
-"mediana": 16500
-},
-{
 "sku": "MLA2168969063",
 "nombre": "Combo 2 Sparta X L Cabezal Móvil Doble Cara: Wash & Strobo",
 "precio": 1979998,
@@ -84,16 +66,16 @@
 "mediana": 101660
 },
 {
-"sku": "MLA3453253678",
-"nombre": "Efecto Led Dual Gem Led American Dj",
-"precio": 577498,
-"mediana": 1185300
-},
-{
 "sku": "MLA3453757586",
 "nombre": "Soporte De Parlante Samson Para Bafle Ls50p",
 "precio": 89999,
 "mediana": 179110
+},
+{
+"sku": "MLA3471136398",
+"nombre": "Pack 5 Conector Uhf Macho Pl259 A Coaxial Rg58 Soldable",
+"precio": 46198,
+"mediana": 63328
 },
 {
 "sku": "MLA3690635472",
@@ -120,12 +102,6 @@
 "mediana": 25562
 },
 {
-"sku": "MLA657860083",
-"nombre": "Cargador Powerbank Vivitar 2200mah Usb Rápido",
-"precio": 9898,
-"mediana": 18009
-},
-{
 "sku": "MLA671821096",
 "nombre": "Parábola Par 64 Reemplazo Óptica Lámpara Par 64 Sin Lampara ",
 "precio": 12703,
@@ -136,6 +112,12 @@
 "nombre": "Paño De Bandeja Giradiscos Marca Stanton",
 "precio": 20998,
 "mediana": 36500
+},
+{
+"sku": "MLA858428854",
+"nombre": "Adaptador Bnc Hembra A Hembra Empalme Union Conector Rg58",
+"precio": 6598,
+"mediana": 14631
 },
 {
 "sku": "MLA861793576",
@@ -153,7 +135,7 @@
 "sku": "MLA873003979",
 "nombre": " Adaptador Plug 3.5 Hembra Mono A Rca Macho Mono Plástico ",
 "precio": 2205,
-"mediana": 3159
+"mediana": 3247
 },
 {
 "sku": "MLA897428139",

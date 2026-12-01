@@ -44,6 +44,37 @@ def mismo(mio, otro):
         if m not in mb and any(re.sub(r'^[\d.]+', '', n) == u for n in mb): return False
     return True
 _cat0 = {x['sku']: x['nombre'] for x in json.load(open('public/catalogo-ml.json'))}
+# marcas: si mi título nombra una marca conocida (Roland, Ionify, Tecshow...), el otro tiene que tener la misma
+GENERICAS = {'generica', 'generico', 'generic', 'led', 'pro', 'audio', 'sin', 'marca', 'otro', 'otros', 'original', 'premium', 'time'}
+MARCAS = set()
+for x in json.load(open('public/catalogo-ml.json')):
+    t = tok(x.get('marca') or '')
+    if t:
+        for w in (t[0], ''.join(t)):
+            if len(w) >= 3 and w not in GENERICAS and not w.isdigit(): MARCAS.add(w)
+MARCAS |= {'tecshow', 'tecnoshow', 'roland', 'yamaha', 'kawai', 'casio', 'korg', 'sony', 'philips', 'samsung', 'qcy', 'ionify', 'gadnic',
+           'audiopipe', 'vivitar', 'noga', 'sit', 'ljd', 'lane', 'cablelab', 'proel', 'venetian', 'alesis', 'akg', 'sennheiser', 'audiotechnica', 'peavey', 'fender', 'ibanez'}
+def marcas(s):
+    t = tok(s); return (set(t) | {a + b for a, b in zip(t, t[1:])}) & MARCAS
+_mismo0 = mismo
+def mismo(mio, otro):
+    bm = marcas(mio)
+    if bm and not bm & (set(tok(otro)) | {a + b for a, b in zip(tok(otro), tok(otro)[1:])}): return False
+    a, b = tok(mio), tok(otro); sa, sb = set(a), set(b)
+    # repuestos/adaptadores: si el mío lo es y el otro no, es otro producto (y al revés lo filtra ml_precios.js)
+    if sa & {'repuesto', 'adaptador', 'vincha'} and not sb & (sa & {'repuesto', 'adaptador', 'vincha'}): return False
+    # tipos de ficha: todas las del mío tienen que estar en el otro (xlr = canon, 6.5 = 6.3)
+    norm_c = lambda ss: {('xlr' if w == 'canon' else w) for w in ss}
+    CONN = {'rca', 'bnc', 'uhf', 'din', 'speakon', 'xlr', 'tnc', 'sma', 'usb', 'hdmi', 'rj45', 'powercom', 'interlock'}
+    if not (norm_c(sa) & CONN) - {'usb'} <= norm_c(sb): return False
+    if (norm_c(sb) & CONN) - norm_c(sa) - {'usb'}: return False
+    # misma marca: si el otro trae un código de modelo que el mío no tiene (h2o, fs560), es otro modelo
+    cod = lambda t: {w for w in t if re.search(r'[a-z]', w) and re.search(r'\d', w)}
+    raw = lambda s: re.findall(r'[a-z0-9]+', unicodedata.normalize('NFD', s).encode('ascii', 'ignore').decode().lower())
+    unid = lambda w: re.fullmatch(r'\d+(?:v|w|a|m|mt|mts|mm|cm|mah|kg|db|dbi|hz|ch|p|x|u|un|k|gb)', w)
+    cods_b = {w for w in cod(raw(otro)) if not unid(w)}
+    if bm and not {w for w in cod(raw(mio)) if not unid(w)} and cods_b: return False
+    return _mismo0(mio, otro)
 for sku, v in res.items():
     if sku not in _cat0: continue
     keep = [i for i in range(len(v[2])) if mismo(_cat0[sku], v[3][i] or '')]
