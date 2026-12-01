@@ -900,7 +900,7 @@ function destacados(){
   const cnt={};P.forEach(x=>{if(logoDe(x.b))cnt[x.b]=(cnt[x.b]||0)+(x.a?1:.1)});
   const vist=new Set();const marcas=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).filter(([m])=>{const l=logoDe(m);return vist.has(l)?0:vist.add(l)}).sort((a,b)=>norm(a[0]).localeCompare(norm(b[0])));
   const mk=marcas.length?`<div class="marcas">${marcas.map(([m])=>`<button data-f="brand" data-v="${esc(m)}" title="${esc(m)}"><img src="${logoDe(m)}" alt="${esc(m)}"></button>`).join("")}</div>`:"";
-  return segs+mk+promosRow()+fila("🔥 Ofertas",uno(of),` <button class="vermas" onclick="document.querySelector('#cats .ofertas').click()">Ver todas</button>`)+fila("Equipos destacados",uno(fu))+`<h2 class="todos">Todos los productos</h2>`;
+  return segs+mk+fila("🔥 Ofertas",uno(of),` <button class="vermas" onclick="document.querySelector('#cats .ofertas').click()">Ver todas</button>`)+fila("Equipos destacados",uno(fu))+promosRow()+`<h2 class="todos">Todos los productos</h2>`;
 }
 function renderList(){
   document.querySelector("main .wrap").classList.remove("solo");
@@ -922,9 +922,9 @@ function renderList(){
     <button class="filt-btn" id="openF">Filtros</button>
     <label>Ordenar por <select id="sort"><option value="rel">Más relevantes</option><option value="lo">Menor precio</option><option value="hi">Mayor precio</option><option value="az">Nombre A–Z</option></select></label></div>
     ${chips()}
-    ${inicio?destacados():(st.oferta&&st.page===1?promosRow():"")}
+    ${inicio?destacados():""}
     ${slice.length?`<div class="grid">${slice.map(card).join("")}</div>`:st.oferta?`<div class="empty">Todavía no hay ofertas publicadas. <a href="https://wa.me/${WA}?text=${encodeURIComponent("Hola TecnoShow! Qué ofertas tienen hoy?")}" target="_blank" rel="noopener">Escribinos</a> y te contamos las promos del momento.</div>`:`<div class="empty">No encontramos productos con esos filtros. Probá quitando alguno o <a href="https://wa.me/${WA}" target="_blank" rel="noopener">consultanos por WhatsApp</a>.</div>`}
-    ${pg}`;
+    ${st.oferta&&!inicio?promosRow():""}${pg}`;
   $("#sort").value=st.sort;
   [...document.querySelectorAll("#cats button")].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.o?st.oferta:(!st.oferta&&b.dataset.c===st.cat&&!st.q&&(b.dataset.s?st.sub===b.dataset.s:st.sub!=="Líquidos")))));
 }
