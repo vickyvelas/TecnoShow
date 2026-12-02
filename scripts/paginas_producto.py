@@ -24,7 +24,7 @@ def slug(t):
 def precio(n): return '$ ' + f'{int(n):,}'.replace(',', '.')
 
 E = html.escape
-usados, urls = set(), []
+usados, urls, gfeed = set(), [], []
 for x in cat:
     if not x.get('nombre') or x['sku'] in ocultos: continue
     s = slug(x['nombre'])
@@ -58,9 +58,20 @@ header{{background:#111;padding:10px 16px}}header a{{color:#fff;font-weight:700;
 </main></body></html>"""
     os.makedirs(os.path.join(OUT, s), exist_ok=True); open(os.path.join(OUT, s, 'index.html'), 'w', encoding='utf-8').write(page)
     urls.append(f"{SITE}/p/{s}/")
+    if p and stock and imgs:
+        gfeed.append([x['sku'], x['nombre'].strip()[:150], re.sub(r'\s+', ' ', desc or x['nombre'])[:4900], 'in_stock', 'new',
+                      f'{p:.2f} ARS', f'{SITE}/p/{s}/', imgs[0].replace('-F.webp', '-F.jpg'),
+                      ','.join(u.replace('-F.webp', '-F.jpg') for u in imgs[1:6]), (x.get('marca') or 'TecnoShow').strip()[:70],
+                      x.get('categoria', ''), 'no'])
 with open(os.path.join(PUB, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     f.write(f'  <url><loc>{SITE}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>\n')
     f.writelines(f'  <url><loc>{u}</loc></url>\n' for u in urls)
     f.write('</urlset>\n')
-print(len(urls), 'páginas de producto')
+import csv
+with open(os.path.join(PUB, 'google-merchant.tsv'), 'w', newline='', encoding='utf-8') as f:
+    w = csv.writer(f, delimiter='\t')
+    w.writerow(['id', 'title', 'description', 'availability', 'condition', 'price', 'link', 'image_link',
+                'additional_image_link', 'brand', 'product_type', 'identifier_exists'])
+    w.writerows(gfeed)
+print(len(urls), 'páginas de producto,', len(gfeed), 'en google-merchant.tsv')
