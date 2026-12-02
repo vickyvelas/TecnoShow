@@ -506,5 +506,14 @@
     ],
     "precio": 299999,
     "titulo": "Shure SE215 – Promo Navidad"
+  },
+  {
+    "img": "/promos/34-tecshow-rack-anvil-10-nebula-quad-14.jpg",
+    "mini": "/promos/34-tecshow-rack-anvil-10-nebula-quad-14-mini.jpg",
+    "productos": [
+      "MLA3189973010"
+    ],
+    "precio": 999999,
+    "titulo": "Rack Anvil con 10 Nebula Quad 14 – Super TecnoPromo"
   }
 ]
