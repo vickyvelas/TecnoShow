@@ -687,6 +687,11 @@ html,body{overflow-x:clip;max-width:100%}
 .bnav a{height:48px!important;font-size:10.5px!important;gap:1px!important}
 .bnav svg{width:20px!important;height:20px!important}
 .bnav .rl i{width:24px!important;height:24px!important;border-radius:7px!important}.bnav .rl i svg{width:13px!important;height:13px!important}
+.mpbuy{display:flex;gap:8px;align-items:center;width:100%}.mpbuy label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;flex:none}.mpbuy select{padding:8px;border-radius:8px;border:1px solid var(--line)}
+.btn.mp{background:#009ee3;color:#fff;border:0;flex:1;font-weight:800;cursor:pointer}.btn.mp:disabled{opacity:.7}
+.mpnota{display:block;color:var(--muted);font-size:12px;margin-top:-2px;width:100%}
+.mpaviso{position:fixed;left:50%;top:90px;transform:translateX(-50%);z-index:200;width:min(460px,92vw);background:var(--surface);color:var(--fg);border:2px solid #00a650;border-radius:14px;padding:16px 40px 16px 16px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.mpaviso.error{border-color:#e5484d}.mpaviso.pendiente{border-color:#f5a524}.mpaviso p{margin:0 0 10px;font-weight:600}.mpaviso>button{position:absolute;right:8px;top:8px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted)}
 </style>
 
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -1003,6 +1008,7 @@ function renderProduct(id){
       ${p.a?"":`<p style="margin:0;color:var(--muted);font-size:14px">Por ahora no tenemos stock de este producto. Escribinos y te avisamos cuando reingresa o te ofrecemos una alternativa.</p>`}
       <div class="buy">
         <a class="btn wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${waIcon} ${p.a&&p.p?"Comprar por WhatsApp con 10% OFF":"Consultar por WhatsApp"}</a>
+        ${PAGO_ON&&p.a&&p.p&&/^MLA/.test(p.id)?`<div class="mpbuy"><label>Cant. <select id="mpq">${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join("")}</select></label><button class="btn mp" data-mp="${esc(p.id)}">Pagar con Mercado Pago</button></div><small class="mpnota">Tarjeta, cuotas, débito o dinero en Mercado Pago. Te confirmamos stock y envío por WhatsApp en el día.</small>`:""}
         ${p.u?`<a class="btn ${p.a?"ml":"ghost"}" href="${mlLink(p)}" target="_blank" rel="noopener">${p.a?"Comprar en Mercado Libre":"Ver publicación en Mercado Libre"}</a>`:""}
       </div>
     </div>
@@ -1182,6 +1188,16 @@ function abrirPromo(i){const n=PROMOS.length;if(!n)return;pmi=(i+n)%n;const x=PR
   $("#rv").hidden=false;document.body.style.overflow="hidden"}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-promo]");if(!t)return;e.preventDefault();abrirPromo(+t.dataset.promo)});
 pPromos.then(d=>{PROMOS=Array.isArray(d)?d:[];if(PROMOS.length&&typeof route==="function"&&Object.keys(byId).length)route()});
+
+let PAGO_ON=false;fetch("/api/pago").then(r=>r.ok?r.json():{}).then(d=>{if(d.ok){PAGO_ON=true;if(/^#/.test(location.hash)&&typeof route==="function")route()}}).catch(()=>{});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-mp]");if(!b)return;e.preventDefault();const q=+(document.getElementById("mpq")?.value||1);
+  b.disabled=true;const t=b.textContent;b.textContent="Abriendo Mercado Pago…";
+  try{const r=await fetch("/api/pago",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:b.dataset.mp,qty:q})});const d=await r.json();
+    if(d.url){location.href=d.url;return}throw 0}catch(_){b.textContent="No se pudo abrir el pago, escribinos por WhatsApp";setTimeout(()=>{b.textContent=t;b.disabled=false},4000)}});
+(function(){const m=new URLSearchParams(location.search).get("pago");if(!m)return;
+  const txt={ok:"¡Gracias por tu compra! 🎉 Ya recibimos tu pago. En el día te escribimos por WhatsApp para coordinar el envío o el retiro.",pendiente:"Tu pago quedó pendiente. Cuando Mercado Pago lo acredite te escribimos por WhatsApp.",error:"El pago no se pudo completar. Podés intentarlo de nuevo o escribirnos por WhatsApp."}[m];if(!txt)return;
+  const d=document.createElement("div");d.className="mpaviso "+m;d.innerHTML=`<p>${txt}</p><a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent("Hola! Acabo de pagar por la página tecnoshow.com.ar")}" target="_blank" rel="noopener">${waIcon} Escribinos</a><button aria-label="Cerrar">✕</button>`;
+  document.body.appendChild(d);d.querySelector("button").onclick=()=>d.remove();history.replaceState(null,"",location.pathname+location.hash)})();
 function cerrarReel(){pmi=-1;$("#rvP").onclick=()=>abrirReel(ri-1);$("#rvN").onclick=()=>abrirReel(ri+1);soltar($("#rvF"));$("#rv").hidden=true;$("#rvF").innerHTML="";document.body.style.overflow=""}
 $("#rvX").onclick=cerrarReel;$("#rvP").onclick=()=>abrirReel(ri-1);$("#rvN").onclick=()=>abrirReel(ri+1);
 $("#rv").addEventListener("click",e=>{if(e.target.id==="rv")cerrarReel();if(e.target.closest(".ip-go"))cerrarReel()});
