@@ -66,6 +66,7 @@ header{{background:#111;padding:10px 16px}}header a{{color:#fff;font-weight:700;
 with open(os.path.join(PUB, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     f.write(f'  <url><loc>{SITE}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>\n')
+    f.write(f'  <url><loc>{SITE}/devoluciones/</loc></url>\n')
     f.writelines(f'  <url><loc>{u}</loc></url>\n' for u in urls)
     f.write('</urlset>\n')
 import csv
