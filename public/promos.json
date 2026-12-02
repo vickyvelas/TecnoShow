@@ -1,5 +1,15 @@
 [
   {
+    "img": "/promos/20-skp-pro33k-kit-pies.jpg",
+    "mini": "/promos/20-skp-pro33k-kit-pies-mini.jpg",
+    "productos": [
+      "MLA875475324",
+      "MLA2154549139"
+    ],
+    "precio": 249999,
+    "titulo": "Kit SKP PRO 33K: 3 micrófonos + 3 pies rectos"
+  },
+  {
     "img": "/promos/17-gbr-beam4-doble-faz.jpg",
     "mini": "/promos/17-gbr-beam4-doble-faz-mini.jpg",
     "productos": [
