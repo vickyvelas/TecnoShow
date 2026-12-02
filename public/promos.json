@@ -389,5 +389,122 @@
     ],
     "precio": 99999,
     "titulo": "Micrófono Behringer C-1 (usado en demo)"
+  },
+  {
+    "img": "/promos/21-pioneer-ddj-flx4.jpg",
+    "mini": "/promos/21-pioneer-ddj-flx4-mini.jpg",
+    "productos": [
+      "MLA2104048141"
+    ],
+    "precio": 799999,
+    "titulo": "Pioneer DDJ-FLX4 – Promo Navidad"
+  },
+  {
+    "img": "/promos/22-shure-sm58.jpg",
+    "mini": "/promos/22-shure-sm58-mini.jpg",
+    "productos": [
+      "MLA3163863144"
+    ],
+    "precio": 349999,
+    "titulo": "Shure SM58 – Promo Navidad"
+  },
+  {
+    "img": "/promos/23-apogee-h36.jpg",
+    "mini": "/promos/23-apogee-h36-mini.jpg",
+    "productos": [
+      "MLA1763055535"
+    ],
+    "precio": 1399999,
+    "titulo": "Potencia Apogee H36 – Promo Navidad"
+  },
+  {
+    "img": "/promos/24-behringer-xr18.jpg",
+    "mini": "/promos/24-behringer-xr18-mini.jpg",
+    "productos": [
+      "MLA1913263454"
+    ],
+    "precio": 1499999,
+    "titulo": "Behringer XR18 – Promo Navidad"
+  },
+  {
+    "img": "/promos/25-behringer-eurolive-b112w.jpg",
+    "mini": "/promos/25-behringer-eurolive-b112w-mini.jpg",
+    "productos": [
+      "MLA4030623746"
+    ],
+    "precio": 1199999,
+    "titulo": "Behringer Eurolive B112W – Promo Navidad"
+  },
+  {
+    "img": "/promos/26-behringer-eurolive-b115w.jpg",
+    "mini": "/promos/26-behringer-eurolive-b115w-mini.jpg",
+    "productos": [
+      "MLA3153630596"
+    ],
+    "precio": 1399999,
+    "titulo": "Behringer Eurolive B115W – Promo Navidad"
+  },
+  {
+    "img": "/promos/27-behringer-c1.jpg",
+    "mini": "/promos/27-behringer-c1-mini.jpg",
+    "productos": [
+      "MLA825000262"
+    ],
+    "precio": 189999,
+    "titulo": "Micrófono Behringer C-1 – Promo Navidad"
+  },
+  {
+    "img": "/promos/28-gbr-konor-1500-pro.jpg",
+    "mini": "/promos/28-gbr-konor-1500-pro-mini.jpg",
+    "productos": [
+      "MLA3634636670"
+    ],
+    "precio": 379999,
+    "titulo": "GBR Konor 1500 Pro – Promo Navidad"
+  },
+  {
+    "img": "/promos/29-gbr-konor-1200-pro.jpg",
+    "mini": "/promos/29-gbr-konor-1200-pro-mini.jpg",
+    "productos": [
+      "MLA3637006344"
+    ],
+    "precio": 309999,
+    "titulo": "GBR Konor 1200 Pro – Promo Navidad"
+  },
+  {
+    "img": "/promos/30-gbr-uhf-430-kit-4-mics.jpg",
+    "mini": "/promos/30-gbr-uhf-430-kit-4-mics-mini.jpg",
+    "productos": [
+      "MLA1374586441"
+    ],
+    "precio": 449999,
+    "titulo": "GBR UHF-430 kit 4 micrófonos – Promo Navidad"
+  },
+  {
+    "img": "/promos/31-pioneer-plx500-blanca.jpg",
+    "mini": "/promos/31-pioneer-plx500-blanca-mini.jpg",
+    "productos": [
+      "MLA4022479810"
+    ],
+    "precio": 1199999,
+    "titulo": "Pioneer PLX-500 blanca – Promo Navidad"
+  },
+  {
+    "img": "/promos/32-tecshow-sparta-xl.jpg",
+    "mini": "/promos/32-tecshow-sparta-xl-mini.jpg",
+    "productos": [
+      "MLA4049204762"
+    ],
+    "precio": 499999,
+    "titulo": "Tecshow Sparta XL – Promo Navidad"
+  },
+  {
+    "img": "/promos/33-shure-se215.jpg",
+    "mini": "/promos/33-shure-se215-mini.jpg",
+    "productos": [
+      "MLA1655077038"
+    ],
+    "precio": 299999,
+    "titulo": "Shure SE215 – Promo Navidad"
   }
 ]
