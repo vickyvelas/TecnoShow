@@ -1011,7 +1011,7 @@ function renderProduct(id){
     </div>
     <div class="pinfo">
       <h1>${esc(p.t)}</h1>
-      <div class="bline">${logoP(p)?`<span class="bmark st"><img src="${logoP(p)}" alt="${esc(p.b)}"></span>`:""}<small>Cód. ${esc(p.id)}</small>${p.s?`<small class="vend">+${p.s} vendidos</small>`:""}${p.r?`<small><b>${p.r.toFixed(1)}</b> <span class="stars">${stars(p.r)}</span></small>`:""}</div>
+      <div class="bline">${logoP(p)?`<span class="bmark st"><img src="${logoP(p)}" alt="${esc(p.b)}"></span>`:""}<small>Cód. ${esc(SKUV[p.id]||p.id)}</small>${p.s?`<small class="vend">+${p.s} vendidos</small>`:""}${p.r?`<small><b>${p.r.toFixed(1)}</b> <span class="stars">${stars(p.r)}</span></small>`:""}</div>
       <div class="tags"><span>Nuevo</span><span>Garantía 30 días</span></div>
       ${p.a&&p.p?`<div class="paybox">
         <div class="po"><b>Tarjeta o Mercado Pago</b>${p.pp&&p.pp>p.p*1.03?`<s>${fmt(p.pp)}</s>`:""}<div class="pbig">${fmt(p.p)}</div><span>Pagalo en cuotas con todas las tarjetas</span></div>
@@ -1203,7 +1203,7 @@ function abrirPromo(i){const n=PROMOS.length;if(!n)return;pmi=(i+n)%n;const x=PR
 document.addEventListener("click",e=>{const t=e.target.closest("[data-promo]");if(!t)return;e.preventDefault();abrirPromo(+t.dataset.promo)});
 pPromos.then(d=>{PROMOS=Array.isArray(d)?d:[];if(PROMOS.length&&typeof route==="function"&&Object.keys(byId).length)route()});
 
-let PAGO_ON=false;fetch("/api/pago").then(r=>r.ok?r.json():{}).then(d=>{if(d.ok){PAGO_ON=true;if(/^#/.test(location.hash)&&typeof route==="function")route()}}).catch(()=>{});
+let PAGO_ON=false;var SKUV={};fetch("/api/pago").then(r=>r.ok?r.json():{}).then(d=>{if(d.ok){PAGO_ON=true;if(/^#/.test(location.hash)&&typeof route==="function")route()}}).catch(()=>{});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-mp]");if(!b)return;e.preventDefault();const q=+(document.getElementById("mpq")?.value||1);
   b.disabled=true;const sp=b.querySelector("span")||b,t=sp.textContent;sp.textContent="Abriendo Mercado Pago…";
   try{const r=await fetch("/api/pago",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:b.dataset.mp,qty:q})});const d=await r.json();
@@ -1439,7 +1439,7 @@ function start(items,act){
   P=items;byId={};
   const usados=new Set();
   P.forEach(p=>{let b=norm(p.t).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,80).replace(/-+$/,"")||"producto",sl=b,k=2;while(usados.has(sl))sl=b+"-"+(k++);usados.add(sl);p.slug=sl;
-    byId[sl]=p;if(!byId[p.id])byId[p.id]=p;p._s=norm([p.t,p.b,p.sc,p.c,p.id].join(" "))});
+    byId[sl]=p;if(!byId[p.id])byId[p.id]=p;p._s=norm([p.t,p.b,p.sc,p.c,p.id,SKUV[p.id]||""].join(" "))});
   {const best=new Map();P.forEach(p=>{const k=norm(p.t).replace(/[^a-z0-9]/g,"");const b=best.get(k);if(!b||(p.a-b.a||(p.s||0)-(b.s||0))>0)best.set(k,p)});
    const keep=new Set(best.values());P.forEach(p=>{if(!keep.has(p)){const b=best.get(norm(p.t).replace(/[^a-z0-9]/g,""));byId[p.slug]=b;byId[p.id]=byId[p.id]===p?b:byId[p.id]}});P=P.filter(p=>keep.has(p))}
   CATS=CATS_ORDEN.filter(c=>P.some(p=>p.c===c));
@@ -1471,9 +1471,10 @@ function resumir(planilla,copia){
 }
 const firma=out=>out.map(o=>[o.id,o.p,o.pp||0,o.a,o.of,o.c,o.t].join("~")).join("|");
 let PLAN_CACHE=null;try{PLAN_CACHE=JSON.parse(localStorage.getItem("ts_plan2")||"null")}catch(e){}
+const pSkuV=fetch("sku-ml.json").then(r=>r.ok?r.json():{}).then(d=>{SKUV=d||{}}).catch(()=>{});
 const pCopia=fetch("catalogo-ml.json").then(r=>r.ok?r.json():[]).then(d=>Array.isArray(d)?d:[]).catch(()=>[]);
 const pPlan=hoja(SHEET_ML);
-pCopia.then(copia=>{
+Promise.all([pCopia,pSkuV]).then(([copia])=>{
   const tieneCache=PLAN_CACHE&&Array.isArray(PLAN_CACHE.rows);
   const espera=tieneCache?Promise.resolve(null):Promise.race([pPlan,new Promise(r=>setTimeout(()=>r(null),2000))]);
   return espera.then(pl=>{

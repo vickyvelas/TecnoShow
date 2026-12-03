@@ -7,6 +7,8 @@ D = os.path.dirname(os.path.abspath(__file__)); PUB = os.path.join(D, '..', 'pub
 SITE = 'https://tecnoshow.com.ar'; WA = '5492614189999'
 os.makedirs(OUT, exist_ok=True)
 cat = json.load(open(os.path.join(PUB, 'catalogo-ml.json')))
+try: SKUV = json.load(open(os.path.join(PUB, 'sku-ml.json')))
+except Exception: SKUV = {}
 ocultos = set()
 try:
     filas = json.load(urllib.request.urlopen('https://opensheet.elk.sh/1JwkT3fv9DmZi4esw3Fw6sgc71hg-1xOS4gS__yxFBsc/1', timeout=20))
@@ -36,7 +38,7 @@ for x in cat:
     corta = re.sub(r'\s+', ' ', desc)[:155] or f"{x['nombre']} en TecnoShow Mendoza. Garantía 30 días, envíos a todo el país, cuotas."
     attrs = [a.split(':', 1) for a in (x.get('caracteristicas') or '').split(' | ') if ':' in a]
     ld = {"@context": "https://schema.org", "@type": "Product", "name": x['nombre'], "image": imgs, "description": corta,
-          "sku": x['sku'], "offers": {"@type": "Offer", "priceCurrency": "ARS", "price": p, "url": f"{SITE}/p/{s}/",
+          "sku": SKUV.get(x['sku'], x['sku']), "offers": {"@type": "Offer", "priceCurrency": "ARS", "price": p, "url": f"{SITE}/p/{s}/",
           "availability": "https://schema.org/" + ("InStock" if stock else "OutOfStock"), "seller": {"@type": "Organization", "name": "TecnoShow"}}}
     if x.get('marca'): ld['brand'] = {"@type": "Brand", "name": x['marca']}
     msg = urllib.request.quote(f"Hola TecnoShow! Quería consultar por: {x['nombre']} ({x['sku']})")
