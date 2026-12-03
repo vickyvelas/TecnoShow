@@ -692,6 +692,7 @@ html,body{overflow-x:clip;max-width:100%}
 .mpnota{display:block;color:var(--muted);font-size:12px;margin-top:-2px;width:100%}
 .mpaviso{position:fixed;left:50%;top:90px;transform:translateX(-50%);z-index:200;width:min(460px,92vw);background:var(--surface);color:var(--fg);border:2px solid #00a650;border-radius:14px;padding:16px 40px 16px 16px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
 .mpaviso.error{border-color:#e5484d}.mpaviso.pendiente{border-color:#f5a524}.mpaviso p{margin:0 0 10px;font-weight:600}.mpaviso>button{position:absolute;right:8px;top:8px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted)}
+.btn.share{flex:0 0 auto}
 </style>
 
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -785,7 +786,7 @@ html,body{overflow-x:clip;max-width:100%}
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Productos originales con garantía</b><small>30 días en todos los productos</small></span></div>
     <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span><b>Cuotas y todos los medios de pago</b><small>10% OFF por transferencia</small></span></div>
   </div></div>
-  <div class="legal"><b>10% OFF pagando por transferencia y comprando por WhatsApp.</b> Precios y stock sujetos a cambios. <a href="/devoluciones/" style="color:inherit;text-decoration:underline">Cambios, devoluciones y garantía</a></div>
+  <div class="legal"><b>10% OFF pagando por transferencia y comprando por WhatsApp.</b> Precios y stock sujetos a cambios. <a href="/devoluciones/" style="color:inherit;text-decoration:underline">Cambios, devoluciones y garantía</a> · <a href="/notas/" style="color:inherit;text-decoration:underline">Notas y guías</a></div>
 </footer>
 
 <a class="wa-float" href="https://wa.me/5492614189999?text=Hola%20TecnoShow!" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><span>¿Te ayudamos? Escribinos</span><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
@@ -1008,6 +1009,7 @@ function renderProduct(id){
       ${p.a?"":`<p style="margin:0;color:var(--muted);font-size:14px">Por ahora no tenemos stock de este producto. Escribinos y te avisamos cuando reingresa o te ofrecemos una alternativa.</p>`}
       <div class="buy">
         <a class="btn wa" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">${waIcon} ${p.a&&p.p?"Comprar por WhatsApp con 10% OFF":"Consultar por WhatsApp"}</a>
+        <button class="btn ghost share" data-share="${esc(p.id)}">↗ Compartir</button>
         ${PAGO_ON&&p.a&&p.p&&/^MLA/.test(p.id)?`<div class="mpbuy"><label>Cant. <select id="mpq">${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join("")}</select></label><button class="btn mp" data-mp="${esc(p.id)}">Pagar con Mercado Pago</button></div><small class="mpnota">Tarjeta, cuotas, débito o dinero en Mercado Pago. Te confirmamos stock y envío por WhatsApp en el día.</small>`:""}
         ${p.u?`<a class="btn ${p.a?"ml":"ghost"}" href="${mlLink(p)}" target="_blank" rel="noopener">${p.a?"Comprar en Mercado Libre":"Ver publicación en Mercado Libre"}</a>`:""}
       </div>
@@ -1198,6 +1200,12 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-mp]"
   const txt={ok:"¡Gracias por tu compra! 🎉 Ya recibimos tu pago. En el día te escribimos por WhatsApp para coordinar el envío o el retiro.",pendiente:"Tu pago quedó pendiente. Cuando Mercado Pago lo acredite te escribimos por WhatsApp.",error:"El pago no se pudo completar. Podés intentarlo de nuevo o escribirnos por WhatsApp."}[m];if(!txt)return;
   const d=document.createElement("div");d.className="mpaviso "+m;d.innerHTML=`<p>${txt}</p><a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent("Hola! Acabo de pagar por la página tecnoshow.com.ar")}" target="_blank" rel="noopener">${waIcon} Escribinos</a><button aria-label="Cerrar">✕</button>`;
   document.body.appendChild(d);d.querySelector("button").onclick=()=>d.remove();history.replaceState(null,"",location.pathname+location.hash)})();
+
+function slugP(t){return t.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"").slice(0,70).replace(/-+$/,"")||"producto"}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-share]");if(!b)return;e.preventDefault();const p=byId[b.dataset.share];if(!p)return;
+  const url=`https://tecnoshow.com.ar/p/${slugP(p.t)}/`,txt=`${p.t} - ${fmt(p.p)} en TecnoShow`;
+  if(navigator.share){try{await navigator.share({title:p.t,text:txt,url});return}catch(_){return}}
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt+" "+url)}`,"_blank","noopener")});
 function cerrarReel(){pmi=-1;$("#rvP").onclick=()=>abrirReel(ri-1);$("#rvN").onclick=()=>abrirReel(ri+1);soltar($("#rvF"));$("#rv").hidden=true;$("#rvF").innerHTML="";document.body.style.overflow=""}
 $("#rvX").onclick=cerrarReel;$("#rvP").onclick=()=>abrirReel(ri-1);$("#rvN").onclick=()=>abrirReel(ri+1);
 $("#rv").addEventListener("click",e=>{if(e.target.id==="rv")cerrarReel();if(e.target.closest(".ip-go"))cerrarReel()});

@@ -24,3 +24,4 @@ dist-ssr
 *.sw?
 public/p/
 public/google-merchant.tsv
+public/notas/
