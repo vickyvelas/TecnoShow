@@ -533,5 +533,95 @@
     ],
     "precio": 999999,
     "titulo": "Behringer Ultradrive DCX2496 – Super TecnoPromo"
+  },
+  {
+    "img": "/promos/37-apogee-h18-1200w.jpg",
+    "mini": "/promos/37-apogee-h18-1200w-mini.jpg",
+    "productos": [
+      "MLA1654819154"
+    ],
+    "precio": 499999,
+    "titulo": "Amplificador Apogee H-18 1200W – TecnoPromo"
+  },
+  {
+    "img": "/promos/38-skp-q15-mk2.jpg",
+    "mini": "/promos/38-skp-q15-mk2-mini.jpg",
+    "productos": [
+      "MLA1441703045"
+    ],
+    "precio": 1149999,
+    "titulo": "Bafle activo SKP Q15 MK2 – Super TecnoPromo"
+  },
+  {
+    "img": "/promos/39-tecshow-molly-beam-150w.jpg",
+    "mini": "/promos/39-tecshow-molly-beam-150w-mini.jpg",
+    "productos": [
+      "MLA2471813892"
+    ],
+    "precio": 399999,
+    "titulo": "Cabezal móvil Tecshow Molly Beam 150W – TecnoPromo"
+  },
+  {
+    "img": "/promos/40-behringer-xenyx-x1204usb.jpg",
+    "mini": "/promos/40-behringer-xenyx-x1204usb-mini.jpg",
+    "productos": [
+      "MLA1112380682"
+    ],
+    "precio": 599999,
+    "titulo": "Consola Behringer Xenyx X1204USB – TecnoPromo"
+  },
+  {
+    "img": "/promos/41-behringer-c3.jpg",
+    "mini": "/promos/41-behringer-c3-mini.jpg",
+    "productos": [
+      "MLA874008504"
+    ],
+    "precio": 249999,
+    "titulo": "Micrófono Behringer C-3 – TecnoPromo"
+  },
+  {
+    "img": "/promos/42-jbl-selenium-j1525.jpg",
+    "mini": "/promos/42-jbl-selenium-j1525-mini.jpg",
+    "productos": [
+      "MLA3983793092"
+    ],
+    "precio": 949999,
+    "titulo": "Bafle JBL Selenium J-1525 – TecnoPromo"
+  },
+  {
+    "img": "/promos/43-skp-uhf-700-pro.jpg",
+    "mini": "/promos/43-skp-uhf-700-pro-mini.jpg",
+    "productos": [
+      "MLA3372891502"
+    ],
+    "precio": 299999,
+    "titulo": "Set inalámbrico SKP UHF-700 Pro – TecnoPromo"
+  },
+  {
+    "img": "/promos/44-tecshow-bam-mk2-15a-bt.jpg",
+    "mini": "/promos/44-tecshow-bam-mk2-15a-bt-mini.jpg",
+    "productos": [
+      "MLA3690635472"
+    ],
+    "precio": 449999,
+    "titulo": "Bafle Tecshow Bam Mk2 15-A BT – Super mega oferta, última unidad"
+  },
+  {
+    "img": "/promos/45-jahro-18jb1000.jpg",
+    "mini": "/promos/45-jahro-18jb1000-mini.jpg",
+    "productos": [
+      "MLA1654844802"
+    ],
+    "precio": 399999,
+    "titulo": "Woofer Jahro 18JB1000 – Super TecnoPromo"
+  },
+  {
+    "img": "/promos/46-tecshow-strobe-box-dual.jpg",
+    "mini": "/promos/46-tecshow-strobe-box-dual-mini.jpg",
+    "productos": [
+      "MLA2474687046"
+    ],
+    "precio": 299999,
+    "titulo": "Estrobo Tecshow Strobe Box Dual – TecnoPromo"
   }
 ]
