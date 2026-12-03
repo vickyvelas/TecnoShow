@@ -515,5 +515,23 @@
     ],
     "precio": 999999,
     "titulo": "Rack Anvil con 10 Nebula Quad 14 – Super TecnoPromo"
+  },
+  {
+    "img": "/promos/35-gbr-snake-manguera-8-canales-20m.jpg",
+    "mini": "/promos/35-gbr-snake-manguera-8-canales-20m-mini.jpg",
+    "productos": [
+      "MLA1493771821"
+    ],
+    "precio": 279999,
+    "titulo": "Manguera GBR Snake 8 canales 20 m – Ingresó hoy"
+  },
+  {
+    "img": "/promos/36-behringer-ultradrive-dcx2496.jpg",
+    "mini": "/promos/36-behringer-ultradrive-dcx2496-mini.jpg",
+    "productos": [
+      "MLA764538946"
+    ],
+    "precio": 999999,
+    "titulo": "Behringer Ultradrive DCX2496 – Super TecnoPromo"
   }
 ]
