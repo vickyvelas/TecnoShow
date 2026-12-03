@@ -704,6 +704,7 @@ html,body{overflow-x:clip;max-width:100%}
 .mprow{display:flex;gap:8px}.mprow select{flex:0 0 68px;height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font-weight:700;font-size:15px;padding:0 8px;cursor:pointer}
 .buy2 .mpnota{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
 .shr{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--blue);font-weight:700;font-size:13.5px;cursor:pointer;padding:4px 0}
+.mpaviso .rev{display:block;margin:0 0 10px;padding:10px 12px;border-radius:10px;background:#fff6d6;color:#5a4300;font-weight:800;text-decoration:none;text-align:center}
 </style>
 
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -1210,7 +1211,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-mp]"
     if(d.url){location.href=d.url;return}throw 0}catch(_){sp.textContent="No se pudo abrir el pago, escribinos por WhatsApp";setTimeout(()=>{sp.textContent=t;b.disabled=false},4000)}});
 (function(){const m=new URLSearchParams(location.search).get("pago");if(!m)return;
   const txt={ok:"¡Gracias por tu compra! 🎉 Ya recibimos tu pago. En el día te escribimos por WhatsApp para coordinar el envío o el retiro.",pendiente:"Tu pago quedó pendiente. Cuando Mercado Pago lo acredite te escribimos por WhatsApp.",error:"El pago no se pudo completar. Podés intentarlo de nuevo o escribirnos por WhatsApp."}[m];if(!txt)return;
-  const d=document.createElement("div");d.className="mpaviso "+m;d.innerHTML=`<p>${txt}</p><a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent("Hola! Acabo de pagar por la página tecnoshow.com.ar")}" target="_blank" rel="noopener">${waIcon} Escribinos</a><button aria-label="Cerrar">✕</button>`;
+  const d=document.createElement("div");d.className="mpaviso "+m;d.innerHTML=`<p>${txt}</p>${m==="ok"?`<a class="rev" href="https://g.page/r/CQ_-6vNtxm9SEBE/review" target="_blank" rel="noopener">⭐ ¿Nos dejás tu reseña en Google? Tarda 1 minuto</a>`:""}<a class="btn wa" href="https://wa.me/${WA}?text=${encodeURIComponent("Hola! Acabo de pagar por la página tecnoshow.com.ar")}" target="_blank" rel="noopener">${waIcon} Escribinos</a><button aria-label="Cerrar">✕</button>`;
   document.body.appendChild(d);d.querySelector("button").onclick=()=>d.remove();history.replaceState(null,"",location.pathname+location.hash)})();
 
 function slugP(t){return t.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"").slice(0,70).replace(/-+$/,"")||"producto"}
