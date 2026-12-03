@@ -15,17 +15,29 @@ export default async function handler(req, res) {
     const precio = p ? Math.round(parseFloat(String(p.precio).replace(/[^\d.]/g, '')) || 0) : 0;
     if (!p || p.stock !== 'Sí' || !precio) return res.status(400).json({ error: 'producto no disponible' });
     const foto = (p.imagenes || '').split(',')[0].trim().replace('-F.webp', '-F.jpg');
+    const ref = p.sku + '-' + Date.now();
+    const total = (precio * qty).toFixed(2);
+    const headers = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
+    // 1) API de Orders (la recomendada por Mercado Pago)
+    const order = {
+      type: 'online', processing_mode: 'manual', total_amount: total, external_reference: ref,
+      description: p.nombre.slice(0, 150),
+      config: { statement_descriptor: 'TECNOSHOW', online: {
+        success_url: site + '/?pago=ok', failure_url: site + '/?pago=error', pending_url: site + '/?pago=pendiente', auto_return: 'approved' } },
+      items: [{ external_code: p.sku, title: p.nombre.slice(0, 250), quantity: qty, unit_price: precio.toFixed(2), picture_url: foto || undefined }],
+    };
+    let r = await fetch('https://api.mercadopago.com/v1/orders', { method: 'POST', headers: { ...headers, 'X-Idempotency-Key': ref }, body: JSON.stringify(order) });
+    let d = await r.json().catch(() => ({}));
+    const urlOrder = d.checkout_url || d.init_point || (d.config && d.config.online && (d.config.online.checkout_url || d.config.online.init_point));
+    if (r.ok && urlOrder) return res.status(200).json({ url: urlOrder });
+    // 2) Si falla, API de Preferencias (clásica)
     const pref = {
       items: [{ id: p.sku, title: p.nombre.slice(0, 250), quantity: qty, unit_price: precio, currency_id: 'ARS', picture_url: foto || undefined }],
       back_urls: { success: site + '/?pago=ok', failure: site + '/?pago=error', pending: site + '/?pago=pendiente' },
-      auto_return: 'approved',
-      statement_descriptor: 'TECNOSHOW',
-      external_reference: p.sku + '-' + Date.now(),
+      auto_return: 'approved', statement_descriptor: 'TECNOSHOW', external_reference: ref,
     };
-    const r = await fetch('https://api.mercadopago.com/checkout/preferences', {
-      method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: JSON.stringify(pref),
-    });
-    const d = await r.json();
+    r = await fetch('https://api.mercadopago.com/checkout/preferences', { method: 'POST', headers, body: JSON.stringify(pref) });
+    d = await r.json().catch(() => ({}));
     if (!r.ok || !d.init_point) return res.status(502).json({ error: 'mercado pago', detalle: d.message || r.status });
     return res.status(200).json({ url: d.init_point });
   } catch (e) {
