@@ -1,0 +1,16 @@
+name: Fotos grandes para Google
+on:
+  workflow_dispatch:
+  schedule: [{cron: "41 16 * * *"}]
+permissions: {contents: write}
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - run: python3 scripts/reels/feed_imgs.py
+      - run: |
+          git config user.name "TecnoShow bot"; git config user.email "bot@tecnoshow.com.ar"
+          git add -A public/feed-img public/feed-img.json
+          git diff --cached --quiet || (git commit -m "Fotos grandes para Google Merchant" && git pull --rebase && git push)

@@ -9,6 +9,9 @@ os.makedirs(OUT, exist_ok=True)
 cat = json.load(open(os.path.join(PUB, 'catalogo-ml.json')))
 try: SKUV = json.load(open(os.path.join(PUB, 'sku-ml.json')))
 except Exception: SKUV = {}
+try: FIMG = json.load(open(os.path.join(PUB, 'feed-img.json')))
+except Exception: FIMG = {}
+CDN = 'https://cdn.jsdelivr.net/gh/vickyvelas/TecnoShow@main/public/feed-img/'
 ocultos = set()
 try:
     filas = json.load(urllib.request.urlopen('https://opensheet.elk.sh/1JwkT3fv9DmZi4esw3Fw6sgc71hg-1xOS4gS__yxFBsc/1', timeout=20))
@@ -62,7 +65,7 @@ header{{background:#111;padding:10px 16px}}header a{{color:#fff;font-weight:700;
     urls.append(f"{SITE}/p/{s}/")
     if p and stock and imgs:
         gfeed.append([x['sku'], x['nombre'].strip()[:150], re.sub(r'\s+', ' ', desc or x['nombre'])[:4900], 'in_stock', 'new',
-                      f'{p:.2f} ARS', f'{SITE}/p/{s}/', imgs[0].replace('-F.webp', '-F.jpg'),
+                      f'{p:.2f} ARS', f'{SITE}/p/{s}/', (CDN + x['sku'] + '.jpg') if x['sku'] in FIMG else imgs[0].replace('-F.webp', '-F.jpg'),
                       ','.join(u.replace('-F.webp', '-F.jpg') for u in imgs[1:6]), (x.get('marca') or 'TecnoShow').strip()[:70],
                       x.get('categoria', ''), 'no'])
 with open(os.path.join(PUB, 'sitemap.xml'), 'w') as f:
