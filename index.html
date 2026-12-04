@@ -1057,12 +1057,20 @@ function renderProduct(id){
   }
 }
 
+/* cada categoría / filtro tiene su propio link (?c=audio-pro&s=...&m=...) */
+const slugC=t=>norm(t||"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const QK=[["c","cat"],["s","sub"],["m","brand"],["seg","seg"],["q","q"],["pul","pul"],["pot","pot"]];
+function stQS(){const u=new URLSearchParams();for(const[k,f]of QK){if(st[f])u.set(k,["cat","sub","brand"].includes(f)?slugC(st[f]):st[f])}if(st.oferta)u.set("ofertas","1");const q=u.toString();return q?"?"+q:""}
+function qsSt(){const u=new URLSearchParams(location.search);
+  const busca=(f,v)=>{const vals=[...new Set(P.map(p=>f==="cat"?p.c:f==="sub"?p.sc:p.b).filter(Boolean))];return vals.find(x=>slugC(x)===v)||""};
+  for(const[k,f]of QK){const v=u.get(k);st[f]=v?(["cat","sub","brand"].includes(f)?busca(f,v):v):""}
+  st.oferta=u.get("ofertas")==="1"}
 function route(){
   let id=location.hash.slice(1);try{id=decodeURIComponent(id)}catch(e){}
   setNav(id);
-  if(id==="cargar-reel") renderAdmin(); else if(id==="reels") renderReels(); else if(id&&byId[id]) renderProduct(id); else renderList();
+  if(id==="cargar-reel") renderAdmin(); else if(id==="reels") renderReels(); else if(id&&byId[id]) renderProduct(id); else {qsSt();renderList()}
 }
-function go(){ if(location.hash){history.pushState(null,"",location.pathname+location.search)} st.page=1; renderList(); window.scrollTo(0,0) }
+function go(){ const url=location.pathname+stQS(); if(location.hash||url!==location.pathname+location.search){history.pushState(null,"",url)} st.page=1; renderList(); window.scrollTo(0,0) }
 
 /* events */
 document.addEventListener("click",e=>{
