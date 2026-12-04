@@ -567,7 +567,7 @@
   "productos": [
    "MLA1112380682"
   ],
-  "precio": 599999,
+  "precio": 499999,
   "titulo": "Consola Behringer Xenyx X1204USB – TecnoPromo"
  },
  {
@@ -650,5 +650,68 @@
   ],
   "precio": 649999,
   "titulo": "Potencia Apogee H-20 800W + 800W – TecnoPromo"
+ },
+ {
+  "img": "/promos/50-skp-sk5px.jpg",
+  "mini": "/promos/50-skp-sk5px-mini.jpg",
+  "productos": [
+   "MLA2012046088"
+  ],
+  "precio": 599999,
+  "titulo": "Bafle potenciado SKP SK-5PX 15\" Bluetooth – TecnoPromo"
+ },
+ {
+  "img": "/promos/51-skp-vz100-ii.jpg",
+  "mini": "/promos/51-skp-vz100-ii-mini.jpg",
+  "productos": [
+   "MLA1456717644"
+  ],
+  "precio": 599999,
+  "titulo": "Consola potenciada SKP VZ-100 II – TecnoPromo (últimas 2 unidades)"
+ },
+ {
+  "img": "/promos/52-skp-vz120-ii.jpg",
+  "mini": "/promos/52-skp-vz120-ii-mini.jpg",
+  "productos": [
+   "MLA1126602305"
+  ],
+  "precio": 699999,
+  "titulo": "Consola potenciada SKP VZ-120 II – TecnoPromo"
+ },
+ {
+  "img": "/promos/53-apogee-h12.jpg",
+  "mini": "/promos/53-apogee-h12-mini.jpg",
+  "productos": [
+   "MLA2060360694"
+  ],
+  "precio": 449999,
+  "titulo": "Potencia Apogee H-12 450W + 450W – TecnoPromo"
+ },
+ {
+  "img": "/promos/54-jbl-selenium-18ws600.jpg",
+  "mini": "/promos/54-jbl-selenium-18ws600-mini.jpg",
+  "productos": [
+   "MLA1380531371"
+  ],
+  "precio": 499999,
+  "titulo": "Woofer JBL Selenium 18WS600 18\" – TecnoPromo"
+ },
+ {
+  "img": "/promos/55-jbl-selenium-15ws600.jpg",
+  "mini": "/promos/55-jbl-selenium-15ws600-mini.jpg",
+  "productos": [
+   "MLA764539490"
+  ],
+  "precio": 489999,
+  "titulo": "Woofer JBL Selenium 15WS600 15\" – TecnoPromo"
+ },
+ {
+  "img": "/promos/56-behringer-b1.jpg",
+  "mini": "/promos/56-behringer-b1-mini.jpg",
+  "productos": [
+   "MLA1546878010"
+  ],
+  "precio": 279999,
+  "titulo": "Micrófono condensador Behringer B-1 – TecnoPromo"
  }
 ]
