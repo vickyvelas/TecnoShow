@@ -1,21 +1,22 @@
 // Aviso de venta: Mercado Pago llama acá cuando hay un pago (webhook). Si el pago está APROBADO,
-// le manda a Victoria un WhatsApp (CallMeBot) y un mail (Resend) con el producto y los datos del comprador.
+// le manda a Victoria un mensaje de Telegram y un mail (Resend) con el producto y los datos del comprador.
 // Variables de entorno en Vercel:
 //   MP_ACCESS_TOKEN  (ya está, la usa api/pago.js)
-//   AVISO_WA_TEL     número de WhatsApp que recibe el aviso, con código de país, ej. 5492615551234
-//   AVISO_WA_KEY     apikey de CallMeBot para ese número
+//   TELEGRAM_BOT_TOKEN  código del bot (lo da @BotFather)
+//   TELEGRAM_CHAT_ID    chat de Victoria con el bot (sale de api.telegram.org/bot<TOKEN>/getUpdates después de mandarle /start)
 //   RESEND_API_KEY   clave de Resend (resend.com)
 //   AVISO_MAIL       mail que recibe el aviso (el mismo con el que se creó la cuenta de Resend)
-// Prueba: abrir /api/aviso-pago?prueba=<AVISO_WA_KEY> manda un aviso de ejemplo.
+// Prueba: abrir /api/aviso-pago?prueba=<TELEGRAM_CHAT_ID> manda un aviso de ejemplo.
 const fmt = n => '$' + Math.round(Number(n) || 0).toLocaleString('es-AR');
 
-async function whatsapp(texto) {
-  const tel = process.env.AVISO_WA_TEL, key = process.env.AVISO_WA_KEY;
-  if (!tel || !key) return 'wa sin configurar';
-  const u = 'https://api.callmebot.com/whatsapp.php?phone=' + encodeURIComponent(tel) +
-    '&apikey=' + encodeURIComponent(key) + '&text=' + encodeURIComponent(texto);
-  const r = await fetch(u).catch(() => null);
-  return r && r.ok ? 'wa ok' : 'wa error';
+async function telegram(texto) {
+  const tok = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;
+  if (!tok || !chat) return 'telegram sin configurar';
+  const r = await fetch('https://api.telegram.org/bot' + tok + '/sendMessage', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: chat, text: texto, disable_web_page_preview: true }),
+  }).catch(() => null);
+  return r && r.ok ? 'telegram ok' : 'telegram error';
 }
 
 async function mail(asunto, texto) {
@@ -45,7 +46,7 @@ async function avisar(v) {
     'Ojo: descontá el stock en Mercado Libre y escribile para coordinar envío o retiro.',
   ];
   const texto = lineas.join('\n');
-  return [await whatsapp(texto), await mail('🛒 Venta en la página: ' + v.producto, texto)];
+  return [await telegram(texto), await mail('🛒 Venta en la página: ' + v.producto, texto)];
 }
 
 // Trae el pago desde la API de Mercado Pago (no se confía en lo que llega en el aviso).
@@ -70,7 +71,7 @@ async function leerPago(id, token) {
 export default async function handler(req, res) {
   const q = req.query || {};
   if (q.prueba) {
-    if (!process.env.AVISO_WA_KEY || q.prueba !== process.env.AVISO_WA_KEY) return res.status(403).json({ error: 'clave' });
+    if (!process.env.TELEGRAM_CHAT_ID || q.prueba !== process.env.TELEGRAM_CHAT_ID) return res.status(403).json({ error: 'clave' });
     const r = await avisar({ id: 'PRUEBA', producto: 'Producto de prueba', cantidad: 1, sku: 'PRUEBA', total: 1000, nombre: 'Cliente de prueba' });
     return res.status(200).json({ prueba: r });
   }
