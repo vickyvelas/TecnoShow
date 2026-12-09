@@ -56,11 +56,11 @@ header{{background:#111;padding:10px 16px}}header a{{color:#fff;font-weight:700;
 <script defer src="/_vercel/insights/script.js"></script></head><body><header><a href="/">TecnoShow</a></header><main>
 <h1>{E(x['nombre'])}</h1><div class="g">{''.join(f'<img src="{E(u)}" alt="{E(x["nombre"])}" loading="lazy">' for u in imgs)}</div>
 {f'<p class="pr">{precio(p)}</p><p class="tr">{precio(round(p * .9))} pagando por transferencia (10% OFF)</p>' if p and stock else '<p><b>Sin stock por ahora.</b> Consultanos por reingreso.</p>'}
-<a class="b wa" href="https://wa.me/{WA}?text={msg}">Consultar por WhatsApp</a><a class="b st" href="/#{x['sku']}">Ver en la tienda</a>
+<a class="b wa" href="https://wa.me/{WA}?text={msg}">Consultar por WhatsApp</a><a class="b st" href="/#{x['sku']}">Comprar online con Mercado Pago</a>
 <ul class="c"><li>Garantía 30 días</li><li>Envíos a todo el país: Correo Argentino, OCA, Vía Cargo o el que necesites</li><li>Todos los medios de pago y cuotas</li><li>Retiro en Salta 1577, Ciudad de Mendoza</li></ul>
 {('<h2>Características</h2><table>' + ''.join(f'<tr><th>{E(k.strip())}</th><td>{E(v.strip())}</td></tr>' for k, v in attrs) + '</table>') if attrs else ''}
 {f'<h2>Descripción</h2><pre>{E(desc)}</pre>' if desc else ''}
-</main></body></html>"""
+</main><footer style="max-width:960px;margin:24px auto;padding:16px;font-size:14px;color:#555;border-top:1px solid #ddd"><b>TecnoShow</b> · Salta 1577, Ciudad de Mendoza, Argentina · Lunes a viernes de 10 a 16 hs · Tel. y WhatsApp 261 418 9999 · tecnoshow@hotmail.com.ar<br><a href="/nosotros/">Quiénes somos</a> · <a href="/envios/">Envíos</a> · <a href="/devoluciones/">Cambios, devoluciones y garantía</a> · <a href="/medios-de-pago/">Medios de pago</a> · <a href="/terminos/">Términos y condiciones</a> · <a href="/privacidad/">Privacidad</a></footer></body></html>"""
     os.makedirs(os.path.join(OUT, s), exist_ok=True); open(os.path.join(OUT, s, 'index.html'), 'w', encoding='utf-8').write(page)
     urls.append(f"{SITE}/p/{s}/")
     if p and stock and imgs:
@@ -72,6 +72,7 @@ with open(os.path.join(PUB, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     f.write(f'  <url><loc>{SITE}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>\n')
     f.write(f'  <url><loc>{SITE}/devoluciones/</loc></url>\n')
+    for u in ('nosotros','envios','medios-de-pago','terminos','privacidad'): f.write(f'  <url><loc>{SITE}/{u}/</loc></url>\n')
     f.writelines(f'  <url><loc>{u}</loc></url>\n' for u in urls)
     f.write('</urlset>\n')
 import csv
