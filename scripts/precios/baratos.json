@@ -18,34 +18,34 @@
 "mediana": 77952
 },
 {
-"sku": "MLA1752264876",
-"nombre": "Cable De 2 Rca A 2 Rca De 5 Metros A 90 Grados Con Remoto ",
-"precio": 24441,
-"mediana": 49500
-},
-{
-"sku": "MLA1770761097",
-"nombre": "Cuerdas Guitarra Acustica Premiun Sit Royal Bronze Pro Light",
-"precio": 33493,
-"mediana": 46808
-},
-{
 "sku": "MLA1770873625",
 "nombre": "Cuerdas Bajo Sit Powerwound Medium Light",
 "precio": 57748,
-"mediana": 111742
+"mediana": 85458
 },
 {
-"sku": "MLA2168969063",
-"nombre": "Combo 2 Sparta X L Cabezal Móvil Doble Cara: Wash & Strobo",
-"precio": 1979998,
-"mediana": 2549000
+"sku": "MLA2051878683",
+"nombre": "Bolsa Almacenamiento Platillo De 20 Pulgadas",
+"precio": 64898,
+"mediana": 92106
+},
+{
+"sku": "MLA2221094459",
+"nombre": "Bañador Led Compacto Nebula Quad 14 Tecshow Para Rack S/caja",
+"precio": 99999,
+"mediana": 127150
 },
 {
 "sku": "MLA2287036191",
 "nombre": "Ficha Conector Coaxial Rf Mini Uhf Macho A N Hembra",
 "precio": 9899,
 "mediana": 16500
+},
+{
+"sku": "MLA2391243096",
+"nombre": "Laser 5w Rgb Full Color Dmx Ilda Grafico Mdpro",
+"precio": 1154998,
+"mediana": 2143729
 },
 {
 "sku": "MLA3112005608",
@@ -60,12 +60,6 @@
 "mediana": 374953
 },
 {
-"sku": "MLA3277238926",
-"nombre": "Linterna Multifuncion Led Alta Potencia Recargable 5 Efectos",
-"precio": 173248,
-"mediana": 337999
-},
-{
 "sku": "MLA3403902078",
 "nombre": "Cable Speakon Speakon 15mts Skp Bafle Potencia",
 "precio": 75073,
@@ -78,10 +72,28 @@
 "mediana": 179110
 },
 {
+"sku": "MLA3471136398",
+"nombre": "Pack 5 Conector Uhf Macho Pl259 A Coaxial Rg58 Soldable",
+"precio": 46198,
+"mediana": 63328
+},
+{
+"sku": "MLA3483023316",
+"nombre": "Conector Ficha Serie Db-9 Db9 Hembra 9 Pin Pack 10",
+"precio": 51975,
+"mediana": 114985
+},
+{
 "sku": "MLA3483076726",
 "nombre": "Pack 20 Conector Db15 Hembra 90 Grados P/ Soldar Impreso",
 "precio": 98173,
 "mediana": 120532
+},
+{
+"sku": "MLA3690635472",
+"nombre": "Bafle Activo 15 Pulgadas Bam Mk2 15-a Bt 450w Reales Tecshow negro",
+"precio": 549998,
+"mediana": 763000
 },
 {
 "sku": "MLA3810987888",
@@ -92,26 +104,26 @@
 {
 "sku": "MLA4049204762",
 "nombre": "Cabezal Doble Cara Tecshow Sparta Xl 7 Leds 6-en-1 Rgbwa+uv",
-"precio": 989998,
-"mediana": 1245050
+"precio": 799999,
+"mediana": 1274786
+},
+{
+"sku": "MLA616940494",
+"nombre": "Liquido Maquina De Humo - Usa Liquids Profesional Bidon 5 L",
+"precio": 69999,
+"mediana": 122990
 },
 {
 "sku": "MLA620334887",
 "nombre": "Corneta De Plastico Selenium Hm 1125 Rosca De 1 Pulgada",
 "precio": 11999,
-"mediana": 26638
+"mediana": 24528
 },
 {
 "sku": "MLA671821096",
 "nombre": "Parábola Par 64 Reemplazo Óptica Lámpara Par 64 Sin Lampara ",
-"precio": 12703,
+"precio": 11999,
 "mediana": 20749
-},
-{
-"sku": "MLA729069676",
-"nombre": "Gbr Parlante Portatil Mini Mp3 Bluetoht Nuevo",
-"precio": 33351,
-"mediana": 99999
 },
 {
 "sku": "MLA764540460",
@@ -120,15 +132,21 @@
 "mediana": 36500
 },
 {
+"sku": "MLA850389690",
+"nombre": "Ficha Adaptador Xlr Canon Hembra A Xlr Canon Hembra Metalico",
+"precio": 8083,
+"mediana": 13500
+},
+{
 "sku": "MLA858428854",
 "nombre": "Adaptador Bnc Hembra A Hembra Empalme Union Conector Rg58",
-"precio": 6598,
-"mediana": 16751
+"precio": 4999,
+"mediana": 12272
 },
 {
 "sku": "MLA861793576",
 "nombre": "Conector Tnc Hembra A Rosca Para Chasis 4 Agujeros Soldable",
-"precio": 6598,
+"precio": 4999,
 "mediana": 9889
 },
 {
@@ -138,10 +156,10 @@
 "mediana": 320756
 },
 {
-"sku": "MLA897428139",
-"nombre": "Cable Canon Macho/ Canon Hembra 1mt Profesional Mono",
-"precio": 11548,
-"mediana": 13858
+"sku": "MLA881234262",
+"nombre": "Mixer Bat 2020 Mp3 Gbr Para Dj De 3 Canales Usb Sd Card ",
+"precio": 184798,
+"mediana": 261199
 },
 {
 "sku": "MLA915766373",
