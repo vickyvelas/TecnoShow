@@ -713,5 +713,95 @@
   ],
   "precio": 279999,
   "titulo": "Micrófono condensador Behringer B-1 – TecnoPromo"
+ },
+ {
+  "img": "/promos/57-pr-xr230-beam-par-rack.jpg",
+  "mini": "/promos/57-pr-xr230-beam-par-rack-mini.jpg",
+  "productos": [
+   "MLA3079437174"
+  ],
+  "precio": 4388998,
+  "titulo": "Beam PR XR 230 – Par con rack – TecnoPromo"
+ },
+ {
+  "img": "/promos/58-mackie-vlz3-1642.jpg",
+  "mini": "/promos/58-mackie-vlz3-1642-mini.jpg",
+  "productos": [
+   "MLA728671035"
+  ],
+  "precio": 2399999,
+  "titulo": "Consola Mackie VLZ3-1642 de 16 canales – TecnoPromo"
+ },
+ {
+  "img": "/promos/59-combo-2-sparta-xl.jpg",
+  "mini": "/promos/59-combo-2-sparta-xl-mini.jpg",
+  "productos": [
+   "MLA2168969063"
+  ],
+  "precio": 1979998,
+  "titulo": "Combo 2 Tecshow Sparta XL – Cabezal móvil doble cara – TecnoPromo"
+ },
+ {
+  "img": "/promos/60-behringer-xr16.jpg",
+  "mini": "/promos/60-behringer-xr16-mini.jpg",
+  "productos": [
+   "MLA1540046436"
+  ],
+  "precio": 1704998,
+  "titulo": "Mezclador digital Behringer X Air XR16 – TecnoPromo"
+ },
+ {
+  "img": "/promos/61-gbr-pl-1530-platinum-pro.jpg",
+  "mini": "/promos/61-gbr-pl-1530-platinum-pro-mini.jpg",
+  "productos": [
+   "MLA1723843233"
+  ],
+  "precio": 1385998,
+  "titulo": "Parlante activo GBR PL-1530 Platinum Pro con DSP – TecnoPromo"
+ },
+ {
+  "img": "/promos/62-acme-wonder-ray-mb400r.jpg",
+  "mini": "/promos/62-acme-wonder-ray-mb400r-mini.jpg",
+  "productos": [
+   "MLA1456037810"
+  ],
+  "precio": 1303633,
+  "titulo": "Cabezal móvil wash Acme Wonder Ray MB400R – TecnoPromo"
+ },
+ {
+  "img": "/promos/63-shure-pgadrumkit5.jpg",
+  "mini": "/promos/63-shure-pgadrumkit5-mini.jpg",
+  "productos": [
+   "MLA2551458930"
+  ],
+  "precio": 1270498,
+  "titulo": "Kit de micrófonos para batería Shure PGADRUMKIT5 – TecnoPromo"
+ },
+ {
+  "img": "/promos/64-gbr-pl1230-platinum-pro.jpg",
+  "mini": "/promos/64-gbr-pl1230-platinum-pro-mini.jpg",
+  "productos": [
+   "MLA1895510663"
+  ],
+  "precio": 1154998,
+  "titulo": "Bafle potenciado GBR PL1230 de 12\" con Bluetooth – TecnoPromo"
+ },
+ {
+  "img": "/promos/65-apogee-a18.jpg",
+  "mini": "/promos/65-apogee-a18-mini.jpg",
+  "productos": [
+   "MLA1368820723"
+  ],
+  "precio": 1049999,
+  "titulo": "Subwoofer activo Apogee A18 de 18\" – TecnoPromo"
+ },
+ {
+  "img": "/promos/66-focusrite-scarlett-2i2-studio.jpg",
+  "mini": "/promos/66-focusrite-scarlett-2i2-studio-mini.jpg",
+  "productos": [
+   "MLA1380518709"
+  ],
+  "precio": 969999,
+  "titulo": "Focusrite Scarlett 2i2 Studio – Kit de grabación – TecnoPromo"
  }
 ]
