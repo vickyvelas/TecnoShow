@@ -34,7 +34,7 @@ label{display:block;font-size:13px;color:#555;margin:12px 0 4px}button{padding:1
 </div>
 </main>
 <script>
-let CL='',CAT=[],OV={},cur=null,imgs=[];
+let CL='',CAT=[],OV={},cur=null,imgs=[],PREV={};
 const $=id=>document.getElementById(id),norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 async function api(body){const r=await fetch('/api/admin',{method:body?'POST':'GET',headers:{'x-clave':CL,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});const d=await r.json().catch(()=>({error:'error '+r.status}));if(!r.ok)throw new Error(d.error||r.status);return d}
 async function entrar(){CL=$('clave').value;$('lmsg').innerHTML='';try{await api();OV=await api({accion:'overrides'});CAT=await (await fetch('/catalogo-ml.json?'+Date.now())).json();$('login').hidden=true;$('app').hidden=false;$('q').focus()}catch(e){$('lmsg').innerHTML='<div class="msg err">'+e.message+'</div>'}}
@@ -47,12 +47,12 @@ function abrir(sku){cur=CAT.find(p=>p.sku===sku);const o=OV[sku]||{};$('ed').hid
  $('t').textContent=cur.nombre;$('cod').textContent='Código '+sku+(OV[sku]?' · tiene cambios hechos acá':'');$('ver').href='/#'+sku;$('rest').hidden=!OV[sku];
  $('nombre').value=o.nombre||cur.nombre;$('precio').value=o.precio||cur.precio;$('ant').value=o.precio_anterior??cur.precio_anterior??'';$('stock').value=o.stock||cur.stock;$('desc').value=o.descripcion||cur.descripcion||'';
  imgs=lista(o.imagenes||cur.imagenes);pintar();$('ed').scrollIntoView({behavior:'smooth'})}
-function pintar(){$('fotos').innerHTML=imgs.map((u,i)=>`<div class="f ${i?'':'main'}"><img src="${u}"><div class="b"><button class="sec" onclick="mover(${i},-1)" ${i?'':'disabled'}>◀</button><button class="sec" onclick="mover(${i},1)" ${i<imgs.length-1?'':'disabled'}>▶</button><button class="del" onclick="quitar(${i})">✕</button></div>${i?'':'<small>Principal</small>'}</div>`).join('')}
+function pintar(){$('fotos').innerHTML=imgs.map((u,i)=>`<div class="f ${i?'':'main'}"><img src="${PREV[u]||u}"><div class="b"><button class="sec" onclick="mover(${i},-1)" ${i?'':'disabled'}>◀</button><button class="sec" onclick="mover(${i},1)" ${i<imgs.length-1?'':'disabled'}>▶</button><button class="del" onclick="quitar(${i})">✕</button></div>${i?'':'<small>Principal</small>'}</div>`).join('')}
 function mover(i,d){[imgs[i],imgs[i+d]]=[imgs[i+d],imgs[i]];pintar()}
 function quitar(i){if(imgs.length<2){alerta('Tiene que quedar al menos una foto','err');return}imgs.splice(i,1);pintar()}
 function alerta(t,c){$('msg').innerHTML=`<div class="msg ${c}">${t}</div>`}
 function achicar(file){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const m=1400,e=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*e);c.height=Math.round(im.height*e);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85))};im.onerror=no;im.src=URL.createObjectURL(file)})}
-async function subir(files){for(const f of files){alerta('Subiendo '+f.name+'…','ok');try{const b64=await achicar(f);const d=await api({accion:'foto',sku:cur.sku,base64:b64});imgs.push(d.url);pintar();alerta('Foto subida. Acordate de tocar "Guardar cambios".','ok')}catch(e){alerta('No se pudo subir: '+e.message,'err')}}$('file').value=''}
+async function subir(files){for(const f of files){alerta('Subiendo '+f.name+'…','ok');try{const b64=await achicar(f);const d=await api({accion:'foto',sku:cur.sku,base64:b64});PREV[d.url]=b64;imgs.push(d.url);pintar();alerta('Foto subida. Acordate de tocar "Guardar cambios".','ok')}catch(e){alerta('No se pudo subir: '+e.message,'err')}}$('file').value=''}
 async function guardar(){const c={nombre:$('nombre').value.trim(),precio:String(parseInt($('precio').value.replace(/\D/g,''))||''),precio_anterior:String(parseInt($('ant').value.replace(/\D/g,''))||''),stock:$('stock').value,descripcion:$('desc').value,imagenes:imgs.join(', ')};
  if(!c.precio){alerta('Falta el precio','err');return}
  for(const k of ['nombre','precio','precio_anterior','stock','descripcion','imagenes']){const base=k==='imagenes'?lista(cur.imagenes).join(', '):String(cur[k]??'');if(c[k]===base)delete c[k]}
