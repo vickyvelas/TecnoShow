@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><!-- v1796308425 -->
+<head><!-- v1796308426 -->
 <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1195,7 +1195,9 @@ function abrirReel(i){
 }
 
 let PROMOS=[];
-const pPromos=fetch("promos.json").then(r=>r.ok?r.json():[]).catch(()=>[]);
+const RAWP="https://raw.githubusercontent.com/vickyvelas/TecnoShow/main/public";
+const fixP=a=>a.map(x=>{for(const k of ["img","mini","video","poster"])if(typeof x[k]=="string"&&x[k].startsWith("/promos/"))x[k]=RAWP+x[k];return x});
+const pPromos=fetch(RAWP+"/promos.json?"+Math.floor(Date.now()/3e5)).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch("promos.json").then(r=>r.ok?r.json():[])).then(fixP).catch(()=>[]);
 function promoProd(x){const ps=(x.productos||[]).map(id=>byId[id]).filter(Boolean);if(!ps.length)return {t:x.titulo,p:x.precio,pp:0,a:true,ph:[],d:x.desc||"",at:[],id:"TecnoPromo",slug:"",_ps:[]};
   const p0=ps[0],ml=ps.reduce((a,q)=>a+(q.p||0),0);
   return {...p0,t:x.titulo||p0.t,p:x.precio,pp:ml>x.precio*1.03?ml:0,a:true,ph:ps.flatMap(q=>(q.ph||[]).slice(0,ps.length>1?3:6)),
