@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "python3 scripts/listas_csv.py || true; python3 scripts/paginas_producto.py || true; python3 scripts/notas.py || true",
+    "prebuild": "python3 scripts/overrides.py || true; python3 scripts/listas_csv.py || true; python3 scripts/paginas_producto.py || true; python3 scripts/notas.py || true",
     "build": "vite build",
     "preview": "vite preview"
   },
