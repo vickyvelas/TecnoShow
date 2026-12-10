@@ -803,5 +803,95 @@
   ],
   "precio": 969999,
   "titulo": "Focusrite Scarlett 2i2 Studio – Kit de grabación – TecnoPromo"
+ },
+ {
+  "img": "/promos/67-gbr-vary-led-barra-laser.jpg",
+  "mini": "/promos/67-gbr-vary-led-barra-laser-mini.jpg",
+  "productos": [
+   "MLA1740943885"
+  ],
+  "precio": "1759998",
+  "titulo": "GBR Vary Led – TecnoPromo"
+ },
+ {
+  "img": "/promos/68-jbl-max-15.jpg",
+  "mini": "/promos/68-jbl-max-15-mini.jpg",
+  "productos": [
+   "MLA2143656565"
+  ],
+  "precio": "1759998",
+  "titulo": "JBL Max 15 – TecnoPromo"
+ },
+ {
+  "img": "/promos/69-skp-q10-mkii.jpg",
+  "mini": "/promos/69-skp-q10-mkii-mini.jpg",
+  "productos": [
+   "MLA1441702771"
+  ],
+  "precio": "907999",
+  "titulo": "SKP Q10 MKII – TecnoPromo"
+ },
+ {
+  "img": "/promos/70-shure-sm57.jpg",
+  "mini": "/promos/70-shure-sm57-mini.jpg",
+  "productos": [
+   "MLA1749983143"
+  ],
+  "precio": "346488",
+  "titulo": "Shure SM57 – TecnoPromo"
+ },
+ {
+  "img": "/promos/71-novik-unk-660.jpg",
+  "mini": "/promos/71-novik-unk-660-mini.jpg",
+  "productos": [
+   "MLA4040018620"
+  ],
+  "precio": "318998",
+  "titulo": "Novik UNK-660 – TecnoPromo"
+ },
+ {
+  "img": "/promos/72-behringer-x1622usb.jpg",
+  "mini": "/promos/72-behringer-x1622usb-mini.jpg",
+  "productos": [
+   "MLA1540377586"
+  ],
+  "precio": "989999",
+  "titulo": "Behringer XENYX X1622USB – TecnoPromo"
+ },
+ {
+  "img": "/promos/73-gbr-konor-900-pro.jpg",
+  "mini": "/promos/73-gbr-konor-900-pro-mini.jpg",
+  "productos": [
+   "MLA1381704160"
+  ],
+  "precio": "346498",
+  "titulo": "GBR Konor 900 Pro – TecnoPromo"
+ },
+ {
+  "img": "/promos/74-nux-dp-2000.jpg",
+  "mini": "/promos/74-nux-dp-2000-mini.jpg",
+  "productos": [
+   "MLA2716203998"
+  ],
+  "precio": "799899",
+  "titulo": "NUX DP-2000 – TecnoPromo"
+ },
+ {
+  "img": "/promos/75-shure-srh144.jpg",
+  "mini": "/promos/75-shure-srh144-mini.jpg",
+  "productos": [
+   "MLA1429877108"
+  ],
+  "precio": "173248",
+  "titulo": "Shure SRH144 – TecnoPromo"
+ },
+ {
+  "img": "/promos/76-behringer-powerplay-p1.jpg",
+  "mini": "/promos/76-behringer-powerplay-p1-mini.jpg",
+  "productos": [
+   "MLA1504959604"
+  ],
+  "precio": "219998",
+  "titulo": "Behringer Powerplay P1 – TecnoPromo"
  }
 ]
