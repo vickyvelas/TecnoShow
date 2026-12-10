@@ -884,5 +884,41 @@
   ],
   "precio": "219998",
   "titulo": "Behringer Powerplay P1 – TecnoPromo"
+ },
+ {
+  "img": "/promos/77-gbr-led-gem.jpg",
+  "mini": "/promos/77-gbr-led-gem-mini.jpg",
+  "productos": [
+   "MLA2710630452"
+  ],
+  "precio": "461998",
+  "titulo": "Led Gem GBR – TecnoPromo"
+ },
+ {
+  "img": "/promos/78-gbr-agressor-led.jpg",
+  "mini": "/promos/78-gbr-agressor-led-mini.jpg",
+  "productos": [
+   "MLA1729507209"
+  ],
+  "precio": "483998",
+  "titulo": "Agressor Led GBR – TecnoPromo"
+ },
+ {
+  "img": "/promos/79-gbr-dancing-led-octobeam.jpg",
+  "mini": "/promos/79-gbr-dancing-led-octobeam-mini.jpg",
+  "productos": [
+   "MLA740514673"
+  ],
+  "precio": "838527",
+  "titulo": "Dancing Led GBR – TecnoPromo"
+ },
+ {
+  "img": "/promos/80-gbr-led-par-300.jpg",
+  "mini": "/promos/80-gbr-led-par-300-mini.jpg",
+  "productos": [
+   "MLA3783753166"
+  ],
+  "precio": "139999",
+  "titulo": "Led Par 300 GBR – TecnoPromo"
  }
 ]
