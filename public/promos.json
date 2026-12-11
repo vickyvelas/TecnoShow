@@ -997,5 +997,41 @@
   ],
   "precio": "199999",
   "titulo": "Tacho Nebula Dual Tecshow – TecnoPromo"
+ },
+ {
+  "img": "/promos/90-tecshow-pocket-bar-9.jpg",
+  "mini": "/promos/90-tecshow-pocket-bar-9-mini.jpg",
+  "productos": [
+   "MLA2070521342"
+  ],
+  "precio": "79999",
+  "titulo": "Barra Led Pocket Bar 9 Tecshow – TecnoPromo"
+ },
+ {
+  "img": "/promos/91-tecshow-navigator-3.jpg",
+  "mini": "/promos/91-tecshow-navigator-3-mini.jpg",
+  "productos": [
+   "MLA1648063715"
+  ],
+  "precio": "339999",
+  "titulo": "Consola DMX Navigator 3 Tecshow – TecnoPromo"
+ },
+ {
+  "img": "/promos/92-tecshow-cuatrotec-evo.jpg",
+  "mini": "/promos/92-tecshow-cuatrotec-evo-mini.jpg",
+  "productos": [
+   "MLA3365819282"
+  ],
+  "precio": "259999",
+  "titulo": "Efecto Led Cuatrotec Evo Tecshow – TecnoPromo"
+ },
+ {
+  "img": "/promos/93-tecshow-lz3-go.jpg",
+  "mini": "/promos/93-tecshow-lz3-go-mini.jpg",
+  "productos": [
+   "TS-LZ3GO"
+  ],
+  "precio": "699999",
+  "titulo": "Láser LZ3 GO Tecshow – TecnoPromo"
  }
 ]
