@@ -952,5 +952,50 @@
   ],
   "precio": "399999",
   "titulo": "Led Gem GBR (precio fidelizado $369.999) – TecnoPromo"
+ },
+ {
+  "img": "/promos/85-gbr-wash-led-6.jpg",
+  "mini": "/promos/85-gbr-wash-led-6-mini.jpg",
+  "productos": [
+   "MLA1932510799"
+  ],
+  "precio": "219999",
+  "titulo": "Barra Led Wash Led 6 GBR – TecnoPromo"
+ },
+ {
+  "img": "/promos/86-tecshow-cirrus-1000.jpg",
+  "mini": "/promos/86-tecshow-cirrus-1000-mini.jpg",
+  "productos": [
+   "MLA4021908422"
+  ],
+  "precio": "219999",
+  "titulo": "Máquina de humo Cirrus 1000 Tecshow – TecnoPromo"
+ },
+ {
+  "img": "/promos/87-gbr-mixer-bat-2020.jpg",
+  "mini": "/promos/87-gbr-mixer-bat-2020-mini.jpg",
+  "productos": [
+   "MLA881234262"
+  ],
+  "precio": "159999",
+  "titulo": "Mixer Bat 2020 MP3 GBR – TecnoPromo"
+ },
+ {
+  "img": "/promos/88-tecshow-eq-215.jpg",
+  "mini": "/promos/88-tecshow-eq-215-mini.jpg",
+  "productos": [
+   "MLA657734924"
+  ],
+  "precio": "319999",
+  "titulo": "Ecualizador gráfico EQ 215 Tecshow – TecnoPromo"
+ },
+ {
+  "img": "/promos/89-tecshow-nebula-dual.jpg",
+  "mini": "/promos/89-tecshow-nebula-dual-mini.jpg",
+  "productos": [
+   "MLA2710911624"
+  ],
+  "precio": "199999",
+  "titulo": "Tacho Nebula Dual Tecshow – TecnoPromo"
  }
 ]
