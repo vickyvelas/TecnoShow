@@ -934,5 +934,14 @@
   "productos": [],
   "precio": "549999",
   "titulo": "Rack de transporte para flats y tachos – TecnoPromo"
+ },
+ {
+  "img": "/promos/83-gbr-led-washer-pro-barra-40-led.jpg",
+  "mini": "/promos/83-gbr-led-washer-pro-barra-40-led-mini.jpg",
+  "productos": [
+   "MLA2016883186"
+  ],
+  "precio": "249999",
+  "titulo": "Barra Led Washer Pro 40 Led Pixel GBR – TecnoPromo"
  }
 ]
