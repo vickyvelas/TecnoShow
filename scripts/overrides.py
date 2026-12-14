@@ -31,7 +31,7 @@ def titulo(n):
     return ' '.join(out)
 vistos = {}; ocultos = 0
 for x in C:
-    if x.get('descripcion'): x['descripcion'] = ML.sub('', x['descripcion']).strip()
+    if x.get('descripcion'): x['descripcion'] = re.sub(r'[^\n.|]*\b40 a[ñn]os[^\n.|]*[.|]?', '', ML.sub('', x['descripcion']), flags=re.I).strip()
     x['nombre'] = titulo(x['nombre'])
     if x.get('stock') == 'Sí' and not re.search(r'https?://', x.get('imagenes', '')): x['stock'] = 'No'; ocultos += 1
 for x in sorted([x for x in C if x.get('stock') == 'Sí'], key=lambda x: float(re.sub(r'[^\d.]', '', str(x.get('precio'))) or 0)):
