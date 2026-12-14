@@ -7,24 +7,29 @@ export default async function handler(req, res) {
   if (!token) return res.status(503).json({ error: 'pagos no configurados' });
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const id = String(body.id || '').trim();
-    const qty = Math.max(1, Math.min(5, parseInt(body.qty, 10) || 1));
-    const site = 'https://' + (req.headers['x-forwarded-host'] || req.headers.host || 'tecnoshow.com.ar');
+    // Acepta un producto {id, qty} o un carrito {items:[{id, qty}]}
+    const pedido = (Array.isArray(body.items) && body.items.length ? body.items : [{ id: body.id, qty: body.qty }]).slice(0, 20);
+    const site = 'https://' + (req.headers['x-forwarded-host'] || req.headers.host || 'www.tecnoshow.com.ar');
     const cat = await fetch(site + '/catalogo-ml.json').then(r => r.json());
-    const p = cat.find(x => x.sku === id);
-    const precio = p ? Math.round(parseFloat(String(p.precio).replace(/[^\d.]/g, '')) || 0) : 0;
-    if (!p || p.stock !== 'Sí' || !precio) return res.status(400).json({ error: 'producto no disponible' });
-    const foto = (p.imagenes || '').split(',')[0].trim().replace('-F.webp', '-F.jpg');
-    const ref = p.sku + '-' + Date.now();
-    const total = (precio * qty).toFixed(2);
+    const lineas = [];
+    for (const it of pedido) {
+      const id = String(it.id || '').trim(); const qty = Math.max(1, Math.min(10, parseInt(it.qty, 10) || 1));
+      const p = cat.find(x => x.sku === id);
+      const precio = p ? Math.round(parseFloat(String(p.precio).replace(/[^\d.]/g, '')) || 0) : 0;
+      if (!p || p.stock !== 'Sí' || !precio) return res.status(400).json({ error: 'producto no disponible', id });
+      lineas.push({ p, qty, precio, foto: (p.imagenes || '').split(',')[0].trim().replace('-F.webp', '-F.jpg') });
+    }
+    const ref = (lineas.length > 1 ? 'CARRITO' : lineas[0].p.sku) + '-' + Date.now();
+    const total = lineas.reduce((t, l) => t + l.precio * l.qty, 0).toFixed(2);
+    const desc = lineas.length > 1 ? 'Compra TecnoShow (' + lineas.length + ' productos)' : lineas[0].p.nombre.slice(0, 150);
     const headers = { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' };
     // 1) API de Orders (la recomendada por Mercado Pago)
     const order = {
       type: 'online', processing_mode: 'manual', total_amount: total, external_reference: ref,
-      description: p.nombre.slice(0, 150),
+      description: desc,
       config: { statement_descriptor: 'TECNOSHOW', online: {
         success_url: site + '/?pago=ok', failure_url: site + '/?pago=error', pending_url: site + '/?pago=pendiente', auto_return: 'approved' } },
-      items: [{ external_code: p.sku, title: p.nombre.slice(0, 250), quantity: qty, unit_price: precio.toFixed(2), picture_url: foto || undefined }],
+      items: lineas.map(l => ({ external_code: l.p.sku, title: l.p.nombre.slice(0, 250), quantity: l.qty, unit_price: l.precio.toFixed(2), picture_url: l.foto || undefined })),
     };
     let r = await fetch('https://api.mercadopago.com/v1/orders', { method: 'POST', headers: { ...headers, 'X-Idempotency-Key': ref }, body: JSON.stringify(order) });
     let d = await r.json().catch(() => ({}));
@@ -32,7 +37,7 @@ export default async function handler(req, res) {
     if (r.ok && urlOrder) return res.status(200).json({ url: urlOrder });
     // 2) Si falla, API de Preferencias (clásica)
     const pref = {
-      items: [{ id: p.sku, title: p.nombre.slice(0, 250), quantity: qty, unit_price: precio, currency_id: 'ARS', picture_url: foto || undefined }],
+      items: lineas.map(l => ({ id: l.p.sku, title: l.p.nombre.slice(0, 250), quantity: l.qty, unit_price: l.precio, currency_id: 'ARS', picture_url: l.foto || undefined })),
       back_urls: { success: site + '/?pago=ok', failure: site + '/?pago=error', pending: site + '/?pago=pendiente' },
       auto_return: 'approved', statement_descriptor: 'TECNOSHOW', external_reference: ref,
     };
