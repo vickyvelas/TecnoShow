@@ -1,18 +1,18 @@
 <!doctype html>
 <html lang="es">
-<head><!-- v1796308426 -->
+<head><!-- v1796308427 -->
 <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="TecnoShow Mendoza: venta de audio profesional, iluminación, DJ, micrófonos, máquinas de humo y pantallas LED. Salta 1577, Ciudad de Mendoza. 40 años de experiencia. 10% OFF por transferencia.">
-<link rel="canonical" href="https://tecnoshow.com.ar/">
+<link rel="canonical" href="https://www.tecnoshow.com.ar/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TecnoShow | Audio, iluminación y video en Mendoza">
 <meta property="og:description" content="Audio profesional, iluminación, DJ, micrófonos y pantallas LED. Salta 1577, Ciudad de Mendoza. 10% OFF por transferencia.">
-<meta property="og:url" content="https://tecnoshow.com.ar/">
-<meta property="og:image" content="https://tecnoshow.com.ar/logo.png">
+<meta property="og:url" content="https://www.tecnoshow.com.ar/">
+<meta property="og:image" content="https://www.tecnoshow.com.ar/logo.png">
 <meta property="og:locale" content="es_AR">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"TecnoShow","description":"Audio profesional, iluminación, DJ, micrófonos y pantallas LED en Mendoza.","url":"https://tecnoshow.com.ar/","logo":"https://tecnoshow.com.ar/logo.png","telephone":"+54 9 261 418-9999","email":"tecnoshowargentina@hotmail.com","address":{"@type":"PostalAddress","streetAddress":"Salta 1577","addressLocality":"Mendoza","addressRegion":"Mendoza","postalCode":"5500","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-32.8852116,"longitude":-68.833946},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"17:00"}],"sameAs":["https://www.instagram.com/tecnoshowarg/","https://listado.mercadolibre.com.ar/pagina/tecnoshowvelas/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"TecnoShow","description":"Audio profesional, iluminación, DJ, micrófonos y pantallas LED en Mendoza.","url":"https://www.tecnoshow.com.ar/","logo":"https://www.tecnoshow.com.ar/logo.png","telephone":"+54 9 261 418-9999","email":"tecnoshowargentina@hotmail.com","address":{"@type":"PostalAddress","streetAddress":"Salta 1577","addressLocality":"Mendoza","addressRegion":"Mendoza","postalCode":"5500","addressCountry":"AR"},"geo":{"@type":"GeoCoordinates","latitude":-32.8852116,"longitude":-68.833946},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:00","closes":"17:00"}],"sameAs":["https://www.instagram.com/tecnoshowarg/","https://listado.mercadolibre.com.ar/pagina/tecnoshowvelas/"]}</script>
 <link rel="icon" href="/logo.png">
 <link rel="preload" href="/catalogo-ml.json" as="fetch" crossorigin>
 <title>TecnoShow | Audio, iluminación y video en Mendoza</title>
@@ -1228,7 +1228,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-mp]"
 
 function slugP(t){return t.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"").slice(0,70).replace(/-+$/,"")||"producto"}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-share]");if(!b)return;e.preventDefault();const p=byId[b.dataset.share];if(!p)return;
-  const url=`https://tecnoshow.com.ar/p/${slugP(p.t)}/`,txt=`${p.t} - ${fmt(p.p)} en TecnoShow`;
+  const url=`https://www.tecnoshow.com.ar/p/${slugP(p.t)}/`,txt=`${p.t} - ${fmt(p.p)} en TecnoShow`;
   if(navigator.share){try{await navigator.share({title:p.t,text:txt,url});return}catch(_){return}}
   window.open(`https://wa.me/?text=${encodeURIComponent(txt+" "+url)}`,"_blank","noopener")});
 function cerrarReel(){pmi=-1;$("#rvP").onclick=()=>abrirReel(ri-1);$("#rvN").onclick=()=>abrirReel(ri+1);soltar($("#rvF"));$("#rv").hidden=true;$("#rvF").innerHTML="";document.body.style.overflow=""}
@@ -1285,7 +1285,7 @@ function renderAdmin(){
   <input id="admQ" type="search" placeholder="Buscar producto por nombre, marca o código…" autocomplete="off"><ul id="admL"></ul></div>`;
   const pintar=()=>{const q=norm($("#admQ").value).split(/\s+/).filter(Boolean);
     const l=q.length?P.filter(p=>q.every(w=>p._s.includes(w))).slice(0,40):[];
-    $("#admL").innerHTML=l.map(p=>{const link=`https://tecnoshow.com.ar/#${p.slug}`;
+    $("#admL").innerHTML=l.map(p=>{const link=`https://www.tecnoshow.com.ar/#${p.slug}`;
       return `<li>${p.ph&&p.ph[0]?`<img src="${esc(p.ph[0])}" alt="">`:""}<span>${esc(p.t)}${REELS.some(r=>r.ps.includes(p))?` <small style="color:var(--violet)">· ya tiene video</small>`:""}</span><a href="${FORM_REEL}${encodeURIComponent(link)}" target="_blank" rel="noopener">Cargar video</a></li>`}).join("")||(q.length?`<li>No encontramos ese producto.</li>`:"")};
   $("#admQ").addEventListener("input",pintar);$("#admQ").focus();window.scrollTo(0,0);
 }

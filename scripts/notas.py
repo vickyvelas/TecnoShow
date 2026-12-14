@@ -1,7 +1,7 @@
 """Genera notas (blog) en public/notas/<slug>/ con productos con stock relacionados y las suma al sitemap.
 Corre en prebuild, después de paginas_producto.py."""
 import json, os, re, html, unicodedata
-D = os.path.dirname(os.path.abspath(__file__)); PUB = os.path.join(D, '..', 'public'); SITE = 'https://tecnoshow.com.ar'
+D = os.path.dirname(os.path.abspath(__file__)); PUB = os.path.join(D, '..', 'public'); SITE = 'https://www.tecnoshow.com.ar'
 E = html.escape
 cat = [x for x in json.load(open(os.path.join(PUB, 'catalogo-ml.json'))) if x.get('stock') == 'Sí' and float(x.get('precio') or 0) > 0]
 def slug(t):

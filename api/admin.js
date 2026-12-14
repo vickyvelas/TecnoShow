@@ -27,7 +27,7 @@ export default async function handler(req, res) {
       const data = String(b.base64 || '').replace(/^data:image\/\w+;base64,/, '');
       if (data.length < 100) return res.status(400).json({ error: 'foto vacía' });
       await escribir(nombre, data, null, 'Foto nueva para ' + sku + ' (masteredit)');
-      return res.json({ url: 'https://tecnoshow.com.ar/' + nombre.replace('public/', '') });
+      return res.json({ url: 'https://www.tecnoshow.com.ar/' + nombre.replace('public/', '') });
     }
     if (b.accion === 'guardar') {
       const sku = String(b.sku || ''); if (!sku) return res.status(400).json({ error: 'sin producto' });
