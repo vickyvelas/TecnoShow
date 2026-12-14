@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><!-- v1796308428 -->
+<head><!-- v1796308429 -->
 <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -820,7 +820,7 @@ const fmt=n=>"$ "+Math.round(n).toLocaleString("es-AR");
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 const waIcon='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>';
 
-let P=[],byId={},CATS=[],META={};
+let P=[],byId={},CATS=[],META={};window.TS_byId=()=>byId;
 const st={cat:"",sub:"",brand:"",pul:"",pot:"",q:"",min:null,max:null,stock:true,seg:"",oferta:false,free:false,sort:"rel",page:1,showAll:{}};
 try{const s=localStorage.getItem("ts_stock2");if(s!==null)st.stock=s==="1"}catch(e){}
 
@@ -1546,7 +1546,7 @@ const fmt=n=>"$ "+Math.round(n).toLocaleString("es-AR");
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(C))}catch(_){}pintar()};
 const btn=document.createElement("button");btn.id="cartBtn";btn.setAttribute("aria-label","Ver carrito");btn.innerHTML="🛒<b>0</b>";document.body.appendChild(btn);
 const pan=document.createElement("div");pan.id="cartPan";pan.innerHTML='<div class="box" role="dialog" aria-label="Carrito"></div>';document.body.appendChild(pan);
-function items(){return C.map(x=>({...x,p:(typeof byId!=="undefined"&&byId[x.id])||null})).filter(x=>x.p)}
+function items(){return C.map(x=>({...x,p:(window.TS_byId&&window.TS_byId()[x.id])||null})).filter(x=>x.p)}
 function pintar(){const L=items(),n=L.reduce((a,x)=>a+x.q,0);btn.style.display=n?"block":"none";btn.querySelector("b").textContent=n;
  if(!pan.classList.contains("on"))return;const tot=L.reduce((a,x)=>a+(+x.p.p||0)*x.q,0);
  pan.querySelector(".box").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">Tu carrito</b><button data-cc style="border:0;background:none;font-size:22px;color:inherit;cursor:pointer" aria-label="Cerrar">✕</button></div>`+
