@@ -1514,7 +1514,7 @@ r.addEventListener("pointermove",function(e){if(x0==null)return;var w=Math.max(2
 var fin=function(){x0=null};r.addEventListener("pointerup",fin);r.addEventListener("pointercancel",fin);r.addEventListener("click",function(e){e.stopPropagation()})})();</script>
 <script>
 window.abrirIntro=function(){var d=document.getElementById("intro");if(!d)return;
-  document.getElementById("introV").innerHTML='<video src="conocenos.mp4" poster="conocenos.jpg" autoplay muted playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false"></video><img class="wm" src="logo.png" alt="" aria-hidden="true"><button class="snd" onclick="var v=this.parentNode.querySelector(\'video\');v.muted=false;v.play();this.remove()">🔊 Activar sonido</button>';
+  document.getElementById("introV").innerHTML='<video src="'+RAWP+'/conocenos.mp4" poster="conocenos.jpg" autoplay muted playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture oncontextmenu="return false"></video><img class="wm" src="logo.png" alt="" aria-hidden="true"><button class="snd" onclick="var v=this.parentNode.querySelector(\'video\');v.muted=false;v.play();this.remove()">🔊 Activar sonido</button>';
   d.hidden=false;try{sessionStorage.setItem("introVisto","1")}catch(e){}};
 (function(){var d=document.getElementById("intro");var cerrar=function(){d.hidden=true;document.getElementById("introV").innerHTML=""};
  document.getElementById("introX").onclick=cerrar;d.onclick=function(e){if(e.target===d)cerrar()};
