@@ -39,7 +39,7 @@ export default async function handler(req, res) {
     const pref = {
       items: lineas.map(l => ({ id: l.p.sku, title: l.p.nombre.slice(0, 250), quantity: l.qty, unit_price: l.precio, currency_id: 'ARS', picture_url: l.foto || undefined })),
       back_urls: { success: site + '/?pago=ok', failure: site + '/?pago=error', pending: site + '/?pago=pendiente' },
-      auto_return: 'approved', statement_descriptor: 'TECNOSHOW', external_reference: ref,
+      auto_return: 'approved', statement_descriptor: 'TECNOSHOW', external_reference: ref, notification_url: site + '/api/aviso-venta',
     };
     r = await fetch('https://api.mercadopago.com/checkout/preferences', { method: 'POST', headers, body: JSON.stringify(pref) });
     d = await r.json().catch(() => ({}));
