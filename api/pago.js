@@ -9,7 +9,7 @@ export default async function handler(req, res) {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
     // Acepta un producto {id, qty} o un carrito {items:[{id, qty}]}
     const pedido = (Array.isArray(body.items) && body.items.length ? body.items : [{ id: body.id, qty: body.qty }]).slice(0, 20);
-    const site = 'https://' + (req.headers['x-forwarded-host'] || req.headers.host || 'www.tecnoshow.com.ar');
+    const site = 'https://www.tecnoshow.com.ar'; // fijo: el catálogo y los precios siempre salen de la web oficial
     const cat = await fetch(site + '/catalogo-ml.json').then(r => r.json());
     const lineas = [];
     for (const it of pedido) {

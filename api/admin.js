@@ -1,6 +1,7 @@
 // Editor de productos (/masteredit). Guarda los cambios en public/overrides.json y las fotos en public/fotos/
 // haciendo commits en GitHub; Vercel republica la web sola (1-2 min).
 // Variables de entorno en Vercel: ADMIN_CLAVE (la clave del editor) y GITHUB_TOKEN (token con permiso de escritura al repo).
+import { timingSafeEqual } from 'crypto';
 const REPO = 'vickyvelas/TecnoShow';
 const gh = (path, opt = {}) => fetch('https://api.github.com/repos/' + REPO + '/contents/' + path, {
   ...opt, headers: { Authorization: 'Bearer ' + process.env.GITHUB_TOKEN, Accept: 'application/vnd.github+json', 'User-Agent': 'tecnoshow-admin', ...(opt.headers || {}) } });
@@ -16,7 +17,9 @@ export const config = { api: { bodyParser: { sizeLimit: '4mb' } } };
 export default async function handler(req, res) {
   const clave = process.env.ADMIN_CLAVE;
   if (!clave || !process.env.GITHUB_TOKEN) return res.status(503).json({ error: 'Falta configurar ADMIN_CLAVE o GITHUB_TOKEN en Vercel' });
-  if (req.headers['x-clave'] !== clave) return res.status(401).json({ error: 'Clave incorrecta' });
+  const dada = String(req.headers['x-clave'] || '');
+  const ok = dada.length === clave.length && timingSafeEqual(Buffer.from(dada), Buffer.from(clave));
+  if (!ok) { await new Promise(r => setTimeout(r, 1500)); return res.status(401).json({ error: 'Clave incorrecta' }); }
   if (req.method === 'GET') return res.status(200).json({ ok: true });
   try {
     const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
