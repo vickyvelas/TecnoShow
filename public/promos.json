@@ -1042,5 +1042,72 @@
   ],
   "precio": "599999",
   "titulo": "Rack Anvil 20U para Nebula 6 – TecnoPromo"
+ },
+ {
+  "img": "/promos/95-washburn-lyon-we10-negra.jpg",
+  "mini": "/promos/95-washburn-lyon-we10-negra-mini.jpg",
+  "productos": [
+   "MLA1751924435"
+  ],
+  "precio": "519999",
+  "titulo": "Guitarra eléctrica Washburn Lyon WE10 negra – TecnoPromo"
+ },
+ {
+  "img": "/promos/96-washburn-we10-bordo.jpg",
+  "mini": "/promos/96-washburn-we10-bordo-mini.jpg",
+  "productos": [
+   "MLA3201442816"
+  ],
+  "precio": "489999",
+  "titulo": "Guitarra eléctrica Washburn Lyon WE10 bordó – TecnoPromo"
+ },
+ {
+  "img": "/promos/97-gbr-lt900-estructura-luces.jpg",
+  "mini": "/promos/97-gbr-lt900-estructura-luces-mini.jpg",
+  "productos": [
+   "MLA1412801175"
+  ],
+  "precio": "399999",
+  "titulo": "Estructura de luces GBR LT-900 de 3 m – TecnoPromo"
+ },
+ {
+  "img": "/promos/98-skp-ls3-sistema-tripodes.jpg",
+  "mini": "/promos/98-skp-ls3-sistema-tripodes-mini.jpg",
+  "productos": [
+   "MLA1474675705"
+  ],
+  "precio": "419999",
+  "titulo": "Sistema de 2 trípodes SKP LS-3 – TecnoPromo"
+ },
+ {
+  "img": "/promos/99-combo-navidad-luces-estructura.jpg",
+  "mini": "/promos/99-combo-navidad-luces-estructura-mini.jpg",
+  "productos": [
+   "MLA1531360984",
+   "MLA1412801175",
+   "MLA1736117919"
+  ],
+  "precio": "1099999",
+  "titulo": "Combo Navidad Luces: 4 Nebula 6 + estructura LT-900 + cable DMX – TecnoPromo"
+ },
+ {
+  "img": "/promos/100-combo-navidad-guitarra-criolla-gracia-m1.jpg",
+  "mini": "/promos/100-combo-navidad-guitarra-criolla-gracia-m1-mini.jpg",
+  "productos": [
+   "MLA4040031254",
+   "MLA3600269064"
+  ],
+  "precio": "299999",
+  "titulo": "Combo Navidad Guitarra criolla Gracia M1 + kit Hetfield – TecnoPromo"
+ },
+ {
+  "img": "/promos/101-combo-navidad-guitarrero.jpg",
+  "mini": "/promos/101-combo-navidad-guitarrero-mini.jpg",
+  "productos": [
+   "MLA1751924435",
+   "MLA764539487"
+  ],
+  "precio": "929999",
+  "titulo": "Combo Navidad Guitarrero: Washburn Lyon + ampli Behringer V-Tone – TecnoPromo"
  }
 ]
