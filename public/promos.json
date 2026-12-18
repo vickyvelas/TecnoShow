@@ -1049,7 +1049,7 @@
   "productos": [
    "MLA1751924435"
   ],
-  "precio": "519999",
+  "precio": "399999",
   "titulo": "Guitarra eléctrica Washburn Lyon WE10 negra – TecnoPromo"
  },
  {
@@ -1058,7 +1058,7 @@
   "productos": [
    "MLA3201442816"
   ],
-  "precio": "489999",
+  "precio": "399999",
   "titulo": "Guitarra eléctrica Washburn Lyon WE10 bordó – TecnoPromo"
  },
  {
@@ -1076,7 +1076,7 @@
   "productos": [
    "MLA1474675705"
   ],
-  "precio": "419999",
+  "precio": "399999",
   "titulo": "Sistema de 2 trípodes SKP LS-3 – TecnoPromo"
  },
  {
@@ -1087,7 +1087,7 @@
    "MLA1412801175",
    "MLA1736117919"
   ],
-  "precio": "1099999",
+  "precio": "999999",
   "titulo": "Combo Navidad Luces: 4 Nebula 6 + estructura LT-900 + cable DMX – TecnoPromo"
  },
  {
@@ -1097,7 +1097,7 @@
    "MLA4040031254",
    "MLA3600269064"
   ],
-  "precio": "299999",
+  "precio": "249999",
   "titulo": "Combo Navidad Guitarra criolla Gracia M1 + kit Hetfield – TecnoPromo"
  },
  {
@@ -1107,7 +1107,7 @@
    "MLA1751924435",
    "MLA764539487"
   ],
-  "precio": "929999",
+  "precio": "899999",
   "titulo": "Combo Navidad Guitarrero: Washburn Lyon + ampli Behringer V-Tone – TecnoPromo"
  },
  {
@@ -1118,5 +1118,14 @@
   ],
   "precio": 1199999,
   "titulo": "Behringer Eurolive B115W - Promo Navidad"
+ },
+ {
+  "img": "/promos/103-moon-pm60-potencia-navidad.jpg",
+  "mini": "/promos/103-moon-pm60-potencia-navidad-mini.jpg",
+  "productos": [
+   "MLA1746934779"
+  ],
+  "precio": "299999",
+  "titulo": "Potencia Moon PM60 2x60W - Promo Navidad"
  }
 ]
