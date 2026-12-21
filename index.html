@@ -947,7 +947,10 @@ function destacados(){
   const cnt={};P.forEach(x=>{if(logoDe(x.b))cnt[x.b]=(cnt[x.b]||0)+(x.a?1:.1)});
   const vist=new Set();const marcas=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).filter(([m])=>{const l=logoDe(m);return vist.has(l)?0:vist.add(l)}).sort((a,b)=>norm(a[0]).localeCompare(norm(b[0])));
   const mk=marcas.length?`<div class="marcas">${marcas.map(([m])=>`<button data-f="brand" data-v="${esc(m)}" title="${esc(m)}"><img src="${logoDe(m)}" alt="${esc(m)}"></button>`).join("")}</div>`:"";
-  return segs+mk+fila("🔥 Ofertas",uno(of),` <button class="vermas" onclick="document.querySelector('#cats .ofertas').click()">Ver todas</button>`)+fila("Equipos destacados",uno(fu))+`<h2 class="todos">Todos los productos</h2>`;
+  const RG=/auricular|parlante|bluetooth|micr[oó]fono|l[aá]ser|controlador|karaoke|giradisco|bandeja|bola|esfera|efecto|humo|burbuj|placa de audio|teclado|guitarra|ukelele|luz|led/i,NO=/cable|ficha|adaptador|soporte|repuesto|funda|bolso|valija|rack|driver|tweeter|parche|cuerda|fuente|l[ií]quido/i;
+  const rg=new Date()<new Date("2027-01-07")?uno(P.filter(p=>p.a&&p.p&&p.p<=400000&&RG.test(p.t)&&!NO.test(p.t)).sort((a,b)=>(b.s||0)-(a.s||0)||b.p-a.p)).slice(0,16):[];
+  const rgb=[[50000,"Hasta $50.000"],[150000,"Hasta $150.000"],[400000,"Hasta $400.000"]].map(([v,l])=>`<button class="vermas" onclick="st.max=${v};st.min=null;st.page=1;renderList();scrollTo(0,0)">${l}</button>`).join(" ");
+  return segs+mk+fila("🎁 Regalos para Navidad y Reyes",rg," "+rgb)+fila("🔥 Ofertas",uno(of),` <button class="vermas" onclick="document.querySelector('#cats .ofertas').click()">Ver todas</button>`)+fila("Equipos destacados",uno(fu))+`<h2 class="todos">Todos los productos</h2>`;
 }
 function renderList(){
   document.querySelector("main .wrap").classList.remove("solo");
