@@ -56,15 +56,6 @@
   "titulo": "dbx DriveRack PA2 – Procesador de sonido"
  },
  {
-  "img": "/promos/14-jbl-eon715.jpg",
-  "mini": "/promos/14-jbl-eon715-mini.jpg",
-  "productos": [
-   "MLA1736355443"
-  ],
-  "precio": 1399999,
-  "titulo": "JBL EON 715 – Bafle potenciado de 15\""
- },
- {
   "img": "/promos/01-jbl-max15.jpg",
   "mini": "/promos/01-jbl-max15-mini.jpg",
   "productos": [
@@ -1238,15 +1229,6 @@
   "titulo": "Mixer Behringer Xenyx 302USB"
  },
  {
-  "img": "/promos/117-sanrai-jmp4150-consola-potenciada.jpg",
-  "mini": "/promos/117-sanrai-jmp4150-consola-potenciada-mini.jpg",
-  "productos": [
-   "MLA935728383"
-  ],
-  "precio": "159999",
-  "titulo": "Consola potenciada Sanrai JMP4150"
- },
- {
   "img": "/promos/118-jbl-selenium-12pw-pro-woofer.jpg",
   "mini": "/promos/118-jbl-selenium-12pw-pro-woofer-mini.jpg",
   "productos": [
@@ -1281,5 +1263,14 @@
   ],
   "precio": "149999",
   "titulo": "Samson LS2 par de trípodes"
+ },
+ {
+  "img": "/promos/122-jbl-eon715-parlante-activo.jpg",
+  "mini": "/promos/122-jbl-eon715-parlante-activo-mini.jpg",
+  "productos": [
+   "MLA1736355443"
+  ],
+  "precio": "1599999",
+  "titulo": "JBL EON 715 parlante activo - Promo Navidad"
  }
 ]
