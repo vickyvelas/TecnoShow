@@ -1128,5 +1128,158 @@
   ],
   "precio": "299999",
   "titulo": "Potencia Moon PM60 2x60W - Promo Navidad"
+ },
+ {
+  "img": "/promos/104-skp-uhf300d-set-2-microfonos.jpg",
+  "mini": "/promos/104-skp-uhf300d-set-2-microfonos-mini.jpg",
+  "productos": [
+   "MLA1379114317"
+  ],
+  "precio": "229999",
+  "titulo": "Set x2 micrófonos inalámbricos SKP UHF-300D"
+ },
+ {
+  "img": "/promos/105-behringer-umc22-interfaz-usb.jpg",
+  "mini": "/promos/105-behringer-umc22-interfaz-usb-mini.jpg",
+  "productos": [
+   "MLA1997643166"
+  ],
+  "precio": "159999",
+  "titulo": "Interfaz de audio Behringer UMC22"
+ },
+ {
+  "img": "/promos/106-tecshow-dome-core-360.jpg",
+  "mini": "/promos/106-tecshow-dome-core-360-mini.jpg",
+  "productos": [
+   "MLA1512796703"
+  ],
+  "precio": "649999",
+  "titulo": "Potencia Tecshow Dome Core 360"
+ },
+ {
+  "img": "/promos/107-pioneer-xdj-xz.jpg",
+  "mini": "/promos/107-pioneer-xdj-xz-mini.jpg",
+  "productos": [
+   "MLA4239937564"
+  ],
+  "precio": "4999999",
+  "titulo": "Pioneer DJ XDJ-XZ (abierta para demo)"
+ },
+ {
+  "img": "/promos/108-mackie-s410-subwoofer.jpg",
+  "mini": "/promos/108-mackie-s410-subwoofer-mini.jpg",
+  "productos": [
+   "MLA1768066431"
+  ],
+  "precio": "3199999",
+  "titulo": "Mackie S-410 subwoofer (usado para demo)"
+ },
+ {
+  "img": "/promos/110-gbr-polaris-barra-laser.jpg",
+  "mini": "/promos/110-gbr-polaris-barra-laser-mini.jpg",
+  "productos": [
+   "MLA2016962360"
+  ],
+  "precio": "1299999",
+  "titulo": "Barra láser GBR Polaris"
+ },
+ {
+  "img": "/promos/111-tecshow-halo-7r-cabeza-movil.jpg",
+  "mini": "/promos/111-tecshow-halo-7r-cabeza-movil-mini.jpg",
+  "productos": [
+   "MLA1799178811"
+  ],
+  "precio": "1299999",
+  "titulo": "Tecshow Halo 7R cabeza móvil"
+ },
+ {
+  "img": "/promos/112-apogee-a21-subwoofer-activo.jpg",
+  "mini": "/promos/112-apogee-a21-subwoofer-activo-mini.jpg",
+  "productos": [
+   "MLA3352100130"
+  ],
+  "precio": "1359999",
+  "titulo": "Apogee A21 subwoofer activo"
+ },
+ {
+  "img": "/promos/113-skp-q12-parlante-activo.jpg",
+  "mini": "/promos/113-skp-q12-parlante-activo-mini.jpg",
+  "productos": [
+   "MLA2307358672"
+  ],
+  "precio": "849999",
+  "titulo": "SKP Q12 parlante activo"
+ },
+ {
+  "img": "/promos/114-behringer-hps5000-auriculares.jpg",
+  "mini": "/promos/114-behringer-hps5000-auriculares-mini.jpg",
+  "productos": [
+   "MLA4222996910"
+  ],
+  "precio": "62999",
+  "titulo": "Auriculares Behringer HPS5000"
+ },
+ {
+  "img": "/promos/115-behringer-hc200-auriculares-dj.jpg",
+  "mini": "/promos/115-behringer-hc200-auriculares-dj-mini.jpg",
+  "productos": [
+   "MLA1287043936"
+  ],
+  "precio": "72999",
+  "titulo": "Auriculares Behringer HC 200"
+ },
+ {
+  "img": "/promos/116-behringer-xenyx-302usb-mixer.jpg",
+  "mini": "/promos/116-behringer-xenyx-302usb-mixer-mini.jpg",
+  "productos": [
+   "MLA2139311050"
+  ],
+  "precio": "179999",
+  "titulo": "Mixer Behringer Xenyx 302USB"
+ },
+ {
+  "img": "/promos/117-sanrai-jmp4150-consola-potenciada.jpg",
+  "mini": "/promos/117-sanrai-jmp4150-consola-potenciada-mini.jpg",
+  "productos": [
+   "MLA935728383"
+  ],
+  "precio": "159999",
+  "titulo": "Consola potenciada Sanrai JMP4150"
+ },
+ {
+  "img": "/promos/118-jbl-selenium-12pw-pro-woofer.jpg",
+  "mini": "/promos/118-jbl-selenium-12pw-pro-woofer-mini.jpg",
+  "productos": [
+   "MLA3203267296"
+  ],
+  "precio": "179999",
+  "titulo": "Woofer JBL Selenium 12PW Pro"
+ },
+ {
+  "img": "/promos/119-tecshow-alfie-wash-cabezal-movil.jpg",
+  "mini": "/promos/119-tecshow-alfie-wash-cabezal-movil-mini.jpg",
+  "productos": [
+   "MLA3183936616"
+  ],
+  "precio": "139999",
+  "titulo": "Cabezal móvil Tecshow Alfie Wash"
+ },
+ {
+  "img": "/promos/120-skp-uhf600-pro-microfonos.jpg",
+  "mini": "/promos/120-skp-uhf600-pro-microfonos-mini.jpg",
+  "productos": [
+   "MLA1531388249"
+  ],
+  "precio": "289999",
+  "titulo": "Micrófonos SKP UHF 600 Pro"
+ },
+ {
+  "img": "/promos/121-samson-ls2-par-tripodes-bafle.jpg",
+  "mini": "/promos/121-samson-ls2-par-tripodes-bafle-mini.jpg",
+  "productos": [
+   "MLA2489118772"
+  ],
+  "precio": "149999",
+  "titulo": "Samson LS2 par de trípodes"
  }
 ]
