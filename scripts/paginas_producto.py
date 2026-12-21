@@ -36,6 +36,7 @@ for x in cat:
     if s in usados: s = s + '-' + x['sku'].lower()
     usados.add(s)
     p = int(float(x.get('precio') or 0)); stock = x.get('stock', 'Sí') != 'No'
+    pa = int(float(x.get('precio_anterior') or 0)); pa = pa if pa > p > 0 else 0
     imgs = [u for u in re.split(r'[\s,]+', x.get('imagenes', '')) if u.startswith('http')][:6]
     desc = (x.get('descripcion') or '').strip()
     corta = re.sub(r'\s+', ' ', desc)[:155] or f"{x['nombre']} en TecnoShow Mendoza. Garantía 30 días, envíos a todo el país, cuotas."
@@ -55,7 +56,7 @@ header{{background:#111;padding:10px 16px}}header a{{color:#fff;font-weight:700;
 .wa{{background:#25d366;color:#fff}}.st{{background:#111;color:#fff}}ul.c{{padding-left:18px}}table{{border-collapse:collapse;width:100%;background:#fff}}td,th{{border-bottom:1px solid #eee;padding:6px;text-align:left;font-size:14px}}pre{{white-space:pre-wrap;font:inherit}}</style>
 <script defer src="/_vercel/insights/script.js"></script></head><body><header><a href="/">TecnoShow</a></header><main>
 <h1>{E(x['nombre'])}</h1><div class="g">{''.join(f'<img src="{E(u)}" alt="{E(x["nombre"])}" loading="lazy">' for u in imgs)}</div>
-{f'<p class="pr">{precio(p)}</p><p class="tr">{precio(round(p * .9))} pagando por transferencia (10% OFF)</p>' if p and stock else '<p><b>Sin stock por ahora.</b> Consultanos por reingreso.</p>'}
+{f'<p class="pr">{"<s style=font-size:.6em;color:#888>" + precio(pa) + "</s> " if pa else ""}{precio(p)}{" <b style=font-size:.5em;background:#e00;color:#fff;padding:2px 6px;border-radius:4px>PROMO</b>" if pa else ""}</p><p class="tr">{precio(round(p * .9))} pagando por transferencia (10% OFF)</p>' if p and stock else '<p><b>Sin stock por ahora.</b> Consultanos por reingreso.</p>'}
 <a class="b wa" href="https://wa.me/{WA}?text={msg}">Consultar por WhatsApp</a><a class="b st" href="/#{x['sku']}">Comprar online con Mercado Pago</a>
 <ul class="c"><li>Garantía 30 días</li><li>Envíos a todo el país: Correo Argentino, OCA, Vía Cargo o el que necesites</li><li>Todos los medios de pago y cuotas</li><li>Retiro en Salta 1577, Ciudad de Mendoza</li></ul>
 {('<h2>Características</h2><table>' + ''.join(f'<tr><th>{E(k.strip())}</th><td>{E(v.strip())}</td></tr>' for k, v in attrs) + '</table>') if attrs else ''}
@@ -65,9 +66,9 @@ header{{background:#111;padding:10px 16px}}header a{{color:#fff;font-weight:700;
     urls.append(f"{SITE}/p/{s}/")
     if p and stock and imgs:
         gfeed.append([x['sku'], x['nombre'].strip()[:150], re.sub(r'\s+', ' ', desc or x['nombre'])[:4900], 'in_stock', 'new',
-                      f'{p:.2f} ARS', f'{SITE}/p/{s}/', (CDN + x['sku'] + '.jpg') if x['sku'] in FIMG else imgs[0].replace('-F.webp', '-F.jpg'),
+                      f'{(pa or p):.2f} ARS', f'{SITE}/p/{s}/', (CDN + x['sku'] + '.jpg') if x['sku'] in FIMG else imgs[0].replace('-F.webp', '-F.jpg'),
                       ','.join(u.replace('-F.webp', '-F.jpg') for u in imgs[1:6]), (x.get('marca') or 'TecnoShow').strip()[:70],
-                      x.get('categoria', ''), 'no'])
+                      x.get('categoria', ''), 'no', f'{p:.2f} ARS' if pa else ''])
 with open(os.path.join(PUB, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     f.write(f'  <url><loc>{SITE}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>\n')
@@ -79,6 +80,6 @@ import csv
 with open(os.path.join(PUB, 'google-merchant.tsv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f, delimiter='\t')
     w.writerow(['id', 'title', 'description', 'availability', 'condition', 'price', 'link', 'image_link',
-                'additional_image_link', 'brand', 'product_type', 'identifier_exists'])
+                'additional_image_link', 'brand', 'product_type', 'identifier_exists', 'sale_price'])
     w.writerows(gfeed)
 print(len(urls), 'páginas de producto,', len(gfeed), 'en google-merchant.tsv')
