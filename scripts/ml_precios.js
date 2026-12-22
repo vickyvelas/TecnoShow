@@ -2,10 +2,10 @@
 // Corre en segundo plano y guarda en window.__P = {hechos,total,captcha,fin,res:{sku:[0,[precios asc],[ids],[titulos],[fotos]]}}.
 // Mismo producto: si mi publicación es de catálogo (/p/MLA..) solo acepta el mismo product_id;
 // si no, exige marca + todos los números/modelo del título y 75% de palabras. Misma condición (nuevo/usado)
-// y no mezcla unidades con packs/pares/kits. Guarda los 5 más baratos de otros vendedores.
+// y no mezcla unidades con packs/pares/kits. Guarda los 12 más baratos (precio, id, título, foto, vendedor, product_id, cuotas sin interés) y en __P.mio mi precio en vivo.
 // Consultar: ({h:__P.hechos,t:__P.total,c:__P.captcha,f:__P.fin,n:Object.keys(__P.res).length})
-// Bajar: ({res:__P.res,_relleno:'.'.repeat(200000)})  -> se guarda en archivo; luego precios_planilla.py
-window.__P={hechos:0,total:0,captcha:false,fin:false,res:{}};
+// Bajar: descargar JSON.stringify({res:__P.res,mio:__P.mio}) como archivo; luego precios_lotes.py -> verificar lotes -> precios_final.py
+window.__P={hechos:0,total:0,captcha:false,fin:false,res:{},mio:{}};
 (async()=>{
   const P=window.__P;
   const cat=(await fetch('https://raw.githubusercontent.com/vickyvelas/TecnoShow/main/public/catalogo-ml.json').then(r=>r.json())).map(x=>window.__L&&__L.m&&__L.m[x.sku]?{...x,precio:String(__L.m[x.sku])}:x);
@@ -26,7 +26,7 @@ window.__P={hechos:0,total:0,captcha:false,fin:false,res:{}};
     return u.split('"metadata":{"id":"').slice(1).map(b=>{const g=re=>{const m=b.match(re);return m?m[1]:''};
       return {id:g(/^(MLA\d+)/),pid:g(/"product_id":"(MLA\d+)"/),t:g(/"type":"title","id":"title","title":\{"text":"([^"]*)"/),
         f:g(/"pictures":\[\{"id":"([^"]+)"/),p:+g(/"current_price":\{"value":([\d.]+)/),s:g(/"id":"seller","seller":\{"text":"([^"]*)"/),
-        usado:/"item_condition":\{"text":"(Usado|Reacondicionado)"/.test(b.slice(0,6000))}}).filter(x=>x.id&&x.t&&x.p)};
+        cq:g(/"installments":\{"text":"Mismo precio (\d+) cuotas/),usado:/"item_condition":\{"text":"(Usado|Reacondicionado)"/.test(b.slice(0,6000))}}).filter(x=>x.id&&x.t&&x.p)};
   const una=async x=>{
     const tod=[...new Set(toks(x.nombre))];const q=tod.slice(0,7);const p=+x.precio;
     const miPid=(x.link.match(/\/p\/(MLA\d+)/)||[])[1]||'';const miUsado=/usado/i.test(x.nombre);const miCant=cant(x.nombre);
@@ -40,7 +40,7 @@ window.__P={hechos:0,total:0,captcha:false,fin:false,res:{}};
       const h=await fetch('https://listado.mercadolibre.com.ar/'+qq.join('-')+'_NoIndex_True').then(r=>r.text());
       if(/captcha|account-verification/.test(h.slice(0,5000))&&!h.includes('"metadata"')){P.captcha=true;return []}
       const seen=new Set();
-      return parse(h).filter(r=>{if(mios.has(r.id)||/tecno ?show/i.test(r.s)||r.p===p||seen.has(r.id))return false;seen.add(r.id);
+      return parse(h).filter(r=>{if(r.id===x.sku)P.mio[x.sku]=[r.p,r.cq];if(mios.has(r.id)||/tecno ?show/i.test(r.s)||r.p===p||seen.has(r.id))return false;seen.add(r.id);
         if(r.usado!==miUsado||cant(r.t)!==miCant)return false;
         if(r.p<p*0.35||r.p>p*3)return false;
         if(miPid&&r.pid)return r.pid===miPid;
@@ -55,8 +55,8 @@ window.__P={hechos:0,total:0,captcha:false,fin:false,res:{}};
     // segunda búsqueda más corta (marca + modelo) si la primera trajo pocos
     if(ok.length<2&&!P.captcha){const corta=[...new Set([marca,...q.slice(0,2),...clave].filter(Boolean))].slice(0,5);
       if(corta.join()!==q.join()){const ids=new Set(ok.map(r=>r.id));ok=ok.concat((await buscar(corta,0.6)).filter(r=>!ids.has(r.id)))}}
-    ok=ok.sort((a,b)=>a.p-b.p).slice(0,5);
-    P.res[x.sku]=[0,ok.map(r=>r.p),ok.map(r=>r.id),ok.map(r=>r.t),ok.map(r=>r.f)];
+    ok=ok.sort((a,b)=>a.p-b.p).slice(0,12);
+    P.res[x.sku]=[0,ok.map(r=>r.p),ok.map(r=>r.id),ok.map(r=>r.t),ok.map(r=>r.f),ok.map(r=>r.s),ok.map(r=>r.pid),ok.map(r=>r.cq)];
   };
   let i=0;const worker=async()=>{while(i<items.length&&!P.captcha){const x=items[i++];
     try{await una(x)}catch(e){}P.hechos++;await new Promise(r=>setTimeout(r,400))}};
