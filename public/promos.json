@@ -1299,5 +1299,86 @@
   ],
   "precio": "499999",
   "titulo": "Teclado Medeli M311 61 teclas - Promo Navidad"
+ },
+ {
+  "img": "/promos/126-tecshow-concert-c4800-potencia.jpg",
+  "mini": "/promos/126-tecshow-concert-c4800-potencia-mini.jpg",
+  "productos": [
+   "MLA746130363"
+  ],
+  "precio": "1999999",
+  "titulo": "Potencia Tecshow Concert C4800 - Promo Navidad"
+ },
+ {
+  "img": "/promos/127-apogee-h24-potencia-1800w.jpg",
+  "mini": "/promos/127-apogee-h24-potencia-1800w-mini.jpg",
+  "productos": [
+   "MLA3159341810"
+  ],
+  "precio": "899999",
+  "titulo": "Potencia Apogee H-24 1800 W - Promo Navidad"
+ },
+ {
+  "img": "/promos/128-gbr-maquina-de-humo-led-2000w.jpg",
+  "mini": "/promos/128-gbr-maquina-de-humo-led-2000w-mini.jpg",
+  "productos": [
+   "MLA2063167713"
+  ],
+  "precio": "799999",
+  "titulo": "Máquina de humo LED 2000 W GBR - Promo Navidad"
+ },
+ {
+  "img": "/promos/129-behringer-xenyx-q1204usb-mixer.jpg",
+  "mini": "/promos/129-behringer-xenyx-q1204usb-mixer-mini.jpg",
+  "productos": [
+   "MLA1491248701"
+  ],
+  "precio": "549999",
+  "titulo": "Mixer Behringer Xenyx Q1204USB - Promo Navidad"
+ },
+ {
+  "img": "/promos/130-gbr-array-700pa-monitor-15.jpg",
+  "mini": "/promos/130-gbr-array-700pa-monitor-15-mini.jpg",
+  "productos": [
+   "MLA3551017400"
+  ],
+  "precio": "759999",
+  "titulo": "Monitor GBR Array 700PA - Promo Navidad"
+ },
+ {
+  "img": "/promos/131-tecshow-grey-ii-8-mixer-usb.jpg",
+  "mini": "/promos/131-tecshow-grey-ii-8-mixer-usb-mini.jpg",
+  "productos": [
+   "MLA1751620453"
+  ],
+  "precio": "799999",
+  "titulo": "Mixer Tecshow Grey II 8 USB - Promo Navidad"
+ },
+ {
+  "img": "/promos/132-behringer-fbq3102hd-ecualizador.jpg",
+  "mini": "/promos/132-behringer-fbq3102hd-ecualizador-mini.jpg",
+  "productos": [
+   "MLA2139561036"
+  ],
+  "precio": "449999",
+  "titulo": "Ecualizador Behringer FBQ3102HD - Promo Navidad"
+ },
+ {
+  "img": "/promos/133-behringer-xenyx-1002sfx-mixer.jpg",
+  "mini": "/promos/133-behringer-xenyx-1002sfx-mixer-mini.jpg",
+  "productos": [
+   "MLA3510469256"
+  ],
+  "precio": "399999",
+  "titulo": "Mixer Behringer Xenyx 1002SFX - Promo Navidad"
+ },
+ {
+  "img": "/promos/134-shure-pga52-microfono-bombo.jpg",
+  "mini": "/promos/134-shure-pga52-microfono-bombo-mini.jpg",
+  "productos": [
+   "MLA1372510959"
+  ],
+  "precio": "359999",
+  "titulo": "Micrófono Shure PGA52 - Promo Navidad"
  }
 ]
