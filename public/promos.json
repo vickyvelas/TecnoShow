@@ -1380,5 +1380,14 @@
   ],
   "precio": "359999",
   "titulo": "Micrófono Shure PGA52 - Promo Navidad"
+ },
+ {
+  "img": "/promos/109-jbl-j2155-bafle.jpg",
+  "mini": "/promos/109-jbl-j2155-bafle-mini.jpg",
+  "productos": [
+   "MLA907134274"
+  ],
+  "precio": "1399999",
+  "titulo": "Parlante JBL J-2155 - Promo Navidad"
  }
 ]
