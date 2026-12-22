@@ -6,6 +6,8 @@ items={it['sku']:it for it in json.load(open(f'{S}/v/items.json'))}
 ver={}
 for k in range(1,6): ver.update(json.load(open(f'{S}/v/res{k}.json')))
 scan=json.load(open(f'{S}/in/scan.json')); mio=scan['mio']
+import os
+exm=json.load(open(f'{S}/v/excluir_modelo.json')) if os.path.exists(f'{S}/v/excluir_modelo.json') else {}
 hoy=datetime.date.today().strftime('%d/%m/%Y'); filas=[]; det=[]
 for sku in scan['res']:
     if sku not in cat: continue
@@ -14,6 +16,7 @@ for sku in scan['res']:
     if it:
         v=ver.get(sku,{'si':[],'dudoso':[]})
         for c in it['cands']:
+            if c['id'] in exm.get(sku,[]): continue
             if c['mismo_catalogo'] or c['i'] in v.get('si',[]): ok.append(c)
             elif c['i'] in v.get('dudoso',[]): dud.append(c)
     ok.sort(key=lambda c:c['p']); pr=[c['p'] for c in ok]
