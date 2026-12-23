@@ -1389,5 +1389,95 @@
   ],
   "precio": "1399999",
   "titulo": "Parlante JBL J-2155 - Promo Navidad"
+ },
+ {
+  "img": "/promos/135-american-pro-sc102-crossover.jpg",
+  "mini": "/promos/135-american-pro-sc102-crossover-mini.jpg",
+  "productos": [
+   "MLA656387501"
+  ],
+  "precio": 199999,
+  "titulo": "Crossover American Pro SC-102 - Promo Navidad"
+ },
+ {
+  "img": "/promos/136-tecshow-navigator-lite-consola-dmx.jpg",
+  "mini": "/promos/136-tecshow-navigator-lite-consola-dmx-mini.jpg",
+  "productos": [
+   "MLA2710936996"
+  ],
+  "precio": 79999,
+  "titulo": "Consola DMX Tecshow Navigator Lite - Promo Navidad"
+ },
+ {
+  "img": "/promos/137-behringer-ultra-di20-caja-directa.jpg",
+  "mini": "/promos/137-behringer-ultra-di20-caja-directa-mini.jpg",
+  "productos": [
+   "MLA1391698497"
+  ],
+  "precio": 69999,
+  "titulo": "Caja directa Behringer Ultra-DI DI20 - Promo Navidad"
+ },
+ {
+  "img": "/promos/138-tecshow-apx-ii-300-potencia.jpg",
+  "mini": "/promos/138-tecshow-apx-ii-300-potencia-mini.jpg",
+  "productos": [
+   "MLA3195138736"
+  ],
+  "precio": 399999,
+  "titulo": "Potencia Tecshow APX-II 300 - Promo Navidad"
+ },
+ {
+  "img": "/promos/139-ciclos-bafle-potenciado-10-bluetooth.jpg",
+  "mini": "/promos/139-ciclos-bafle-potenciado-10-bluetooth-mini.jpg",
+  "productos": [
+   "MLA901970975"
+  ],
+  "precio": 399999,
+  "titulo": "Bafle potenciado Ciclos 10 Bluetooth - Promo Navidad"
+ },
+ {
+  "img": "/promos/140-shure-sv200-microfono-dinamico.jpg",
+  "mini": "/promos/140-shure-sv200-microfono-dinamico-mini.jpg",
+  "productos": [
+   "MLA1147209511"
+  ],
+  "precio": 99999,
+  "titulo": "Micrófono Shure SV200 - Promo Navidad"
+ },
+ {
+  "img": "/promos/141-skp-pw050bt-amplificador-pared.jpg",
+  "mini": "/promos/141-skp-pw050bt-amplificador-pared-mini.jpg",
+  "productos": [
+   "MLA1416456707"
+  ],
+  "precio": 259999,
+  "titulo": "Amplificador SKP PW-050BT - Promo Navidad"
+ },
+ {
+  "img": "/promos/142-gbr-multi-panel-360-luz-escenario.jpg",
+  "mini": "/promos/142-gbr-multi-panel-360-luz-escenario-mini.jpg",
+  "productos": [
+   "MLA1932510761"
+  ],
+  "precio": 399999,
+  "titulo": "Luz de escenario GBR Multi Panel 360 - Promo Navidad"
+ },
+ {
+  "img": "/promos/143-acme-st50-flash-led-blanco.jpg",
+  "mini": "/promos/143-acme-st50-flash-led-blanco-mini.jpg",
+  "productos": [
+   "MLA1376332423"
+  ],
+  "precio": 299999,
+  "titulo": "Flash Acme LED ST50 - Promo Navidad"
+ },
+ {
+  "img": "/promos/144-behringer-fbq1502hd-ecualizador.jpg",
+  "mini": "/promos/144-behringer-fbq1502hd-ecualizador-mini.jpg",
+  "productos": [
+   "MLA1546561160"
+  ],
+  "precio": 349999,
+  "titulo": "Ecualizador Behringer FBQ1502HD - Promo Navidad"
  }
 ]
