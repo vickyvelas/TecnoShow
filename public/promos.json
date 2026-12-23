@@ -6,8 +6,9 @@
    "MLA875475324",
    "MLA2154549139"
   ],
-  "precio": 249999,
-  "titulo": "Kit SKP PRO 33K: 3 micrófonos + 3 pies rectos"
+  "precio": 267999,
+  "titulo": "Kit SKP PRO 33K: 3 micrófonos + 3 pies rectos",
+  "precio_flyer": 249999
  },
  {
   "img": "/promos/17-gbr-beam4-doble-faz.jpg",
@@ -15,8 +16,9 @@
   "productos": [
    "MLA3776178976"
   ],
-  "precio": 399999,
-  "titulo": "GBR Beam 4 – Cabezal móvil doble faz"
+  "precio": 427999,
+  "titulo": "GBR Beam 4 – Cabezal móvil doble faz",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/18-jahro-bw1540.jpg",
@@ -24,8 +26,9 @@
   "productos": [
    "MLA1171695129"
   ],
-  "precio": 89999,
-  "titulo": "Jahro BW-1540 – Woofer 15\""
+  "precio": 96999,
+  "titulo": "Jahro BW-1540 – Woofer 15\"",
+  "precio_flyer": 89999
  },
  {
   "img": "/promos/16-gbr-konor-900.jpg",
@@ -33,8 +36,9 @@
   "productos": [
    "MLA3922041400"
   ],
-  "precio": 189999,
-  "titulo": "GBR Konor 900 – ¡Última unidad!"
+  "precio": 203999,
+  "titulo": "GBR Konor 900 – ¡Última unidad!",
+  "precio_flyer": 189999
  },
  {
   "img": "/promos/13-combo-ddj-flx2-cue1.jpg",
@@ -43,8 +47,9 @@
    "MLA2146773995",
    "MLA2103994517"
   ],
-  "precio": 599999,
-  "titulo": "Combo Pioneer DDJ-FLX2 + auricular HDJ-CUE1 de regalo"
+  "precio": 641999,
+  "titulo": "Combo Pioneer DDJ-FLX2 + auricular HDJ-CUE1 de regalo",
+  "precio_flyer": 599999
  },
  {
   "img": "/promos/15-dbx-driverack-pa2.jpg",
@@ -52,8 +57,9 @@
   "productos": [
    "MLA805303679"
   ],
-  "precio": 1199999,
-  "titulo": "dbx DriveRack PA2 – Procesador de sonido"
+  "precio": 1283999,
+  "titulo": "dbx DriveRack PA2 – Procesador de sonido",
+  "precio_flyer": 1199999
  },
  {
   "img": "/promos/01-jbl-max15.jpg",
@@ -61,8 +67,9 @@
   "productos": [
    "MLA3168384374"
   ],
-  "precio": 999999,
-  "titulo": "JBL Max 15 – Bafle potenciado 350 W"
+  "precio": 1069999,
+  "titulo": "JBL Max 15 – Bafle potenciado 350 W",
+  "precio_flyer": 999999
  },
  {
   "img": "/promos/07-behringer-hpm1000.jpg",
@@ -70,8 +77,9 @@
   "productos": [
    "MLA1660149640"
   ],
-  "precio": 34999,
-  "titulo": "Auriculares Behringer HPM1000"
+  "precio": 37999,
+  "titulo": "Auriculares Behringer HPM1000",
+  "precio_flyer": 34999
  },
  {
   "img": "/promos/08-combo-lexsen-soportes.jpg",
@@ -80,8 +88,9 @@
    "MLA899207459",
    "MLA2007201920"
   ],
-  "precio": 399999,
-  "titulo": "Combo Bafle Lexsen X5 + Soportes SKP STD-4S"
+  "precio": 427999,
+  "titulo": "Combo Bafle Lexsen X5 + Soportes SKP STD-4S",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/11-behringer-hpx2000.jpg",
@@ -89,8 +98,9 @@
   "productos": [
    "MLA878749913"
   ],
-  "precio": 49999,
-  "titulo": "Auriculares Behringer HPX2000"
+  "precio": 53999,
+  "titulo": "Auriculares Behringer HPX2000",
+  "precio_flyer": 49999
  },
  {
   "img": "/promos/12-behringer-bdj1000.jpg",
@@ -98,8 +108,9 @@
   "productos": [
    "MLA1450651093"
   ],
-  "precio": 79999,
-  "titulo": "Auriculares Behringer BDJ1000"
+  "precio": 85999,
+  "titulo": "Auriculares Behringer BDJ1000",
+  "precio_flyer": 79999
  },
  {
   "img": "/promos/humo-stratus-400-led.jpg",
@@ -107,22 +118,25 @@
   "productos": [
    "MLA4222506114"
   ],
-  "precio": 64999,
-  "titulo": "Máquina de humo Tecshow Stratus 400 LED"
+  "precio": 69999,
+  "titulo": "Máquina de humo Tecshow Stratus 400 LED",
+  "precio_flyer": 64999
  },
  {
   "img": "/promos/tripode-parlante-gbr.jpg",
   "mini": "/promos/tripode-parlante-gbr-mini.jpg",
   "productos": [],
-  "precio": 49999,
-  "titulo": "Trípode de parlante GBR"
+  "precio": 53999,
+  "titulo": "Trípode de parlante GBR",
+  "precio_flyer": 49999
  },
  {
   "img": "/promos/pandereta-rmx-pa99.jpg",
   "mini": "/promos/pandereta-rmx-pa99-mini.jpg",
   "productos": [],
-  "precio": 19999,
-  "titulo": "Pandereta de madera RMX PA-99"
+  "precio": 21999,
+  "titulo": "Pandereta de madera RMX PA-99",
+  "precio_flyer": 19999
  },
  {
   "img": "/promos/shure-svx24-pg28.jpg",
@@ -130,8 +144,9 @@
   "productos": [
    "MLA4209583266"
   ],
-  "precio": 999999,
-  "titulo": "Shure SVX24/PG28 inalámbrico"
+  "precio": 1069999,
+  "titulo": "Shure SVX24/PG28 inalámbrico",
+  "precio_flyer": 999999
  },
  {
   "img": "/promos/gbr-pl1500.jpg",
@@ -139,50 +154,57 @@
   "productos": [
    "MLA3112009144"
   ],
-  "precio": 749999,
-  "titulo": "Bafle activo GBR PL1500"
+  "precio": 802999,
+  "titulo": "Bafle activo GBR PL1500",
+  "precio_flyer": 749999
  },
  {
   "img": "/promos/tripode-onn-camara.jpg",
   "mini": "/promos/tripode-onn-camara-mini.jpg",
   "productos": [],
-  "precio": 79999,
-  "titulo": "Trípode ONN para cámara"
+  "precio": 85999,
+  "titulo": "Trípode ONN para cámara",
+  "precio_flyer": 79999
  },
  {
   "img": "/promos/proyector-woohug-vf240.jpg",
   "mini": "/promos/proyector-woohug-vf240-mini.jpg",
   "productos": [],
-  "precio": 199999,
-  "titulo": "Mini proyector Woohug VF240 (usado como nuevo)"
+  "precio": 213999,
+  "titulo": "Mini proyector Woohug VF240 (usado como nuevo)",
+  "precio_flyer": 199999
  },
  {
   "img": "/promos/proyector-poyank-tp01.jpg",
   "mini": "/promos/proyector-poyank-tp01-mini.jpg",
   "productos": [],
-  "precio": 219999,
-  "titulo": "Proyector Poyank TP01 (usado como nuevo)"
+  "precio": 235999,
+  "titulo": "Proyector Poyank TP01 (usado como nuevo)",
+  "precio_flyer": 219999
  },
  {
   "img": "/promos/proyector-tmy-v08.jpg",
   "mini": "/promos/proyector-tmy-v08-mini.jpg",
   "productos": [],
-  "precio": 169999,
-  "titulo": "Proyector mini Tmy V08 1080p Bluetooth (usado como nuevo)"
+  "precio": 181999,
+  "titulo": "Proyector mini Tmy V08 1080p Bluetooth (usado como nuevo)",
+  "precio_flyer": 169999
  },
  {
   "img": "/promos/proyector-mini-multimedia.jpg",
   "mini": "/promos/proyector-mini-multimedia-mini.jpg",
   "productos": [],
-  "precio": 249999,
-  "titulo": "Proyector mini multimedia"
+  "precio": 267999,
+  "titulo": "Proyector mini multimedia",
+  "precio_flyer": 249999
  },
  {
   "img": "/promos/anvil-flightcase.jpg",
   "mini": "/promos/anvil-flightcase-mini.jpg",
   "productos": [],
-  "precio": 399999,
-  "titulo": "Anvil flightcase con ruedas 52x52x44"
+  "precio": 427999,
+  "titulo": "Anvil flightcase con ruedas 52x52x44",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/crossover-behringer-cx3400.jpg",
@@ -190,43 +212,49 @@
   "productos": [
    "MLA1370027419"
   ],
-  "precio": 399999,
-  "titulo": "Crossover Behringer CX3400"
+  "precio": 427999,
+  "titulo": "Crossover Behringer CX3400",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/proyector-led-control.jpg",
   "mini": "/promos/proyector-led-control-mini.jpg",
   "productos": [],
-  "precio": 199999,
-  "titulo": "Proyector LED con control remoto (usado como nuevo)"
+  "precio": 213999,
+  "titulo": "Proyector LED con control remoto (usado como nuevo)",
+  "precio_flyer": 199999
  },
  {
   "img": "/promos/capsula-portacapsula-at3600.jpg",
   "mini": "/promos/capsula-portacapsula-at3600-mini.jpg",
   "productos": [],
-  "precio": 99999,
-  "titulo": "Cápsula + portacápsula símil AT3600 con accesorios"
+  "precio": 106999,
+  "titulo": "Cápsula + portacápsula símil AT3600 con accesorios",
+  "precio_flyer": 99999
  },
  {
   "img": "/promos/bandeja-tocadiscos-parlante.jpg",
   "mini": "/promos/bandeja-tocadiscos-parlante-mini.jpg",
   "productos": [],
-  "precio": 179999,
-  "titulo": "Bandeja tocadiscos con parlante (usada como nueva)"
+  "precio": 192999,
+  "titulo": "Bandeja tocadiscos con parlante (usada como nueva)",
+  "precio_flyer": 179999
  },
  {
   "img": "/promos/bandeja-crosley.jpg",
   "mini": "/promos/bandeja-crosley-mini.jpg",
   "productos": [],
-  "precio": 179999,
-  "titulo": "Bandeja giradiscos Crosley con parlante"
+  "precio": 192999,
+  "titulo": "Bandeja giradiscos Crosley con parlante",
+  "precio_flyer": 179999
  },
  {
   "img": "/promos/tocadiscos-bass-jaxx.jpg",
   "mini": "/promos/tocadiscos-bass-jaxx-mini.jpg",
   "productos": [],
-  "precio": 149999,
-  "titulo": "Tocadiscos Bass Jaxx SP-0088A"
+  "precio": 160999,
+  "titulo": "Tocadiscos Bass Jaxx SP-0088A",
+  "precio_flyer": 149999
  },
  {
   "img": "/promos/behringer-hpm1100.jpg",
@@ -234,8 +262,9 @@
   "productos": [
    "MLA3347205130"
   ],
-  "precio": 34999,
-  "titulo": "Auricular Behringer HPM1100"
+  "precio": 37999,
+  "titulo": "Auricular Behringer HPM1100",
+  "precio_flyer": 34999
  },
  {
   "img": "/promos/rgblink-c1us.jpg",
@@ -243,22 +272,25 @@
   "productos": [
    "MLA4086392848"
   ],
-  "precio": 2499999,
-  "titulo": "Procesador de video RGBlink C1US"
+  "precio": 2674999,
+  "titulo": "Procesador de video RGBlink C1US",
+  "precio_flyer": 2499999
  },
  {
   "img": "/promos/traktor-kontrol-s4.jpg",
   "mini": "/promos/traktor-kontrol-s4-mini.jpg",
   "productos": [],
-  "precio": 499999,
-  "titulo": "Controlador Traktor Kontrol S4"
+  "precio": 534999,
+  "titulo": "Controlador Traktor Kontrol S4",
+  "precio_flyer": 499999
  },
  {
   "img": "/promos/microfonos-inalambricos-tw320.jpg",
   "mini": "/promos/microfonos-inalambricos-tw320-mini.jpg",
   "productos": [],
-  "precio": 109999,
-  "titulo": "2 micrófonos inalámbricos UHF TW320"
+  "precio": 117999,
+  "titulo": "2 micrófonos inalámbricos UHF TW320",
+  "precio_flyer": 109999
  },
  {
   "img": "/promos/sanrai-mixer-kg4.jpg",
@@ -266,22 +298,25 @@
   "productos": [
    "MLA2185918861"
   ],
-  "precio": 119999,
-  "titulo": "Mezcladora DJ Sanrai Mixer KG4"
+  "precio": 128999,
+  "titulo": "Mezcladora DJ Sanrai Mixer KG4",
+  "precio_flyer": 119999
  },
  {
   "img": "/promos/tripode-de-parlante.jpg",
   "mini": "/promos/tripode-de-parlante-mini.jpg",
   "productos": [],
-  "precio": 37999,
-  "titulo": "Trípode de parlante 1,4 m"
+  "precio": 40999,
+  "titulo": "Trípode de parlante 1,4 m",
+  "precio_flyer": 37999
  },
  {
   "img": "/promos/pie-de-microfono.jpg",
   "mini": "/promos/pie-de-microfono-mini.jpg",
   "productos": [],
-  "precio": 19999,
-  "titulo": "Pie de micrófono con clip"
+  "precio": 21999,
+  "titulo": "Pie de micrófono con clip",
+  "precio_flyer": 19999
  },
  {
   "img": "/promos/soporte-microfono-senon-ms02r.jpg",
@@ -289,15 +324,17 @@
   "productos": [
    "MLA2154549139"
   ],
-  "precio": 19999,
-  "titulo": "Soporte para micrófono Senon MS02R"
+  "precio": 21999,
+  "titulo": "Soporte para micrófono Senon MS02R",
+  "precio_flyer": 19999
  },
  {
   "img": "/promos/rack-transporte-profesional.jpg",
   "mini": "/promos/rack-transporte-profesional-mini.jpg",
   "productos": [],
-  "precio": 399999,
-  "titulo": "Rack de transporte profesional"
+  "precio": 427999,
+  "titulo": "Rack de transporte profesional",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/pioneer-pl-z85-usada.jpg",
@@ -305,8 +342,9 @@
   "productos": [
    "MLA4044653628"
   ],
-  "precio": 199999,
-  "titulo": "Bandeja Pioneer PL-Z85 (usada en excelente estado)"
+  "precio": 213999,
+  "titulo": "Bandeja Pioneer PL-Z85 (usada en excelente estado)",
+  "precio_flyer": 199999
  },
  {
   "img": "/promos/baul-rack-56x53x96.jpg",
@@ -314,8 +352,9 @@
   "productos": [
    "MLA2164862511"
   ],
-  "precio": 399999,
-  "titulo": "Baúl rack de transporte 56x53x96"
+  "precio": 427999,
+  "titulo": "Baúl rack de transporte 56x53x96",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/humo-konor-600-pro.jpg",
@@ -323,9 +362,10 @@
   "productos": [
    "MLA1132890758"
   ],
-  "precio": 70000,
+  "precio": 74999,
   "titulo": "Máquina de humo Konor 600 Pro + 1 L de líquido de regalo",
-  "video": "/promos/humo-konor-600-pro.mp4"
+  "video": "/promos/humo-konor-600-pro.mp4",
+  "precio_flyer": 70000
  },
  {
   "img": "/promos/guitarra-gracia-m2.jpg",
@@ -333,8 +373,9 @@
   "productos": [
    "MLA1123201158"
   ],
-  "precio": 214999,
-  "titulo": "Guitarra criolla Gracia M2"
+  "precio": 230999,
+  "titulo": "Guitarra criolla Gracia M2",
+  "precio_flyer": 214999
  },
  {
   "img": "/promos/guitarra-gracia-m1.jpg",
@@ -342,8 +383,9 @@
   "productos": [
    "MLA4040031254"
   ],
-  "precio": 184999,
-  "titulo": "Guitarra criolla Gracia M1"
+  "precio": 197999,
+  "titulo": "Guitarra criolla Gracia M1",
+  "precio_flyer": 184999
  },
  {
   "img": "/promos/pioneer-xdj-rr.jpg",
@@ -351,8 +393,9 @@
   "productos": [
    "MLA2104049287"
   ],
-  "precio": 2499999,
-  "titulo": "Pioneer DJ XDJ-RR"
+  "precio": 2674999,
+  "titulo": "Pioneer DJ XDJ-RR",
+  "precio_flyer": 2499999
  },
  {
   "img": "/promos/potencia-lexsen-lxa1200.jpg",
@@ -360,8 +403,9 @@
   "productos": [
    "MLA2470977604"
   ],
-  "precio": 499999,
-  "titulo": "Potencia Lexsen LXA1200"
+  "precio": 534999,
+  "titulo": "Potencia Lexsen LXA1200",
+  "precio_flyer": 499999
  },
  {
   "img": "/promos/pioneer-ddj-flx4.jpg",
@@ -369,8 +413,9 @@
   "productos": [
    "MLA2104048141"
   ],
-  "precio": 799999,
-  "titulo": "Pioneer DJ DDJ-FLX4"
+  "precio": 855999,
+  "titulo": "Pioneer DJ DDJ-FLX4",
+  "precio_flyer": 799999
  },
  {
   "img": "/promos/behringer-c1-demo.jpg",
@@ -378,8 +423,9 @@
   "productos": [
    "MLA825000262"
   ],
-  "precio": 99999,
-  "titulo": "Micrófono Behringer C-1 (usado en demo)"
+  "precio": 106999,
+  "titulo": "Micrófono Behringer C-1 (usado en demo)",
+  "precio_flyer": 99999
  },
  {
   "img": "/promos/21-pioneer-ddj-flx4.jpg",
@@ -387,8 +433,9 @@
   "productos": [
    "MLA2104048141"
   ],
-  "precio": 799999,
-  "titulo": "Pioneer DDJ-FLX4 – Promo Navidad"
+  "precio": 855999,
+  "titulo": "Pioneer DDJ-FLX4 – Promo Navidad",
+  "precio_flyer": 799999
  },
  {
   "img": "/promos/22-shure-sm58.jpg",
@@ -396,8 +443,9 @@
   "productos": [
    "MLA3163863144"
   ],
-  "precio": 349999,
-  "titulo": "Shure SM58 – Promo Navidad"
+  "precio": 374999,
+  "titulo": "Shure SM58 – Promo Navidad",
+  "precio_flyer": 349999
  },
  {
   "img": "/promos/23-apogee-h36.jpg",
@@ -405,8 +453,9 @@
   "productos": [
    "MLA1763055535"
   ],
-  "precio": 1399999,
-  "titulo": "Potencia Apogee H36 – Promo Navidad"
+  "precio": 1497999,
+  "titulo": "Potencia Apogee H36 – Promo Navidad",
+  "precio_flyer": 1399999
  },
  {
   "img": "/promos/24-behringer-xr18.jpg",
@@ -414,8 +463,9 @@
   "productos": [
    "MLA1913263454"
   ],
-  "precio": 1499999,
-  "titulo": "Behringer XR18 – Promo Navidad"
+  "precio": 1604999,
+  "titulo": "Behringer XR18 – Promo Navidad",
+  "precio_flyer": 1499999
  },
  {
   "img": "/promos/25-behringer-eurolive-b112w.jpg",
@@ -423,8 +473,9 @@
   "productos": [
    "MLA4030623746"
   ],
-  "precio": 1199999,
-  "titulo": "Behringer Eurolive B112W – Promo Navidad"
+  "precio": 1283999,
+  "titulo": "Behringer Eurolive B112W – Promo Navidad",
+  "precio_flyer": 1199999
  },
  {
   "img": "/promos/26-behringer-eurolive-b115w.jpg",
@@ -432,8 +483,9 @@
   "productos": [
    "MLA3153630596"
   ],
-  "precio": 1399999,
-  "titulo": "Behringer Eurolive B115W – Promo Navidad"
+  "precio": 1497999,
+  "titulo": "Behringer Eurolive B115W – Promo Navidad",
+  "precio_flyer": 1399999
  },
  {
   "img": "/promos/27-behringer-c1.jpg",
@@ -441,8 +493,9 @@
   "productos": [
    "MLA825000262"
   ],
-  "precio": 189999,
-  "titulo": "Micrófono Behringer C-1 – Promo Navidad"
+  "precio": 203999,
+  "titulo": "Micrófono Behringer C-1 – Promo Navidad",
+  "precio_flyer": 189999
  },
  {
   "img": "/promos/28-gbr-konor-1500-pro.jpg",
@@ -450,8 +503,9 @@
   "productos": [
    "MLA3634636670"
   ],
-  "precio": 379999,
-  "titulo": "GBR Konor 1500 Pro – Promo Navidad"
+  "precio": 406999,
+  "titulo": "GBR Konor 1500 Pro – Promo Navidad",
+  "precio_flyer": 379999
  },
  {
   "img": "/promos/29-gbr-konor-1200-pro.jpg",
@@ -459,8 +513,9 @@
   "productos": [
    "MLA3637006344"
   ],
-  "precio": 309999,
-  "titulo": "GBR Konor 1200 Pro – Promo Navidad"
+  "precio": 331999,
+  "titulo": "GBR Konor 1200 Pro – Promo Navidad",
+  "precio_flyer": 309999
  },
  {
   "img": "/promos/30-gbr-uhf-430-kit-4-mics.jpg",
@@ -468,8 +523,9 @@
   "productos": [
    "MLA1374586441"
   ],
-  "precio": 449999,
-  "titulo": "GBR UHF-430 kit 4 micrófonos – Promo Navidad"
+  "precio": 481999,
+  "titulo": "GBR UHF-430 kit 4 micrófonos – Promo Navidad",
+  "precio_flyer": 449999
  },
  {
   "img": "/promos/31-pioneer-plx500-blanca.jpg",
@@ -477,8 +533,9 @@
   "productos": [
    "MLA4022479810"
   ],
-  "precio": 1199999,
-  "titulo": "Pioneer PLX-500 blanca – Promo Navidad"
+  "precio": 1283999,
+  "titulo": "Pioneer PLX-500 blanca – Promo Navidad",
+  "precio_flyer": 1199999
  },
  {
   "img": "/promos/32-tecshow-sparta-xl.jpg",
@@ -486,8 +543,9 @@
   "productos": [
    "MLA4049204762"
   ],
-  "precio": 499999,
-  "titulo": "Tecshow Sparta XL – Promo Navidad"
+  "precio": 534999,
+  "titulo": "Tecshow Sparta XL – Promo Navidad",
+  "precio_flyer": 499999
  },
  {
   "img": "/promos/33-shure-se215.jpg",
@@ -495,8 +553,9 @@
   "productos": [
    "MLA1655077038"
   ],
-  "precio": 299999,
-  "titulo": "Shure SE215 – Promo Navidad"
+  "precio": 320999,
+  "titulo": "Shure SE215 – Promo Navidad",
+  "precio_flyer": 299999
  },
  {
   "img": "/promos/34-tecshow-rack-anvil-10-nebula-quad-14.jpg",
@@ -504,8 +563,9 @@
   "productos": [
    "MLA3189973010"
   ],
-  "precio": 999999,
-  "titulo": "Rack Anvil con 10 Nebula Quad 14 – Super TecnoPromo"
+  "precio": 1069999,
+  "titulo": "Rack Anvil con 10 Nebula Quad 14 – Super TecnoPromo",
+  "precio_flyer": 999999
  },
  {
   "img": "/promos/35-gbr-snake-manguera-8-canales-20m.jpg",
@@ -513,8 +573,9 @@
   "productos": [
    "MLA1493771821"
   ],
-  "precio": 279999,
-  "titulo": "Manguera GBR Snake 8 canales 20 m – Nuevo ingreso"
+  "precio": 292999,
+  "titulo": "Manguera GBR Snake 8 canales 20 m – Nuevo ingreso",
+  "precio_flyer": 279999
  },
  {
   "img": "/promos/36-behringer-ultradrive-dcx2496.jpg",
@@ -522,8 +583,9 @@
   "productos": [
    "MLA764538946"
   ],
-  "precio": 999999,
-  "titulo": "Behringer Ultradrive DCX2496 – Super TecnoPromo"
+  "precio": 1069999,
+  "titulo": "Behringer Ultradrive DCX2496 – Super TecnoPromo",
+  "precio_flyer": 999999
  },
  {
   "img": "/promos/37-apogee-h18-1200w.jpg",
@@ -531,8 +593,9 @@
   "productos": [
    "MLA1654819154"
   ],
-  "precio": 499999,
-  "titulo": "Amplificador Apogee H-18 1200W – TecnoPromo"
+  "precio": 534999,
+  "titulo": "Amplificador Apogee H-18 1200W – TecnoPromo",
+  "precio_flyer": 499999
  },
  {
   "img": "/promos/38-skp-q15-mk2.jpg",
@@ -540,8 +603,9 @@
   "productos": [
    "MLA1441703045"
   ],
-  "precio": 1149999,
-  "titulo": "Bafle activo SKP Q15 MK2 – Super TecnoPromo"
+  "precio": 1230999,
+  "titulo": "Bafle activo SKP Q15 MK2 – Super TecnoPromo",
+  "precio_flyer": 1149999
  },
  {
   "img": "/promos/39-tecshow-molly-beam-150w.jpg",
@@ -549,8 +613,9 @@
   "productos": [
    "MLA2471813892"
   ],
-  "precio": 399999,
-  "titulo": "Cabezal móvil Tecshow Molly Beam 150W – TecnoPromo"
+  "precio": 427999,
+  "titulo": "Cabezal móvil Tecshow Molly Beam 150W – TecnoPromo",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/40-behringer-xenyx-x1204usb.jpg",
@@ -558,8 +623,9 @@
   "productos": [
    "MLA1112380682"
   ],
-  "precio": 499999,
-  "titulo": "Consola Behringer Xenyx X1204USB – TecnoPromo"
+  "precio": 534999,
+  "titulo": "Consola Behringer Xenyx X1204USB – TecnoPromo",
+  "precio_flyer": 499999
  },
  {
   "img": "/promos/41-behringer-c3.jpg",
@@ -567,8 +633,9 @@
   "productos": [
    "MLA874008504"
   ],
-  "precio": 249999,
-  "titulo": "Micrófono Behringer C-3 – TecnoPromo"
+  "precio": 267999,
+  "titulo": "Micrófono Behringer C-3 – TecnoPromo",
+  "precio_flyer": 249999
  },
  {
   "img": "/promos/42-jbl-selenium-j1525.jpg",
@@ -576,8 +643,9 @@
   "productos": [
    "MLA3983793092"
   ],
-  "precio": 949999,
-  "titulo": "Bafle JBL Selenium J-1525 – TecnoPromo"
+  "precio": 1016999,
+  "titulo": "Bafle JBL Selenium J-1525 – TecnoPromo",
+  "precio_flyer": 949999
  },
  {
   "img": "/promos/43-skp-uhf-700-pro.jpg",
@@ -585,8 +653,9 @@
   "productos": [
    "MLA3372891502"
   ],
-  "precio": 299999,
-  "titulo": "Set inalámbrico SKP UHF-700 Pro – TecnoPromo"
+  "precio": 320999,
+  "titulo": "Set inalámbrico SKP UHF-700 Pro – TecnoPromo",
+  "precio_flyer": 299999
  },
  {
   "img": "/promos/44-tecshow-bam-mk2-15a-bt.jpg",
@@ -594,8 +663,9 @@
   "productos": [
    "MLA3690635472"
   ],
-  "precio": 449999,
-  "titulo": "Bafle Tecshow Bam Mk2 15-A BT – Super mega oferta, última unidad"
+  "precio": 469999,
+  "titulo": "Bafle Tecshow Bam Mk2 15-A BT – Super mega oferta, última unidad",
+  "precio_flyer": 449999
  },
  {
   "img": "/promos/45-jahro-18jb1000.jpg",
@@ -603,8 +673,9 @@
   "productos": [
    "MLA1654844802"
   ],
-  "precio": 399999,
-  "titulo": "Woofer Jahro 18JB1000 – Super TecnoPromo"
+  "precio": 427999,
+  "titulo": "Woofer Jahro 18JB1000 – Super TecnoPromo",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/46-tecshow-strobe-box-dual.jpg",
@@ -612,8 +683,9 @@
   "productos": [
    "MLA2474687046"
   ],
-  "precio": 299999,
-  "titulo": "Estrobo Tecshow Strobe Box Dual – TecnoPromo"
+  "precio": 292999,
+  "titulo": "Estrobo Tecshow Strobe Box Dual – TecnoPromo",
+  "precio_flyer": 299999
  },
  {
   "img": "/promos/47-behringer-xr12.jpg",
@@ -621,8 +693,9 @@
   "productos": [
    "MLA1495377670"
   ],
-  "precio": 999999,
-  "titulo": "Consola digital Behringer X Air XR12 – TecnoPromo"
+  "precio": 1069999,
+  "titulo": "Consola digital Behringer X Air XR12 – TecnoPromo",
+  "precio_flyer": 999999
  },
  {
   "img": "/promos/48-behringer-xenyx-x1222usb.jpg",
@@ -630,8 +703,9 @@
   "productos": [
    "MLA606555611"
   ],
-  "precio": 899999,
-  "titulo": "Consola Behringer Xenyx X1222USB – TecnoPromo"
+  "precio": 962999,
+  "titulo": "Consola Behringer Xenyx X1222USB – TecnoPromo",
+  "precio_flyer": 899999
  },
  {
   "img": "/promos/49-apogee-h20.jpg",
@@ -639,8 +713,9 @@
   "productos": [
    "MLA1869349327"
   ],
-  "precio": 649999,
-  "titulo": "Potencia Apogee H-20 800W + 800W – TecnoPromo"
+  "precio": 695999,
+  "titulo": "Potencia Apogee H-20 800W + 800W – TecnoPromo",
+  "precio_flyer": 649999
  },
  {
   "img": "/promos/50-skp-sk5px.jpg",
@@ -648,8 +723,9 @@
   "productos": [
    "MLA2012046088"
   ],
-  "precio": 599999,
-  "titulo": "Bafle potenciado SKP SK-5PX 15\" Bluetooth – TecnoPromo"
+  "precio": 641999,
+  "titulo": "Bafle potenciado SKP SK-5PX 15\" Bluetooth – TecnoPromo",
+  "precio_flyer": 599999
  },
  {
   "img": "/promos/51-skp-vz100-ii.jpg",
@@ -657,8 +733,9 @@
   "productos": [
    "MLA1456717644"
   ],
-  "precio": 599999,
-  "titulo": "Consola potenciada SKP VZ-100 II – TecnoPromo (últimas 2 unidades)"
+  "precio": 641999,
+  "titulo": "Consola potenciada SKP VZ-100 II – TecnoPromo (últimas 2 unidades)",
+  "precio_flyer": 599999
  },
  {
   "img": "/promos/52-skp-vz120-ii.jpg",
@@ -666,8 +743,9 @@
   "productos": [
    "MLA1126602305"
   ],
-  "precio": 699999,
-  "titulo": "Consola potenciada SKP VZ-120 II – TecnoPromo"
+  "precio": 748999,
+  "titulo": "Consola potenciada SKP VZ-120 II – TecnoPromo",
+  "precio_flyer": 699999
  },
  {
   "img": "/promos/53-apogee-h12.jpg",
@@ -675,8 +753,9 @@
   "productos": [
    "MLA2060360694"
   ],
-  "precio": 449999,
-  "titulo": "Potencia Apogee H-12 450W + 450W – TecnoPromo"
+  "precio": 481999,
+  "titulo": "Potencia Apogee H-12 450W + 450W – TecnoPromo",
+  "precio_flyer": 449999
  },
  {
   "img": "/promos/54-jbl-selenium-18ws600.jpg",
@@ -684,8 +763,9 @@
   "productos": [
    "MLA1380531371"
   ],
-  "precio": 499999,
-  "titulo": "Woofer JBL Selenium 18WS600 18\" – TecnoPromo"
+  "precio": 534999,
+  "titulo": "Woofer JBL Selenium 18WS600 18\" – TecnoPromo",
+  "precio_flyer": 499999
  },
  {
   "img": "/promos/55-jbl-selenium-15ws600.jpg",
@@ -693,8 +773,9 @@
   "productos": [
    "MLA764539490"
   ],
-  "precio": 489999,
-  "titulo": "Woofer JBL Selenium 15WS600 15\" – TecnoPromo"
+  "precio": 523999,
+  "titulo": "Woofer JBL Selenium 15WS600 15\" – TecnoPromo",
+  "precio_flyer": 489999
  },
  {
   "img": "/promos/56-behringer-b1.jpg",
@@ -702,8 +783,9 @@
   "productos": [
    "MLA1546878010"
   ],
-  "precio": 279999,
-  "titulo": "Micrófono condensador Behringer B-1 – TecnoPromo"
+  "precio": 299999,
+  "titulo": "Micrófono condensador Behringer B-1 – TecnoPromo",
+  "precio_flyer": 279999
  },
  {
   "img": "/promos/57-pr-xr230-beam-par-rack.jpg",
@@ -711,8 +793,9 @@
   "productos": [
    "MLA3079437174"
   ],
-  "precio": 4388998,
-  "titulo": "Beam PR XR 230 – Par con rack – TecnoPromo"
+  "precio": 3988999,
+  "titulo": "Beam PR XR 230 – Par con rack – TecnoPromo",
+  "precio_flyer": 4388998
  },
  {
   "img": "/promos/58-mackie-vlz3-1642.jpg",
@@ -720,8 +803,9 @@
   "productos": [
    "MLA728671035"
   ],
-  "precio": 2399999,
-  "titulo": "Consola Mackie VLZ3-1642 de 16 canales – TecnoPromo"
+  "precio": 2567999,
+  "titulo": "Consola Mackie VLZ3-1642 de 16 canales – TecnoPromo",
+  "precio_flyer": 2399999
  },
  {
   "img": "/promos/59-combo-2-sparta-xl.jpg",
@@ -729,8 +813,9 @@
   "productos": [
    "MLA2168969063"
   ],
-  "precio": 1979998,
-  "titulo": "Combo 2 Tecshow Sparta XL – Cabezal móvil doble cara – TecnoPromo"
+  "precio": 2118999,
+  "titulo": "Combo 2 Tecshow Sparta XL – Cabezal móvil doble cara – TecnoPromo",
+  "precio_flyer": 1979998
  },
  {
   "img": "/promos/60-behringer-xr16.jpg",
@@ -738,8 +823,9 @@
   "productos": [
    "MLA1540046436"
   ],
-  "precio": 1704998,
-  "titulo": "Mezclador digital Behringer X Air XR16 – TecnoPromo"
+  "precio": 1549999,
+  "titulo": "Mezclador digital Behringer X Air XR16 – TecnoPromo",
+  "precio_flyer": 1704998
  },
  {
   "img": "/promos/61-gbr-pl-1530-platinum-pro.jpg",
@@ -747,8 +833,9 @@
   "productos": [
    "MLA1723843233"
   ],
-  "precio": 1385998,
-  "titulo": "Parlante activo GBR PL-1530 Platinum Pro con DSP – TecnoPromo"
+  "precio": 1258999,
+  "titulo": "Parlante activo GBR PL-1530 Platinum Pro con DSP – TecnoPromo",
+  "precio_flyer": 1385998
  },
  {
   "img": "/promos/62-acme-wonder-ray-mb400r.jpg",
@@ -756,8 +843,9 @@
   "productos": [
    "MLA1456037810"
   ],
-  "precio": 1303633,
-  "titulo": "Cabezal móvil wash Acme Wonder Ray MB400R – TecnoPromo"
+  "precio": 1184999,
+  "titulo": "Cabezal móvil wash Acme Wonder Ray MB400R – TecnoPromo",
+  "precio_flyer": 1303633
  },
  {
   "img": "/promos/63-shure-pgadrumkit5.jpg",
@@ -765,8 +853,9 @@
   "productos": [
    "MLA2551458930"
   ],
-  "precio": 1270498,
-  "titulo": "Kit de micrófonos para batería Shure PGADRUMKIT5 – TecnoPromo"
+  "precio": 1153999,
+  "titulo": "Kit de micrófonos para batería Shure PGADRUMKIT5 – TecnoPromo",
+  "precio_flyer": 1270498
  },
  {
   "img": "/promos/64-gbr-pl1230-platinum-pro.jpg",
@@ -774,8 +863,9 @@
   "productos": [
    "MLA1895510663"
   ],
-  "precio": 1154998,
-  "titulo": "Bafle potenciado GBR PL1230 de 12\" con Bluetooth – TecnoPromo"
+  "precio": 1048999,
+  "titulo": "Bafle potenciado GBR PL1230 de 12\" con Bluetooth – TecnoPromo",
+  "precio_flyer": 1154998
  },
  {
   "img": "/promos/65-apogee-a18.jpg",
@@ -783,8 +873,9 @@
   "productos": [
    "MLA1368820723"
   ],
-  "precio": 1049999,
-  "titulo": "Subwoofer activo Apogee A18 de 18\" – TecnoPromo"
+  "precio": 1123999,
+  "titulo": "Subwoofer activo Apogee A18 de 18\" – TecnoPromo",
+  "precio_flyer": 1049999
  },
  {
   "img": "/promos/66-focusrite-scarlett-2i2-studio.jpg",
@@ -792,8 +883,9 @@
   "productos": [
    "MLA1380518709"
   ],
-  "precio": 969999,
-  "titulo": "Focusrite Scarlett 2i2 Studio – Kit de grabación – TecnoPromo"
+  "precio": 1027999,
+  "titulo": "Focusrite Scarlett 2i2 Studio – Kit de grabación – TecnoPromo",
+  "precio_flyer": 969999
  },
  {
   "img": "/promos/67-gbr-vary-led-barra-laser.jpg",
@@ -801,8 +893,9 @@
   "productos": [
    "MLA1740943885"
   ],
-  "precio": "1759998",
-  "titulo": "GBR Vary Led – TecnoPromo"
+  "precio": 1883999,
+  "titulo": "GBR Vary Led – TecnoPromo",
+  "precio_flyer": 1759998
  },
  {
   "img": "/promos/69-skp-q10-mkii.jpg",
@@ -810,8 +903,9 @@
   "productos": [
    "MLA1441702771"
   ],
-  "precio": "907999",
-  "titulo": "SKP Q10 MKII – TecnoPromo"
+  "precio": 953999,
+  "titulo": "SKP Q10 MKII – TecnoPromo",
+  "precio_flyer": 907999
  },
  {
   "img": "/promos/70-shure-sm57.jpg",
@@ -819,8 +913,9 @@
   "productos": [
    "MLA1749983143"
   ],
-  "precio": "346488",
-  "titulo": "Shure SM57 – TecnoPromo"
+  "precio": 313999,
+  "titulo": "Shure SM57 – TecnoPromo",
+  "precio_flyer": 346488
  },
  {
   "img": "/promos/71-novik-unk-660.jpg",
@@ -828,8 +923,9 @@
   "productos": [
    "MLA4040018620"
   ],
-  "precio": "318998",
-  "titulo": "Novik UNK-660 – TecnoPromo"
+  "precio": 341999,
+  "titulo": "Novik UNK-660 – TecnoPromo",
+  "precio_flyer": 318998
  },
  {
   "img": "/promos/72-behringer-x1622usb.jpg",
@@ -837,8 +933,9 @@
   "productos": [
    "MLA1540377586"
   ],
-  "precio": "989999",
-  "titulo": "Behringer XENYX X1622USB – TecnoPromo"
+  "precio": 1048999,
+  "titulo": "Behringer XENYX X1622USB – TecnoPromo",
+  "precio_flyer": 989999
  },
  {
   "img": "/promos/73-gbr-konor-900-pro.jpg",
@@ -846,8 +943,9 @@
   "productos": [
    "MLA1381704160"
   ],
-  "precio": "346498",
-  "titulo": "GBR Konor 900 Pro – TecnoPromo"
+  "precio": 313999,
+  "titulo": "GBR Konor 900 Pro – TecnoPromo",
+  "precio_flyer": 346498
  },
  {
   "img": "/promos/74-nux-dp-2000.jpg",
@@ -855,8 +953,9 @@
   "productos": [
    "MLA2716203998"
   ],
-  "precio": "799899",
-  "titulo": "NUX DP-2000 – TecnoPromo"
+  "precio": 838999,
+  "titulo": "NUX DP-2000 – TecnoPromo",
+  "precio_flyer": 799899
  },
  {
   "img": "/promos/75-shure-srh144.jpg",
@@ -864,8 +963,9 @@
   "productos": [
    "MLA1429877108"
   ],
-  "precio": "173248",
-  "titulo": "Shure SRH144 – TecnoPromo"
+  "precio": 156999,
+  "titulo": "Shure SRH144 – TecnoPromo",
+  "precio_flyer": 173248
  },
  {
   "img": "/promos/76-behringer-powerplay-p1.jpg",
@@ -873,8 +973,9 @@
   "productos": [
    "MLA1504959604"
   ],
-  "precio": "219998",
-  "titulo": "Behringer Powerplay P1 – TecnoPromo"
+  "precio": 209999,
+  "titulo": "Behringer Powerplay P1 – TecnoPromo",
+  "precio_flyer": 219998
  },
  {
   "img": "/promos/77-gbr-led-gem.jpg",
@@ -882,8 +983,9 @@
   "productos": [
    "MLA2710630452"
   ],
-  "precio": "461998",
-  "titulo": "Led Gem GBR – TecnoPromo"
+  "precio": 418999,
+  "titulo": "Led Gem GBR – TecnoPromo",
+  "precio_flyer": 461998
  },
  {
   "img": "/promos/78-gbr-agressor-led.jpg",
@@ -891,8 +993,9 @@
   "productos": [
    "MLA1729507209"
   ],
-  "precio": "483998",
-  "titulo": "Agressor Led GBR – TecnoPromo"
+  "precio": 418999,
+  "titulo": "Agressor Led GBR – TecnoPromo",
+  "precio_flyer": 483998
  },
  {
   "img": "/promos/79-gbr-dancing-led-octobeam.jpg",
@@ -900,8 +1003,9 @@
   "productos": [
    "MLA740514673"
   ],
-  "precio": "838527",
-  "titulo": "Dancing Led GBR – TecnoPromo"
+  "precio": 761999,
+  "titulo": "Dancing Led GBR – TecnoPromo",
+  "precio_flyer": 838527
  },
  {
   "img": "/promos/80-gbr-led-par-300.jpg",
@@ -909,22 +1013,25 @@
   "productos": [
    "MLA3783753166"
   ],
-  "precio": "139999",
-  "titulo": "Led Par 300 GBR – TecnoPromo"
+  "precio": 109999,
+  "titulo": "Led Par 300 GBR – TecnoPromo",
+  "precio_flyer": 139999
  },
  {
   "img": "/promos/81-gbr-rack-transporte.jpg",
   "mini": "/promos/81-gbr-rack-transporte-mini.jpg",
   "productos": [],
-  "precio": "499999",
-  "titulo": "Rack de transporte GBR – TecnoPromo"
+  "precio": 534999,
+  "titulo": "Rack de transporte GBR – TecnoPromo",
+  "precio_flyer": 499999
  },
  {
   "img": "/promos/82-rack-transporte-flats-nebula6.jpg",
   "mini": "/promos/82-rack-transporte-flats-nebula6-mini.jpg",
   "productos": [],
-  "precio": "549999",
-  "titulo": "Rack de transporte para flats y tachos – TecnoPromo"
+  "precio": 588999,
+  "titulo": "Rack de transporte para flats y tachos – TecnoPromo",
+  "precio_flyer": 549999
  },
  {
   "img": "/promos/83-gbr-led-washer-pro-barra-40-led.jpg",
@@ -932,8 +1039,9 @@
   "productos": [
    "MLA2016883186"
   ],
-  "precio": "249999",
-  "titulo": "Barra Led Washer Pro 40 Led Pixel GBR – TecnoPromo"
+  "precio": 267999,
+  "titulo": "Barra Led Washer Pro 40 Led Pixel GBR – TecnoPromo",
+  "precio_flyer": 249999
  },
  {
   "img": "/promos/84-gbr-led-gem-fidelizado.jpg",
@@ -941,8 +1049,9 @@
   "productos": [
    "MLA2710630452"
   ],
-  "precio": "399999",
-  "titulo": "Led Gem GBR (precio fidelizado $369.999) – TecnoPromo"
+  "precio": 418999,
+  "titulo": "Led Gem GBR (precio fidelizado $369.999) – TecnoPromo",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/85-gbr-wash-led-6.jpg",
@@ -950,8 +1059,9 @@
   "productos": [
    "MLA1932510799"
   ],
-  "precio": "219999",
-  "titulo": "Barra Led Wash Led 6 GBR – TecnoPromo"
+  "precio": 235999,
+  "titulo": "Barra Led Wash Led 6 GBR – TecnoPromo",
+  "precio_flyer": 219999
  },
  {
   "img": "/promos/86-tecshow-cirrus-1000.jpg",
@@ -959,8 +1069,9 @@
   "productos": [
    "MLA4021908422"
   ],
-  "precio": "219999",
-  "titulo": "Máquina de humo Cirrus 1000 Tecshow – TecnoPromo"
+  "precio": 235999,
+  "titulo": "Máquina de humo Cirrus 1000 Tecshow – TecnoPromo",
+  "precio_flyer": 219999
  },
  {
   "img": "/promos/87-gbr-mixer-bat-2020.jpg",
@@ -968,8 +1079,9 @@
   "productos": [
    "MLA881234262"
   ],
-  "precio": "159999",
-  "titulo": "Mixer Bat 2020 MP3 GBR – TecnoPromo"
+  "precio": 166999,
+  "titulo": "Mixer Bat 2020 MP3 GBR – TecnoPromo",
+  "precio_flyer": 159999
  },
  {
   "img": "/promos/88-tecshow-eq-215.jpg",
@@ -977,8 +1089,9 @@
   "productos": [
    "MLA657734924"
   ],
-  "precio": "319999",
-  "titulo": "Ecualizador gráfico EQ 215 Tecshow – TecnoPromo"
+  "precio": 342999,
+  "titulo": "Ecualizador gráfico EQ 215 Tecshow – TecnoPromo",
+  "precio_flyer": 319999
  },
  {
   "img": "/promos/89-tecshow-nebula-dual.jpg",
@@ -986,8 +1099,9 @@
   "productos": [
    "MLA2710911624"
   ],
-  "precio": "199999",
-  "titulo": "Tacho Nebula Dual Tecshow – TecnoPromo"
+  "precio": 213999,
+  "titulo": "Tacho Nebula Dual Tecshow – TecnoPromo",
+  "precio_flyer": 199999
  },
  {
   "img": "/promos/90-tecshow-pocket-bar-9.jpg",
@@ -995,8 +1109,9 @@
   "productos": [
    "MLA2070521342"
   ],
-  "precio": "79999",
-  "titulo": "Barra Led Pocket Bar 9 Tecshow – TecnoPromo"
+  "precio": 85999,
+  "titulo": "Barra Led Pocket Bar 9 Tecshow – TecnoPromo",
+  "precio_flyer": 79999
  },
  {
   "img": "/promos/91-tecshow-navigator-3.jpg",
@@ -1004,8 +1119,9 @@
   "productos": [
    "MLA1648063715"
   ],
-  "precio": "339999",
-  "titulo": "Consola DMX Navigator 3 Tecshow – TecnoPromo"
+  "precio": 261999,
+  "titulo": "Consola DMX Navigator 3 Tecshow – TecnoPromo",
+  "precio_flyer": 339999
  },
  {
   "img": "/promos/92-tecshow-cuatrotec-evo.jpg",
@@ -1013,8 +1129,9 @@
   "productos": [
    "MLA3365819282"
   ],
-  "precio": "259999",
-  "titulo": "Efecto Led Cuatrotec Evo Tecshow – TecnoPromo"
+  "precio": 250999,
+  "titulo": "Efecto Led Cuatrotec Evo Tecshow – TecnoPromo",
+  "precio_flyer": 259999
  },
  {
   "img": "/promos/93-tecshow-lz3-go.jpg",
@@ -1022,8 +1139,9 @@
   "productos": [
    "TS-LZ3GO"
   ],
-  "precio": "699999",
-  "titulo": "Láser LZ3 GO Tecshow – TecnoPromo"
+  "precio": 748999,
+  "titulo": "Láser LZ3 GO Tecshow – TecnoPromo",
+  "precio_flyer": 699999
  },
  {
   "img": "/promos/94-rack-anvil-nebula-6.jpg",
@@ -1031,8 +1149,9 @@
   "productos": [
    "MLA2371569517"
   ],
-  "precio": "599999",
-  "titulo": "Rack Anvil 20U para Nebula 6 – TecnoPromo"
+  "precio": 641999,
+  "titulo": "Rack Anvil 20U para Nebula 6 – TecnoPromo",
+  "precio_flyer": 599999
  },
  {
   "img": "/promos/95-washburn-lyon-we10-negra.jpg",
@@ -1040,8 +1159,9 @@
   "productos": [
    "MLA1751924435"
   ],
-  "precio": "399999",
-  "titulo": "Guitarra eléctrica Washburn Lyon WE10 negra – TecnoPromo"
+  "precio": 427999,
+  "titulo": "Guitarra eléctrica Washburn Lyon WE10 negra – TecnoPromo",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/96-washburn-we10-bordo.jpg",
@@ -1049,8 +1169,9 @@
   "productos": [
    "MLA3201442816"
   ],
-  "precio": "399999",
-  "titulo": "Guitarra eléctrica Washburn Lyon WE10 bordó – TecnoPromo"
+  "precio": 427999,
+  "titulo": "Guitarra eléctrica Washburn Lyon WE10 bordó – TecnoPromo",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/97-gbr-lt900-estructura-luces.jpg",
@@ -1058,8 +1179,9 @@
   "productos": [
    "MLA1412801175"
   ],
-  "precio": "399999",
-  "titulo": "Estructura de luces GBR LT-900 de 3 m – TecnoPromo"
+  "precio": 427999,
+  "titulo": "Estructura de luces GBR LT-900 de 3 m – TecnoPromo",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/98-skp-ls3-sistema-tripodes.jpg",
@@ -1067,8 +1189,9 @@
   "productos": [
    "MLA1474675705"
   ],
-  "precio": "399999",
-  "titulo": "Sistema de 2 trípodes SKP LS-3 – TecnoPromo"
+  "precio": 427999,
+  "titulo": "Sistema de 2 trípodes SKP LS-3 – TecnoPromo",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/99-combo-navidad-luces-estructura.jpg",
@@ -1078,8 +1201,9 @@
    "MLA1412801175",
    "MLA1736117919"
   ],
-  "precio": "999999",
-  "titulo": "Combo Navidad Luces: 4 Nebula 6 + estructura LT-900 + cable DMX – TecnoPromo"
+  "precio": 821999,
+  "titulo": "Combo Navidad Luces: 4 Nebula 6 + estructura LT-900 + cable DMX – TecnoPromo",
+  "precio_flyer": 999999
  },
  {
   "img": "/promos/100-combo-navidad-guitarra-criolla-gracia-m1.jpg",
@@ -1089,8 +1213,9 @@
    "MLA3600269064",
    "MLA1778878406"
   ],
-  "precio": "249999",
-  "titulo": "Combo Navidad Guitarra criolla Gracia M1 + kit Hetfield – TecnoPromo"
+  "precio": 267999,
+  "titulo": "Combo Navidad Guitarra criolla Gracia M1 + kit Hetfield – TecnoPromo",
+  "precio_flyer": 249999
  },
  {
   "img": "/promos/101-combo-navidad-guitarrero.jpg",
@@ -1099,8 +1224,9 @@
    "MLA1751924435",
    "MLA764539487"
   ],
-  "precio": "899999",
-  "titulo": "Combo Navidad Guitarrero: Washburn Lyon + ampli Behringer V-Tone – TecnoPromo"
+  "precio": 962999,
+  "titulo": "Combo Navidad Guitarrero: Washburn Lyon + ampli Behringer V-Tone – TecnoPromo",
+  "precio_flyer": 899999
  },
  {
   "img": "/promos/102-behringer-eurolive-b115w-navidad.jpg",
@@ -1108,8 +1234,9 @@
   "productos": [
    "MLA3153630596"
   ],
-  "precio": 1199999,
-  "titulo": "Behringer Eurolive B115W - Promo Navidad"
+  "precio": 1283999,
+  "titulo": "Behringer Eurolive B115W - Promo Navidad",
+  "precio_flyer": 1199999
  },
  {
   "img": "/promos/103-moon-pm60-potencia-navidad.jpg",
@@ -1117,8 +1244,9 @@
   "productos": [
    "MLA1746934779"
   ],
-  "precio": "299999",
-  "titulo": "Potencia Moon PM60 2x60W - Promo Navidad"
+  "precio": 320999,
+  "titulo": "Potencia Moon PM60 2x60W - Promo Navidad",
+  "precio_flyer": 299999
  },
  {
   "img": "/promos/104-skp-uhf300d-set-2-microfonos.jpg",
@@ -1126,8 +1254,9 @@
   "productos": [
    "MLA1379114317"
   ],
-  "precio": "229999",
-  "titulo": "Set x2 micrófonos inalámbricos SKP UHF-300D"
+  "precio": 246999,
+  "titulo": "Set x2 micrófonos inalámbricos SKP UHF-300D",
+  "precio_flyer": 229999
  },
  {
   "img": "/promos/105-behringer-umc22-interfaz-usb.jpg",
@@ -1135,8 +1264,9 @@
   "productos": [
    "MLA1997643166"
   ],
-  "precio": "159999",
-  "titulo": "Interfaz de audio Behringer UMC22"
+  "precio": 171999,
+  "titulo": "Interfaz de audio Behringer UMC22",
+  "precio_flyer": 159999
  },
  {
   "img": "/promos/106-tecshow-dome-core-360.jpg",
@@ -1144,8 +1274,9 @@
   "productos": [
    "MLA1512796703"
   ],
-  "precio": "649999",
-  "titulo": "Potencia Tecshow Dome Core 360"
+  "precio": 695999,
+  "titulo": "Potencia Tecshow Dome Core 360",
+  "precio_flyer": 649999
  },
  {
   "img": "/promos/107-pioneer-xdj-xz.jpg",
@@ -1153,8 +1284,9 @@
   "productos": [
    "MLA4239937564"
   ],
-  "precio": "4999999",
-  "titulo": "Pioneer DJ XDJ-XZ (abierta para demo)"
+  "precio": 5349999,
+  "titulo": "Pioneer DJ XDJ-XZ (abierta para demo)",
+  "precio_flyer": 4999999
  },
  {
   "img": "/promos/108-mackie-s410-subwoofer.jpg",
@@ -1162,8 +1294,9 @@
   "productos": [
    "MLA1768066431"
   ],
-  "precio": "3199999",
-  "titulo": "Mackie S-410 subwoofer (usado para demo)"
+  "precio": 3423999,
+  "titulo": "Mackie S-410 subwoofer (usado para demo)",
+  "precio_flyer": 3199999
  },
  {
   "img": "/promos/110-gbr-polaris-barra-laser.jpg",
@@ -1171,8 +1304,9 @@
   "productos": [
    "MLA2016962360"
   ],
-  "precio": "1299999",
-  "titulo": "Barra láser GBR Polaris"
+  "precio": 1390999,
+  "titulo": "Barra láser GBR Polaris",
+  "precio_flyer": 1299999
  },
  {
   "img": "/promos/111-tecshow-halo-7r-cabeza-movil.jpg",
@@ -1180,8 +1314,9 @@
   "productos": [
    "MLA1799178811"
   ],
-  "precio": "1299999",
-  "titulo": "Tecshow Halo 7R cabeza móvil"
+  "precio": 1258999,
+  "titulo": "Tecshow Halo 7R cabeza móvil",
+  "precio_flyer": 1299999
  },
  {
   "img": "/promos/112-apogee-a21-subwoofer-activo.jpg",
@@ -1189,8 +1324,9 @@
   "productos": [
    "MLA3352100130"
   ],
-  "precio": "1359999",
-  "titulo": "Apogee A21 subwoofer activo"
+  "precio": 1455999,
+  "titulo": "Apogee A21 subwoofer activo",
+  "precio_flyer": 1359999
  },
  {
   "img": "/promos/113-skp-q12-parlante-activo.jpg",
@@ -1198,8 +1334,9 @@
   "productos": [
    "MLA2307358672"
   ],
-  "precio": "849999",
-  "titulo": "SKP Q12 parlante activo"
+  "precio": 909999,
+  "titulo": "SKP Q12 parlante activo",
+  "precio_flyer": 849999
  },
  {
   "img": "/promos/114-behringer-hps5000-auriculares.jpg",
@@ -1207,8 +1344,9 @@
   "productos": [
    "MLA4222996910"
   ],
-  "precio": "62999",
-  "titulo": "Auriculares Behringer HPS5000"
+  "precio": 67999,
+  "titulo": "Auriculares Behringer HPS5000",
+  "precio_flyer": 62999
  },
  {
   "img": "/promos/115-behringer-hc200-auriculares-dj.jpg",
@@ -1216,8 +1354,9 @@
   "productos": [
    "MLA1287043936"
   ],
-  "precio": "72999",
-  "titulo": "Auriculares Behringer HC 200"
+  "precio": 78999,
+  "titulo": "Auriculares Behringer HC 200",
+  "precio_flyer": 72999
  },
  {
   "img": "/promos/116-behringer-xenyx-302usb-mixer.jpg",
@@ -1225,8 +1364,9 @@
   "productos": [
    "MLA2139311050"
   ],
-  "precio": "179999",
-  "titulo": "Mixer Behringer Xenyx 302USB"
+  "precio": 192999,
+  "titulo": "Mixer Behringer Xenyx 302USB",
+  "precio_flyer": 179999
  },
  {
   "img": "/promos/118-jbl-selenium-12pw-pro-woofer.jpg",
@@ -1234,8 +1374,9 @@
   "productos": [
    "MLA3203267296"
   ],
-  "precio": "179999",
-  "titulo": "Woofer JBL Selenium 12PW Pro"
+  "precio": 192999,
+  "titulo": "Woofer JBL Selenium 12PW Pro",
+  "precio_flyer": 179999
  },
  {
   "img": "/promos/119-tecshow-alfie-wash-cabezal-movil.jpg",
@@ -1243,8 +1384,9 @@
   "productos": [
    "MLA3183936616"
   ],
-  "precio": "139999",
-  "titulo": "Cabezal móvil Tecshow Alfie Wash"
+  "precio": 149999,
+  "titulo": "Cabezal móvil Tecshow Alfie Wash",
+  "precio_flyer": 139999
  },
  {
   "img": "/promos/120-skp-uhf600-pro-microfonos.jpg",
@@ -1252,8 +1394,9 @@
   "productos": [
    "MLA1531388249"
   ],
-  "precio": "289999",
-  "titulo": "Micrófonos SKP UHF 600 Pro"
+  "precio": 310999,
+  "titulo": "Micrófonos SKP UHF 600 Pro",
+  "precio_flyer": 289999
  },
  {
   "img": "/promos/121-samson-ls2-par-tripodes-bafle.jpg",
@@ -1261,8 +1404,9 @@
   "productos": [
    "MLA2489118772"
   ],
-  "precio": "149999",
-  "titulo": "Samson LS2 par de trípodes"
+  "precio": 157999,
+  "titulo": "Samson LS2 par de trípodes",
+  "precio_flyer": 149999
  },
  {
   "img": "/promos/122-jbl-eon715-parlante-activo.jpg",
@@ -1270,8 +1414,9 @@
   "productos": [
    "MLA1736355443"
   ],
-  "precio": "1599999",
-  "titulo": "JBL EON 715 parlante activo - Promo Navidad"
+  "precio": 1678999,
+  "titulo": "JBL EON 715 parlante activo - Promo Navidad",
+  "precio_flyer": 1599999
  },
  {
   "img": "/promos/123-tecshow-halo-740-pix-pack.jpg",
@@ -1279,8 +1424,9 @@
   "productos": [
    "MLA2596072808"
   ],
-  "precio": "2399999",
-  "titulo": "Halo 740 Pix pack x4 con anvil de regalo - Promo Navidad"
+  "precio": 2567999,
+  "titulo": "Halo 740 Pix pack x4 con anvil de regalo - Promo Navidad",
+  "precio_flyer": 2399999
  },
  {
   "img": "/promos/124-tecshow-halo-740-pix-cabezal-movil.jpg",
@@ -1288,8 +1434,9 @@
   "productos": [
    "MLA2596072808"
   ],
-  "precio": "539999",
-  "titulo": "Halo 740 Pix cabezal móvil - Promo Navidad"
+  "precio": 577999,
+  "titulo": "Halo 740 Pix cabezal móvil - Promo Navidad",
+  "precio_flyer": 539999
  },
  {
   "img": "/promos/125-medeli-m311-teclado-61-teclas.jpg",
@@ -1297,8 +1444,9 @@
   "productos": [
    "MLA3183147546"
   ],
-  "precio": "499999",
-  "titulo": "Teclado Medeli M311 61 teclas - Promo Navidad"
+  "precio": 460999,
+  "titulo": "Teclado Medeli M311 61 teclas - Promo Navidad",
+  "precio_flyer": 499999
  },
  {
   "img": "/promos/126-tecshow-concert-c4800-potencia.jpg",
@@ -1306,8 +1454,9 @@
   "productos": [
    "MLA746130363"
   ],
-  "precio": "1999999",
-  "titulo": "Potencia Tecshow Concert C4800 - Promo Navidad"
+  "precio": 1899999,
+  "titulo": "Potencia Tecshow Concert C4800 - Promo Navidad",
+  "precio_flyer": 1999999
  },
  {
   "img": "/promos/127-apogee-h24-potencia-1800w.jpg",
@@ -1315,8 +1464,9 @@
   "productos": [
    "MLA3159341810"
   ],
-  "precio": "899999",
-  "titulo": "Potencia Apogee H-24 1800 W - Promo Navidad"
+  "precio": 962999,
+  "titulo": "Potencia Apogee H-24 1800 W - Promo Navidad",
+  "precio_flyer": 899999
  },
  {
   "img": "/promos/128-gbr-maquina-de-humo-led-2000w.jpg",
@@ -1324,8 +1474,9 @@
   "productos": [
    "MLA2063167713"
   ],
-  "precio": "799999",
-  "titulo": "Máquina de humo LED 2000 W GBR - Promo Navidad"
+  "precio": 799999,
+  "titulo": "Máquina de humo LED 2000 W GBR - Promo Navidad",
+  "precio_flyer": 799999
  },
  {
   "img": "/promos/129-behringer-xenyx-q1204usb-mixer.jpg",
@@ -1333,8 +1484,9 @@
   "productos": [
    "MLA1491248701"
   ],
-  "precio": "549999",
-  "titulo": "Mixer Behringer Xenyx Q1204USB - Promo Navidad"
+  "precio": 588999,
+  "titulo": "Mixer Behringer Xenyx Q1204USB - Promo Navidad",
+  "precio_flyer": 549999
  },
  {
   "img": "/promos/130-gbr-array-700pa-monitor-15.jpg",
@@ -1342,8 +1494,9 @@
   "productos": [
    "MLA3551017400"
   ],
-  "precio": "759999",
-  "titulo": "Monitor GBR Array 700PA - Promo Navidad"
+  "precio": 786999,
+  "titulo": "Monitor GBR Array 700PA - Promo Navidad",
+  "precio_flyer": 759999
  },
  {
   "img": "/promos/131-tecshow-grey-ii-8-mixer-usb.jpg",
@@ -1351,8 +1504,9 @@
   "productos": [
    "MLA1751620453"
   ],
-  "precio": "799999",
-  "titulo": "Mixer Tecshow Grey II 8 USB - Promo Navidad"
+  "precio": 733999,
+  "titulo": "Mixer Tecshow Grey II 8 USB - Promo Navidad",
+  "precio_flyer": 799999
  },
  {
   "img": "/promos/132-behringer-fbq3102hd-ecualizador.jpg",
@@ -1360,8 +1514,9 @@
   "productos": [
    "MLA2139561036"
   ],
-  "precio": "449999",
-  "titulo": "Ecualizador Behringer FBQ3102HD - Promo Navidad"
+  "precio": 481999,
+  "titulo": "Ecualizador Behringer FBQ3102HD - Promo Navidad",
+  "precio_flyer": 449999
  },
  {
   "img": "/promos/133-behringer-xenyx-1002sfx-mixer.jpg",
@@ -1369,8 +1524,9 @@
   "productos": [
    "MLA3510469256"
   ],
-  "precio": "399999",
-  "titulo": "Mixer Behringer Xenyx 1002SFX - Promo Navidad"
+  "precio": 427999,
+  "titulo": "Mixer Behringer Xenyx 1002SFX - Promo Navidad",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/134-shure-pga52-microfono-bombo.jpg",
@@ -1378,8 +1534,9 @@
   "productos": [
    "MLA1372510959"
   ],
-  "precio": "359999",
-  "titulo": "Micrófono Shure PGA52 - Promo Navidad"
+  "precio": 385999,
+  "titulo": "Micrófono Shure PGA52 - Promo Navidad",
+  "precio_flyer": 359999
  },
  {
   "img": "/promos/109-jbl-j2155-bafle.jpg",
@@ -1387,8 +1544,9 @@
   "productos": [
    "MLA907134274"
   ],
-  "precio": "1399999",
-  "titulo": "Parlante JBL J-2155 - Promo Navidad"
+  "precio": 1497999,
+  "titulo": "Parlante JBL J-2155 - Promo Navidad",
+  "precio_flyer": 1399999
  },
  {
   "img": "/promos/135-american-pro-sc102-crossover.jpg",
@@ -1396,8 +1554,9 @@
   "productos": [
    "MLA656387501"
   ],
-  "precio": 199999,
-  "titulo": "Crossover American Pro SC-102 - Promo Navidad"
+  "precio": 213999,
+  "titulo": "Crossover American Pro SC-102 - Promo Navidad",
+  "precio_flyer": 199999
  },
  {
   "img": "/promos/136-tecshow-navigator-lite-consola-dmx.jpg",
@@ -1405,8 +1564,9 @@
   "productos": [
    "MLA2710936996"
   ],
-  "precio": 79999,
-  "titulo": "Consola DMX Tecshow Navigator Lite - Promo Navidad"
+  "precio": 85999,
+  "titulo": "Consola DMX Tecshow Navigator Lite - Promo Navidad",
+  "precio_flyer": 79999
  },
  {
   "img": "/promos/137-behringer-ultra-di20-caja-directa.jpg",
@@ -1414,8 +1574,9 @@
   "productos": [
    "MLA1391698497"
   ],
-  "precio": 69999,
-  "titulo": "Caja directa Behringer Ultra-DI DI20 - Promo Navidad"
+  "precio": 74999,
+  "titulo": "Caja directa Behringer Ultra-DI DI20 - Promo Navidad",
+  "precio_flyer": 69999
  },
  {
   "img": "/promos/138-tecshow-apx-ii-300-potencia.jpg",
@@ -1423,8 +1584,9 @@
   "productos": [
    "MLA3195138736"
   ],
-  "precio": 399999,
-  "titulo": "Potencia Tecshow APX-II 300 - Promo Navidad"
+  "precio": 427999,
+  "titulo": "Potencia Tecshow APX-II 300 - Promo Navidad",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/139-ciclos-bafle-potenciado-10-bluetooth.jpg",
@@ -1432,8 +1594,9 @@
   "productos": [
    "MLA901970975"
   ],
-  "precio": 399999,
-  "titulo": "Bafle potenciado Ciclos 10 Bluetooth - Promo Navidad"
+  "precio": 427999,
+  "titulo": "Bafle potenciado Ciclos 10 Bluetooth - Promo Navidad",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/140-shure-sv200-microfono-dinamico.jpg",
@@ -1441,8 +1604,9 @@
   "productos": [
    "MLA1147209511"
   ],
-  "precio": 99999,
-  "titulo": "Micrófono Shure SV200 - Promo Navidad"
+  "precio": 106999,
+  "titulo": "Micrófono Shure SV200 - Promo Navidad",
+  "precio_flyer": 99999
  },
  {
   "img": "/promos/141-skp-pw050bt-amplificador-pared.jpg",
@@ -1450,8 +1614,9 @@
   "productos": [
    "MLA1416456707"
   ],
-  "precio": 259999,
-  "titulo": "Amplificador SKP PW-050BT - Promo Navidad"
+  "precio": 250999,
+  "titulo": "Amplificador SKP PW-050BT - Promo Navidad",
+  "precio_flyer": 259999
  },
  {
   "img": "/promos/142-gbr-multi-panel-360-luz-escenario.jpg",
@@ -1459,8 +1624,9 @@
   "productos": [
    "MLA1932510761"
   ],
-  "precio": 399999,
-  "titulo": "Luz de escenario GBR Multi Panel 360 - Promo Navidad"
+  "precio": 427999,
+  "titulo": "Luz de escenario GBR Multi Panel 360 - Promo Navidad",
+  "precio_flyer": 399999
  },
  {
   "img": "/promos/143-acme-st50-flash-led-blanco.jpg",
@@ -1468,8 +1634,9 @@
   "productos": [
    "MLA1376332423"
   ],
-  "precio": 199999,
-  "titulo": "Flash Acme LED ST50 - Promo Navidad"
+  "precio": 213999,
+  "titulo": "Flash Acme LED ST50 - Promo Navidad",
+  "precio_flyer": 199999
  },
  {
   "img": "/promos/144-behringer-fbq1502hd-ecualizador.jpg",
@@ -1477,7 +1644,46 @@
   "productos": [
    "MLA1546561160"
   ],
-  "precio": 349999,
-  "titulo": "Ecualizador Behringer FBQ1502HD - Promo Navidad"
+  "precio": 374999,
+  "titulo": "Ecualizador Behringer FBQ1502HD - Promo Navidad",
+  "precio_flyer": 349999
+ },
+ {
+  "img": "/promos/145-combo-ano-nuevo-fiesta-en-casa.jpg",
+  "mini": "/promos/145-combo-ano-nuevo-fiesta-en-casa-mini.jpg",
+  "productos": [
+   "MLA1123872884",
+   "MLA1376281685"
+  ],
+  "precio": 284999,
+  "precio_flyer": 299999,
+  "titulo": "Combo Fiesta en casa: Parlante Ionify Loud 15 + Láser RGB PLS – Año Nuevo"
+ },
+ {
+  "img": "/promos/146-combo-ano-nuevo-fiesta.jpg",
+  "mini": "/promos/146-combo-ano-nuevo-fiesta-mini.jpg",
+  "productos": [
+   "MLA899207459",
+   "MLA1132890758",
+   "MLA3360477120",
+   "MLA3769062526"
+  ],
+  "precio": 534999,
+  "precio_flyer": 499999,
+  "titulo": "Combo Fiesta de Año Nuevo: Lexsen X5 + Humo Konor 600 Pro + Nebula Quad 14 + líquido de regalo"
+ },
+ {
+  "img": "/promos/147-combo-ano-nuevo-full-boliche.jpg",
+  "mini": "/promos/147-combo-ano-nuevo-full-boliche-mini.jpg",
+  "productos": [
+   "MLA2012046088",
+   "MLA1576655857",
+   "MLA1132890758",
+   "MLA617777557",
+   "MLA1895828207"
+  ],
+  "precio": 1069999,
+  "precio_flyer": 999999,
+  "titulo": "Combo Full boliche: SKP SK-5PX + Láser Spiro LED 162 + Humo Konor 600 Pro + Bola espejada con motor – Año Nuevo"
  }
 ]
