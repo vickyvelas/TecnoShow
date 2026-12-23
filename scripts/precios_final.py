@@ -22,17 +22,19 @@ for sku in scan['res']:
     ok.sort(key=lambda c:c['p']); pr=[c['p'] for c in ok]
     base=[x['nombre'],p]
     if not pr:
-        filas.append(base+['','','Sin iguales en ML']+['']*5+[x['link'],hoy,0,'','',len(dud)]); continue
+        filas.append(base+['','','Sin iguales en ML','',0,x['link']]+['']*10+[hoy]); continue
     ref=round(statistics.median(pr)); dif=p/ref-1; n=len(pr)
     est='Muy alto' if dif>0.15 else 'Muy barato' if dif<-0.15 else 'Bien'
     conf='Alta' if n>=3 else 'Media' if n==2 else 'Baja'
     cq=collections.Counter(c['cq'] or '0' for c in ok).most_common(1)[0][0]
-    filas.append(base+[ref,round(dif*100),est]+(pr[:5]+['']*5)[:5]+[x['link'],hoy,n,conf,min(pr),len(dud)])
+    comp=[]
+    for c in ok[:5]: comp+= [c['p'],'https://articulo.mercadolibre.com.ar/MLA-'+c['id'][3:]]
+    filas.append(base+[ref,round(dif*100),est,conf,n,x['link']]+(comp+['']*10)[:10]+[hoy])
     det.append(dict(sku=sku,nombre=x['nombre'],precio=p,ref=ref,dif=round(dif*100),est=est,n=n,conf=conf,min=min(pr),mis_cuotas=mc,cuotas_ellos=cq,
        ok=[(c['p'],c['t'],c['s'],c['id']) for c in ok]))
 orden={'Muy barato':0,'Muy alto':1,'Bien':2}
-filas.sort(key=lambda f:(orden.get(f[4],3),{'Alta':0,'Media':1,'Baja':2,'':3}[f[13]],-abs(f[3] or 0)))
+filas.sort(key=lambda f:(orden.get(f[4],3),{'Alta':0,'Media':1,'Baja':2,'':3}[f[5]],-abs(f[3] or 0)))
 with open('scripts/precios/precios.csv','w',newline='') as fh:
-    w=csv.writer(fh); w.writerow(['Producto','Mi precio','Referencia ML','Diferencia %','Estado','Precio 1','Precio 2','Precio 3','Precio 4','Precio 5','Link','Actualizado','Vendedores comparados','Confianza','Más barato','Dudosos descartados']); w.writerows(filas)
+    w=csv.writer(fh); w.writerow(['Producto','Mi precio','Referencia ML','Diferencia %','Estado','Confianza','Vendedores comparados','Mi publicación']+sum([[f'Precio {k}',f'Link {k}'] for k in range(1,6)],[])+['Actualizado']); w.writerows(filas)
 json.dump(det,open(f'{S}/detalle.json','w'),ensure_ascii=False)
-c=collections.Counter((f[4],f[13]) for f in filas); print(len(filas)); [print(k,v) for k,v in sorted(c.items())]
+c=collections.Counter((f[4],f[5]) for f in filas); print(len(filas)); [print(k,v) for k,v in sorted(c.items())]
