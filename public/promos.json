@@ -1523,5 +1523,14 @@
   ],
   "precio": 349999,
   "titulo": "Cabezal móvil Tecshow Molly Beam 150W - Promo Navidad (válida hoy y mañana)"
+ },
+ {
+  "img": "promos/156-gbr-tornado-laser-3w-app.jpg",
+  "mini": "promos/156-gbr-tornado-laser-3w-app-mini.jpg",
+  "productos": [
+   "MLA3810498494"
+  ],
+  "precio": 799999,
+  "titulo": "Láser GBR Tornado 3W RGB con app y DMX - Promo Navidad (hoy y mañana)"
  }
 ]
