@@ -44,6 +44,8 @@ for x in cat:
     ld = {"@context": "https://schema.org", "@type": "Product", "name": x['nombre'], "image": imgs, "description": corta,
           "sku": SKUV.get(x['sku'], x['sku']), "offers": {"@type": "Offer", "priceCurrency": "ARS", "price": p, "url": f"{SITE}/p/{s}/",
           "availability": "https://schema.org/" + ("InStock" if stock else "OutOfStock"), "seller": {"@type": "Organization", "name": "TecnoShow"}}}
+    usado = x.get('condicion') == 'Usado'
+    ld['offers']['itemCondition'] = 'https://schema.org/' + ('UsedCondition' if usado else 'NewCondition')
     if x.get('marca'): ld['brand'] = {"@type": "Brand", "name": x['marca']}
     msg = urllib.request.quote(f"Hola TecnoShow! Quería consultar por: {x['nombre']} ({x['sku']})")
     page = f"""<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -58,14 +60,14 @@ header{{background:#111;padding:10px 16px}}header a{{color:#fff;font-weight:700;
 <h1>{E(x['nombre'])}</h1><div class="g">{''.join(f'<img src="{E(u)}" alt="{E(x["nombre"])}" loading="lazy">' for u in imgs)}</div>
 {f'<p class="pr">{"<s style=font-size:.6em;color:#888>" + precio(pa) + "</s> " if pa else ""}{precio(p)}{" <b style=font-size:.5em;background:#e00;color:#fff;padding:2px 6px;border-radius:4px>PROMO</b>" if pa else ""}</p><p class="tr">{precio(round(p * .9))} pagando por transferencia (10% OFF)</p>' if p and stock else '<p><b>Sin stock por ahora.</b> Consultanos por reingreso.</p>'}
 <a class="b wa" href="https://wa.me/{WA}?text={msg}">Consultar por WhatsApp</a><a class="b st" href="/#{x['sku']}">Comprar online con Mercado Pago</a>
-<ul class="c"><li>Garantía 30 días</li><li>Envíos a todo el país: Correo Argentino, OCA, Vía Cargo o el que necesites</li><li>Todos los medios de pago y cuotas</li><li>Retiro en Salta 1577, Ciudad de Mendoza</li></ul>
+<ul class="c">{"<li><b>Producto usado</b></li>" if usado else ""}<li>Garantía 30 días</li><li>Envíos a todo el país: Correo Argentino, OCA, Vía Cargo o el que necesites</li><li>Todos los medios de pago y cuotas</li><li>Retiro en Salta 1577, Ciudad de Mendoza</li></ul>
 {('<h2>Características</h2><table>' + ''.join(f'<tr><th>{E(k.strip())}</th><td>{E(v.strip())}</td></tr>' for k, v in attrs) + '</table>') if attrs else ''}
 {f'<h2>Descripción</h2><pre>{E(desc)}</pre>' if desc else ''}
 </main><footer style="max-width:960px;margin:24px auto;padding:16px;font-size:14px;color:#555;border-top:1px solid #ddd"><b>TecnoShow</b> · Salta 1577, Ciudad de Mendoza, Argentina · Lunes a viernes de 10 a 16 hs · Tel. y WhatsApp 261 418 9999 · tecnoshow@hotmail.com.ar<br><a href="/nosotros/">Quiénes somos</a> · <a href="/envios/">Envíos</a> · <a href="/devoluciones/">Cambios, devoluciones y garantía</a> · <a href="/medios-de-pago/">Medios de pago</a> · <a href="/terminos/">Términos y condiciones</a> · <a href="/privacidad/">Privacidad</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tecnoshow%20Salta%201577%20Mendoza&amp;query_place_id=ChIJR26k8CEJfpYRD_7q823Gb1I">Opiniones de clientes en Google</a></footer></body></html>"""
     os.makedirs(os.path.join(OUT, s), exist_ok=True); open(os.path.join(OUT, s, 'index.html'), 'w', encoding='utf-8').write(page)
     urls.append(f"{SITE}/p/{s}/")
     if p and stock and imgs:
-        gfeed.append([x['sku'], x['nombre'].strip()[:150], re.sub(r'\s+', ' ', desc or x['nombre'])[:4900], 'in_stock', 'new',
+        gfeed.append([x['sku'], x['nombre'].strip()[:150], re.sub(r'\s+', ' ', desc or x['nombre'])[:4900], 'in_stock', 'used' if usado else 'new',
                       f'{(pa or p):.2f} ARS', f'{SITE}/p/{s}/', (CDN + x['sku'] + '.jpg') if x['sku'] in FIMG else imgs[0].replace('-F.webp', '-F.jpg'),
                       ','.join(u.replace('-F.webp', '-F.jpg') for u in imgs[1:6]), (x.get('marca') or 'TecnoShow').strip()[:70],
                       x.get('categoria', ''), 'no', f'{p:.2f} ARS' if pa else ''])

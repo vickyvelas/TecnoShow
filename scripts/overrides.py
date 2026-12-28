@@ -5,14 +5,28 @@ PUB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'public')
 try: OV = json.load(open(os.path.join(PUB, 'overrides.json')))
 except Exception: OV = {}
 p = os.path.join(PUB, 'catalogo-ml.json'); C = json.load(open(p)); n = 0
+PRECIO_ML = {x['sku']: x.get('precio') for x in C}
 for x in C:
     o = OV.get(x['sku'])
     if not o: continue
     for k in ('nombre', 'precio', 'precio_anterior', 'stock', 'descripcion', 'imagenes'):
         if k in o and o[k] not in (None, ''): x[k] = o[k]
+    if o.get('stock') == 'No': x['agotado'] = 'Sí'  # agotado a mano: le gana también a la planilla
     n += 1
 json.dump(C, open(p, 'w'), ensure_ascii=False)
 print(n, 'productos con cambios de /masteredit')
+
+# --- Promos: el precio de la web nunca puede ser menor que la promo más cara del mismo producto ---
+from promos_precio import corregir
+for sku, nombre, antes, ahora, promo in corregir(C, json.load(open(os.path.join(PUB, 'promos.json'))), PRECIO_ML):
+    print(f'OJO promo más cara que la web: {nombre} ({sku}): {antes} -> {ahora} (promo {promo})')
+
+# --- Usados: se marcan solos por el título, más los que no lo dicen en el título ---
+import re
+USADOS = {'MLA4044653628'}  # Bandeja Pioneer PL-Z85
+for x in C:
+    if x['sku'] in USADOS or re.search(r'\busad[oa]s?\b', x.get('nombre', ''), re.I): x['condicion'] = 'Usado'
+json.dump(C, open(p, 'w'), ensure_ascii=False)
 
 # --- Limpieza automática del catálogo para la web (auditoría QA) ---
 import re

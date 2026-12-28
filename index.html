@@ -123,6 +123,8 @@ main .wrap{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;paddi
 .thumb .tag{z-index:1}
 .thumb .tag{position:absolute;left:8px;top:8px;font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:3px;background:var(--night);color:#fff}
 .thumb .tag.out{background:#5b5873;opacity:1}
+.thumb .tag.us{top:auto;bottom:8px;background:#0b6b5c}
+.reel-t.agot img{opacity:.45;filter:grayscale(1)}.reel-t.agot span{bottom:auto;top:42%;left:0;right:0;padding:8px 0;background:#5b5873;text-align:center;font-weight:700;font-size:14px;display:block}
 .cbody{padding:12px 14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .ctitle{font-size:14px;line-height:1.3;color:var(--fg);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
 .rating{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px}
@@ -843,7 +845,7 @@ function priceHTML(p,big){
 }
 function card(p){
   return `<a class="card${p.a?"":" out"}" href="#${p.slug}" data-id="${p.slug}">
-    <div class="thumb" data-i="0">${logoP(p)?`<span class="bmark"><img src="${logoP(p)}" alt="${esc(p.b)}" loading="lazy"></span>`:""}${p.ph&&p.ph[0]?`<img src="${esc(p.ph[0])}" alt="${esc(p.t)}" loading="lazy" decoding="async">`:""}${p.a?"":'<span class="tag out">Sin stock · Consultar</span>'}${p.of&&p.a?'<span class="tag of">OFERTA</span>':""}${p.ph&&p.ph.length>1?`<button class="tnav prev" data-nav="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="tnav next" data-nav="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="tdots">${p.ph.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</span>`:""}</div>
+    <div class="thumb" data-i="0">${logoP(p)?`<span class="bmark"><img src="${logoP(p)}" alt="${esc(p.b)}" loading="lazy"></span>`:""}${p.ph&&p.ph[0]?`<img src="${esc(p.ph[0])}" alt="${esc(p.t)}" loading="lazy" decoding="async">`:""}${p.a?"":'<span class="tag out">Sin stock · Consultar</span>'}${p.us&&p.a?'<span class="tag us">USADO</span>':""}${p.of&&p.a?'<span class="tag of">OFERTA</span>':""}${p.ph&&p.ph.length>1?`<button class="tnav prev" data-nav="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button class="tnav next" data-nav="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="tdots">${p.ph.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join("")}</span>`:""}</div>
     <div class="cbody">
       <div class="ctitle">${esc(p.t)}</div>
       ${p.r?`<div class="rating"><b>${p.r.toFixed(1)}</b><span class="stars">${stars(p.r)}</span>${p.s?`<span>+${p.s} vendidos</span>`:""}</div>`:(p.s?`<div class="rating">+${p.s} vendidos</div>`:"")}
@@ -1017,7 +1019,7 @@ function renderProduct(id){
     <div class="pinfo">
       <h1>${esc(p.t)}</h1>
       <div class="bline">${logoP(p)?`<span class="bmark st"><img src="${logoP(p)}" alt="${esc(p.b)}"></span>`:""}<small>Cód. ${esc(SKUV[p.id]||p.id)}</small>${p.s?`<small class="vend">+${p.s} vendidos</small>`:""}${p.r?`<small><b>${p.r.toFixed(1)}</b> <span class="stars">${stars(p.r)}</span></small>`:""}</div>
-      <div class="tags"><span>Nuevo</span><span>Garantía 30 días</span></div>
+      <div class="tags"><span>${p.us?"Usado":"Nuevo"}</span><span>Garantía 30 días</span></div>
       ${p.a&&p.p?`<div class="paybox">
         <div class="po"><b>Tarjeta o Mercado Pago</b>${p.pp&&p.pp>p.p*1.03?`<s>${fmt(p.pp)}</s>`:""}<div class="pbig">${fmt(p.p)}</div><span>Pagalo en cuotas con todas las tarjetas</span></div>
         <div class="po best"><b>Transferencia <em>Mejor precio</em></b><div class="pbig">${fmt(Math.round(p.p*0.9))}</div><span>10% OFF comprando por WhatsApp</span></div>
@@ -1204,16 +1206,16 @@ const fixP=a=>a.map(x=>{for(const k of ["img","mini","video","poster"])if(typeof
 const pPromos=fetch(RAWP+"/promos.json?"+Math.floor(Date.now()/3e5)).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch("promos.json").then(r=>r.ok?r.json():[])).then(fixP).catch(()=>[]);
 function promoProd(x){const ps=(x.productos||[]).map(id=>byId[id]).filter(Boolean);if(!ps.length)return {t:x.titulo,p:x.precio,pp:0,a:true,ph:[],d:x.desc||"",at:[],id:"TecnoPromo",slug:"",_ps:[]};
   const p0=ps[0],ml=ps.reduce((a,q)=>a+(q.p||0),0);
-  return {...p0,t:x.titulo||p0.t,p:x.precio,pp:ml>x.precio*1.03?ml:0,a:true,ph:ps.flatMap(q=>(q.ph||[]).slice(0,ps.length>1?3:6)),
+  return {...p0,t:x.titulo||p0.t,p:x.precio,pp:ml>x.precio*1.03?ml:0,a:!ps.some(q=>q.ag),ph:ps.flatMap(q=>(q.ph||[]).slice(0,ps.length>1?3:6)),
     r:ps.length>1?0:p0.r,d:ps.length>1?ps.map(q=>q.t).join(" + ")+". "+(p0.d||""):p0.d,at:ps.length>1?[]:p0.at,_ps:ps}}
-function promosRow(){const l=PROMOS.map((x,i)=>[x,i]).filter(([x])=>promoProd(x));if(!l.length)return "";
+function promosRow(){const l=PROMOS.map((x,i)=>[x,i]).filter(([x])=>promoProd(x)).sort((a,b)=>promoProd(b[0]).a-promoProd(a[0]).a);if(!l.length)return "";
   return `<section class="reels tpromo" aria-label="TecnoPromos"><div class="reels-h"><h2>⚡ TecnoPromos</h2><small>Precios especiales por tiempo limitado</small></div>
-  <div class="reel-row">${l.map(([x,i])=>`<button class="reel-t" data-promo="${i}" aria-label="Ver promo: ${esc(x.titulo)}"><img src="${esc(x.mini||x.img)}" alt="TecnoPromo ${esc(x.titulo)}" loading="lazy"></button>`).join("")}</div></section>`}
+  <div class="reel-row">${l.map(([x,i])=>`<button class="reel-t${promoProd(x).a?"":" agot"}" data-promo="${i}" aria-label="Ver promo: ${esc(x.titulo)}"><img src="${esc(x.mini||x.img)}" alt="TecnoPromo ${esc(x.titulo)}" loading="lazy">${promoProd(x).a?"":"<span>AGOTADO</span>"}</button>`).join("")}</div></section>`}
 let pmi=-1;
 function abrirPromo(i){const n=PROMOS.length;if(!n)return;pmi=(i+n)%n;const x=PROMOS[pmi],p=promoProd(x);if(!p)return abrirPromo(pmi+1);
   document.querySelector(".reelv-box").classList.remove("h");soltar($("#rvF"));
   $("#rvF").innerHTML=x.video?`<video class="promo-fl" src="${esc(x.video)}" poster="${esc(x.img)}" autoplay muted loop playsinline controlslist="nodownload" oncontextmenu="return false"></video>`:`<img class="promo-fl" src="${esc(x.img)}" alt="TecnoPromo ${esc(x.titulo)}">`;
-  $("#rvI").innerHTML=infoProd(p,`<span class="ip-promo">⚡ TECNOPROMO</span>`).replace(/<em>[^<]*con transferencia<\/em>/,"<em>Precio especial TecnoPromo</em>").replace("Vi%20el%20video%20de%3A%20","Vi%20la%20TecnoPromo%20de%3A%20").replace(/<a href="#[^"]*" class="ip-go">Ver producto<\/a>/,p._ps.length?`<a href="#${p._ps[0].slug}" class="ip-go">Ver producto</a>`:"").replace("%20(TecnoPromo)","");
+  $("#rvI").innerHTML=infoProd(p,`<span class="ip-promo">${p.a?"⚡ TECNOPROMO":"AGOTADO"}</span>`).replace(/<em>[^<]*con transferencia<\/em>/,"<em>Precio especial TecnoPromo</em>").replace("Vi%20el%20video%20de%3A%20","Vi%20la%20TecnoPromo%20de%3A%20").replace(/<a href="#[^"]*" class="ip-go">Ver producto<\/a>/,p._ps.length?`<a href="#${p._ps[0].slug}" class="ip-go">Ver producto</a>`:"").replace("%20(TecnoPromo)","");
   $("#rvP").hidden=$("#rvN").hidden=n<2;$("#rvP").onclick=()=>abrirPromo(pmi-1);$("#rvN").onclick=()=>abrirPromo(pmi+1);
   $("#rv").hidden=false;document.body.style.overflow="hidden"}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-promo]");if(!t)return;e.preventDefault();abrirPromo(+t.dataset.promo)});
@@ -1249,7 +1251,7 @@ function infoProd(p,extra){
    ${fotos.length?`<div class="ip-fotos"><img class="ip-main" src="${fotos[0]}" alt="${esc(p.t)}"><div class="ip-th">${fotos.map((f,k)=>`<img src="${f}" alt="" data-ipk="${k}"${k?"":' class="on"'}>`).join("")}</div></div>`:""}
    <b class="ip-t">${esc(p.t)}</b>
    ${p.r?`<small>${p.r.toFixed(1)} ★${p.s?" · +"+p.s+" vendidos":""}</small>`:""}
-   ${p.a&&p.p?`<div class="ip-pr">${p.pp?`<s>${fmt(p.pp)}</s>`:""}<span>${fmt(p.p)}</span><em>${fmt(Math.round(p.p*.9))} con transferencia</em></div>`:`<small>Consultá disponibilidad</small>`}
+   ${p.a&&p.p?`<div class="ip-pr">${p.pp?`<s>${fmt(p.pp)}</s>`:""}<span>${fmt(p.p)}</span><em>${fmt(Math.round(p.p*.9))} con transferencia</em></div>`:`<small>Sin stock por ahora. Escribinos y te avisamos cuando reingresa.</small>`}
    ${d?`<p class="ip-d">${esc(d.slice(0,320))}${d.length>320?"…":""}</p>`:""}
    ${(p.at||[]).length?`<ul class="ip-at">${p.at.slice(0,5).map(([k,v])=>`<li><span>${esc(k)}</span>${esc(v)}</li>`).join("")}</ul>`:""}
    <div class="ip-bt"><a href="#${p.slug}" class="ip-go">Ver producto</a><a href="${wa}" target="_blank" rel="noopener" class="ip-wa">${waIcon} Consultar por WhatsApp</a></div></div>`;
@@ -1354,7 +1356,7 @@ const LOCALES={"1o7Ky3H5L0wjTrDzRBD125rqrWL9lk6TS":"/productos/dicroica-rgb/1.jp
 const foto=u=>{const m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/drive\.google\.com\/.*[?&]id=([\w-]+)/);return m?(LOCALES[m[1]]||`https://drive.google.com/thumbnail?id=${m[1]}&sz=w800`):u};
 function aItem(f,i){
   const g=k=>String(f[k]??"").trim();const t=g("nombre");if(!t)return null;
-  const o={id:g("sku")||("prod-"+i),t,p:num(g("precio")),a:hayStock(g("stock"))};
+  const o={id:g("sku")||("prod-"+i),t,p:num(g("precio")),a:g("agotado")?0:hayStock(g("stock"))};if(g("agotado"))o.ag=1;if(/^usad/i.test(g("condicion"))||/\busad[oa]s?\b/i.test(t))o.us=1;
   const pp=num(g("precio_anterior"));if(pp>o.p&&o.p)o.pp=pp;
   o.of=/^(s|x|1|oferta)/i.test(norm(g("oferta")))||!!o.pp?1:0;
   // Ofertas: se les bajó 20%; si no está cargado el precio anterior, se calcula

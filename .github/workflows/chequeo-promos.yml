@@ -1,0 +1,13 @@
+name: Aviso - promo más cara que la web
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [public/promos.json, public/overrides.json, public/catalogo-ml.json]
+permissions: {contents: read}
+jobs:
+  chequeo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/promos_precio.py
