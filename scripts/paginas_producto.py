@@ -73,6 +73,7 @@ for x in cat:
     usados.add(s)
     p = int(float(x.get('precio') or 0)); stock = x.get('stock', 'Sí') != 'No'
     pa = int(float(x.get('precio_anterior') or 0)); pa = pa if pa > p > 0 else 0
+    pt = int(float(x.get('precio_transferencia') or 0)); pt = pt if 0 < pt < p else round(p * .9)
     imgs = [u for u in re.split(r'[\s,]+', x.get('imagenes', '')) if u.startswith('http')][:6]
     desc = (x.get('descripcion') or '').strip()
     corta = re.sub(r'\s+', ' ', desc)[:155] or f"{x['nombre']} en TecnoShow Mendoza. Garantía 30 días, envíos a todo el país, cuotas."
@@ -97,7 +98,7 @@ for x in cat:
 <div class="pv"><div>{f'<img class="big" src="{E(imgs[0])}" alt="{E(x["nombre"])}">' if imgs else ''}
 {'<div class="th">' + ''.join(f'<button{" class=on" if i == 0 else ""} aria-label="Foto {i + 1}"><img src="{E(u)}" alt=""></button>' for i, u in enumerate(imgs)) + '</div>' if len(imgs) > 1 else ''}</div>
 <div><h1>{E(x['nombre'])}</h1><span class="tag{' us' if usado else ''}">{'Producto usado' if usado else 'Nuevo'}</span><span class="tag">Garantía 30 días</span>
-{f'<p class="pr">{"<s class=ant>" + precio(pa) + "</s> " if pa else ""}{precio(p)}</p><p class="cu">Con tarjeta o Mercado Pago, en cuotas</p><p class="tr"><b>{precio(round(p * .9))}</b>10% OFF pagando por transferencia</p>' if p and stock else '<p><b>Sin stock por ahora.</b> Escribinos y te avisamos cuando reingresa.</p>'}
+{f'<p class="pr">{"<s class=ant>" + precio(pa) + "</s> " if pa else ""}{precio(p)}</p><p class="cu">Con tarjeta o Mercado Pago, en cuotas</p><p class="tr"><b>{precio(pt)}</b>{round((1 - pt / p) * 100)}% OFF pagando por transferencia</p>' if p and stock else '<p><b>Sin stock por ahora.</b> Escribinos y te avisamos cuando reingresa.</p>'}
 {f'<button class="b mp" data-mp="{x["sku"]}">Pagar con Mercado Pago</button>' if p and stock else ''}<a class="b wa" href="https://wa.me/{WA}?text={msg}">{'Comprar por WhatsApp' if p and stock else 'Consultar por WhatsApp'}</a>
 <ul class="li"><li>Envíos a todo el país: Correo Argentino, OCA, Vía Cargo o el que necesites</li><li>Todos los medios de pago y cuotas</li><li>Retiro en Salta 1577, Ciudad de Mendoza</li></ul></div></div>
 {('<h2>Características</h2><table>' + ''.join(f'<tr><th>{E(k.strip())}</th><td>{E(v.strip())}</td></tr>' for k, v in attrs) + '</table>') if attrs else ''}

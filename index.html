@@ -839,7 +839,7 @@ function priceHTML(p,big){
   if(!p.p) return `<div class="ask">Consultar precio</div>`;
   let h="";
   if(p.pp&&p.pp>p.p*1.03) h+=`<div class="prev">${fmt(p.pp)}<span class="off">${Math.round((1-p.p/p.pp)*100)}% OFF</span></div>`;
-  h+=`<div class="price">${fmt(Math.round(p.p*0.9))}</div><div class="pt"><span>Transferencia</span><em>10% OFF</em></div>`;
+  h+=`<div class="price">${fmt(ptr(p))}</div><div class="pt"><span>Transferencia</span><em>${pct(p)}% OFF</em></div>`;
   h+=`<div class="pcard">${fmt(p.p)} con tarjeta</div><div class="pills"><em class="cuo">Cuotas con tarjeta</em></div><div class="envio">Envíos a todo el país</div>`;
   return h;
 }
@@ -1024,7 +1024,7 @@ function renderProduct(id){
       <div class="tags"><span>${p.us?"Usado":"Nuevo"}</span><span>Garantía 30 días</span></div>
       ${p.a&&p.p?`<div class="paybox">
         <div class="po"><b>Tarjeta o Mercado Pago</b>${p.pp&&p.pp>p.p*1.03?`<s>${fmt(p.pp)}</s>`:""}<div class="pbig">${fmt(p.p)}</div><span>Pagalo en cuotas con todas las tarjetas</span></div>
-        <div class="po best"><b>Transferencia <em>Mejor precio</em></b><div class="pbig">${fmt(Math.round(p.p*0.9))}</div><span>10% OFF comprando por WhatsApp</span></div>
+        <div class="po best"><b>Transferencia <em>Mejor precio</em></b><div class="pbig">${fmt(ptr(p))}</div><span>${pct(p)}% OFF comprando por WhatsApp</span></div>
       </div>`:priceHTML(p)}
       ${p.a?"":`<p style="margin:0;color:var(--muted);font-size:14px">Por ahora no tenemos stock de este producto. Escribinos y te avisamos cuando reingresa o te ofrecemos una alternativa.</p>`}
       <div class="buy2">
@@ -1254,7 +1254,7 @@ function infoProd(p,extra){
    ${fotos.length?`<div class="ip-fotos"><img class="ip-main" src="${fotos[0]}" alt="${esc(p.t)}"><div class="ip-th">${fotos.map((f,k)=>`<img src="${f}" alt="" data-ipk="${k}"${k?"":' class="on"'}>`).join("")}</div></div>`:""}
    <b class="ip-t">${esc(p.t)}</b>
    ${p.r?`<small>${p.r.toFixed(1)} ★${p.s?" · +"+p.s+" vendidos":""}</small>`:""}
-   ${p.a&&p.p?`<div class="ip-pr">${p.pp?`<s>${fmt(p.pp)}</s>`:""}<span>${fmt(p.p)}</span><em>${fmt(Math.round(p.p*.9))} con transferencia</em></div>`:`<small>Sin stock por ahora. Escribinos y te avisamos cuando reingresa.</small>`}
+   ${p.a&&p.p?`<div class="ip-pr">${p.pp?`<s>${fmt(p.pp)}</s>`:""}<span>${fmt(p.p)}</span><em>${fmt(ptr(p))} con transferencia</em></div>`:`<small>Sin stock por ahora. Escribinos y te avisamos cuando reingresa.</small>`}
    ${d?`<p class="ip-d">${esc(d.slice(0,320))}${d.length>320?"…":""}</p>`:""}
    ${(p.at||[]).length?`<ul class="ip-at">${p.at.slice(0,5).map(([k,v])=>`<li><span>${esc(k)}</span>${esc(v)}</li>`).join("")}</ul>`:""}
    <div class="ip-bt"><a href="#${p.slug}" class="ip-go">Ver producto</a><a href="${wa}" target="_blank" rel="noopener" class="ip-wa">${waIcon} Consultar por WhatsApp</a></div></div>`;
@@ -1354,6 +1354,7 @@ function categoria(cat,sub,nombre){
   const t=norm(sub+" "+nombre);for(const [c,k] of REGLAS)if(k.some(x=>t.includes(x)))return c;
   const c=norm(cat);if(c.startsWith("audio"))return "Parlantes y amplificación";if(c.startsWith("ilumin"))return "Iluminación";if(c.startsWith("video"))return "Video y pantallas";if(c.startsWith("acces"))return "Accesorios";return "Otros";
 }
+const ptr=p=>p.pt||Math.round(p.p*0.9),pct=p=>Math.round((1-ptr(p)/p.p)*100);
 const num=v=>{const s=String(v??"").replace(/[^0-9.,]/g,"").replace(/\./g,"").replace(",",".");const n=Math.round(parseFloat(s));return n>0?n:0};
 const hayStock=v=>{const s=norm(String(v??"")).trim();if(!s)return 1;if(/^(0|no|sin stock|agotado|consultar)$/.test(s))return 0;const n=parseFloat(s);return isNaN(n)||n>0?1:0};
 const LOCALES={"1o7Ky3H5L0wjTrDzRBD125rqrWL9lk6TS":"/productos/dicroica-rgb/1.jpg","1oVqchlAYhQ9NyCJHcELfDEuVh0g3F_3B":"/productos/dicroica-rgb/2.jpg","1QP4AkAEWpybMxnKjOf2b1OoxjvG_iver":"/productos/dicroica-rgb/3.jpg","1cX_eYZOQY8fvtovzAE2kXdZYPoy5uCcW":"/productos/dicroica-rgb/4.jpg","1fvVHjhCjwPjs3mr-RTs23vExQ1ruoUyU":"/productos/dicroica-rgb/5.jpg"};
@@ -1362,6 +1363,7 @@ function aItem(f,i){
   const g=k=>String(f[k]??"").trim();const t=g("nombre");if(!t)return null;
   const o={id:g("sku")||("prod-"+i),t,p:num(g("precio")),a:g("agotado")?0:hayStock(g("stock"))};if(g("agotado"))o.ag=1;if(/^usad/i.test(g("condicion"))||/\busad[oa]s?\b/i.test(t))o.us=1;
   const pp=num(g("precio_anterior"));if(pp>o.p&&o.p)o.pp=pp;
+  const pt=num(g("precio_transferencia"));if(pt&&o.p&&pt<o.p)o.pt=pt;
   o.of=/^(s|x|1|oferta)/i.test(norm(g("oferta")))||!!o.pp?1:0;
   // Ofertas: se les bajó 20%; si no está cargado el precio anterior, se calcula
   if(o.of&&!o.pp&&o.p)o.pp=Math.round(o.p/0.8);
