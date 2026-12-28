@@ -1613,5 +1613,95 @@
   ],
   "precio": 169999,
   "titulo": "Splitter DMX PLS Litecraft DD-4U - Precio especial"
+ },
+ {
+  "img": "/promos/157-apogee-h8-potencia.jpg",
+  "mini": "/promos/157-apogee-h8-potencia-mini.jpg",
+  "productos": [
+   "MLA2060456476"
+  ],
+  "precio": 499999,
+  "titulo": "Apogee H-8 600W"
+ },
+ {
+  "img": "/promos/158-lexsen-lxa900-potencia.jpg",
+  "mini": "/promos/158-lexsen-lxa900-potencia-mini.jpg",
+  "productos": [
+   "MLA1475736875"
+  ],
+  "precio": 449999,
+  "titulo": "Lexsen LXA-900"
+ },
+ {
+  "img": "/promos/159-behringer-studio50usb-monitores.jpg",
+  "mini": "/promos/159-behringer-studio50usb-monitores-mini.jpg",
+  "productos": [
+   "MLA1387726027"
+  ],
+  "precio": 449999,
+  "titulo": "Behringer STUDIO 50USB"
+ },
+ {
+  "img": "/promos/160-pioneer-dm40bt-monitores.jpg",
+  "mini": "/promos/160-pioneer-dm40bt-monitores-mini.jpg",
+  "productos": [
+   "MLA4078535476"
+  ],
+  "precio": 799999,
+  "titulo": "Pioneer DJ DM-40BT"
+ },
+ {
+  "img": "/promos/161-apogee-u22h-microfonos-inalambricos.jpg",
+  "mini": "/promos/161-apogee-u22h-microfonos-inalambricos-mini.jpg",
+  "productos": [
+   "MLA1374598219"
+  ],
+  "precio": 399999,
+  "titulo": "Apogee U22H"
+ },
+ {
+  "img": "/promos/162-gbr-laser-legend-2w-app.jpg",
+  "mini": "/promos/162-gbr-laser-legend-2w-app-mini.jpg",
+  "productos": [
+   "MLA3810987888"
+  ],
+  "precio": 599999,
+  "titulo": "GBR LÁSER LEGEND 2W"
+ },
+ {
+  "img": "/promos/163-gbr-beamer-7r-platinum-250.jpg",
+  "mini": "/promos/163-gbr-beamer-7r-platinum-250-mini.jpg",
+  "productos": [
+   "MLA1371716202"
+  ],
+  "precio": 799999,
+  "titulo": "GBR BEAMER 7R"
+ },
+ {
+  "img": "/promos/164-gbr-verti-power-beam-wash.jpg",
+  "mini": "/promos/164-gbr-verti-power-beam-wash-mini.jpg",
+  "productos": [
+   "MLA1371716644"
+  ],
+  "precio": 329999,
+  "titulo": "GBR VERTI POWER"
+ },
+ {
+  "img": "/promos/165-acme-moonflower-led7875.jpg",
+  "mini": "/promos/165-acme-moonflower-led7875-mini.jpg",
+  "productos": [
+   "MLA2472347578"
+  ],
+  "precio": 499999,
+  "titulo": "Acme LED-7875"
+ },
+ {
+  "img": "/promos/166-yamaha-dm3-consola-digital.jpg",
+  "mini": "/promos/166-yamaha-dm3-consola-digital-mini.jpg",
+  "productos": [
+   "MLA4239947644"
+  ],
+  "precio": 4299999,
+  "titulo": "Yamaha DM3"
  }
 ]
