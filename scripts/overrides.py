@@ -12,6 +12,8 @@ for x in C:
     for k in ('nombre', 'precio', 'precio_anterior', 'stock', 'descripcion', 'imagenes'):
         if k in o and o[k] not in (None, ''): x[k] = o[k]
     if o.get('stock') == 'No': x['agotado'] = 'Sí'  # agotado a mano: le gana también a la planilla
+    # agotado 'ml': agotado mientras Mercado Libre no lo tenga activo; cuando vuelve a ML, vuelve solo a la web
+    if o.get('agotado') == 'ml' and x.get('stock') != 'Sí': x['agotado'] = 'Sí'
     n += 1
 json.dump(C, open(p, 'w'), ensure_ascii=False)
 print(n, 'productos con cambios de /masteredit')

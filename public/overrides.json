@@ -1,7 +1,8 @@
 {
  "MLA2964418550": {
   "imagenes": "https://tecnoshow.com.ar/fotos/MLA2964418550-1796913675356.jpg, https://http2.mlstatic.com/D_NQ_NP_2X_956811-MLA117913345175_092026-F.webp, https://http2.mlstatic.com/D_NQ_NP_2X_605235-MLA80826039137_112024-F.webp, https://http2.mlstatic.com/D_NQ_NP_2X_673230-MLA80380796851_112024-F.webp, https://http2.mlstatic.com/D_NQ_NP_2X_855585-MLA107261598674_032026-F.webp",
-  "editado": "2026-12-10T14:42:27.502Z"
+  "editado": "2026-12-28T16:10:00.000Z",
+  "agotado": "ml"
  },
  "MLA728671035": {
   "descripcion": "Consola mezcladora analógica Mackie 1642-VLZ3 de 16 canales, pensada tanto para sonido en vivo como para grabación. Preamplificadores Mackie Onyx de bajo ruido, ecualización por canal, subgrupos, envíos auxiliares para monitores y efectos, y construcción robusta para uso intensivo. Ideal para bandas, iglesias, salones y estudios.\n\n✔ Garantía de 30 días · Envíos a todo el país · Retiro en el local (Salta 1577, Mendoza) · Consultas por WhatsApp al 261 418 9999.",
@@ -292,7 +293,9 @@
  },
  "MLA1368820723": {
   "precio": "999999",
-  "precio_anterior": "1049999"
+  "precio_anterior": "1049999",
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
  },
  "MLA3112009144": {
   "precio": "749999",
@@ -335,7 +338,8 @@
  "MLA3690635472": {
   "precio": "494999",
   "precio_anterior": "549998",
-  "editado": "2026-12-23T15:27:52.251Z"
+  "editado": "2026-12-28T16:10:00.000Z",
+  "agotado": "ml"
  },
  "MLA2060456476": {
   "precio": "508198",
@@ -476,8 +480,8 @@
  },
  "MLA2104049287": {
   "precio": "2749999",
-  "editado": "2026-12-28T15:20:00.000Z",
-  "stock": "No"
+  "editado": "2026-12-28T16:10:00.000Z",
+  "agotado": "ml"
  },
  "MLA2104048141": {
   "precio": "879999",
@@ -768,11 +772,232 @@
   "editado": "2026-12-23T15:33:44.300Z"
  },
  "MLA833882337": {
-  "precio": "699999",
-  "editado": "2026-12-28T15:20:00.000Z"
+  "precio": "679999",
+  "editado": "2026-12-28T16:10:00.000Z"
  },
  "MLA4078535476": {
   "precio": "799999",
   "editado": "2026-12-28T15:20:00.000Z"
+ },
+ "MLA622097598": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA740522372": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA855594852": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA863514932": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA869878438": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA882839377": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA910203979": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA910207137": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1374646603": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1379059665": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1475698623": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1476834955": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1654729744": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1736363211": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1746955625": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1796387645": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1803987817": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1812415281": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1902205327": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA2014051161": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA2055217473": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA2104022039": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA3278570456": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA3286758718": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA3360477120": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA3403677680": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA3635559978": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA3664216086": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA3690635530": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA3746527800": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA3783751350": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA4018412342": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1767882725": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1785762711": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1961131243": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA2019007577": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA3112406376": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA3153064944": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA3205745502": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA3337516044": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA3605556954": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA3769870472": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1977412473": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA897566129": {
+  "agotado": "ml",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA2710899114": {
+  "stock": "Sí",
+  "precio": "866248",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1895849705": {
+  "stock": "Sí",
+  "precio": "41578",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA2790962174": {
+  "stock": "Sí",
+  "precio": "3464998",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1407849336": {
+  "stock": "Sí",
+  "precio": "92398",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA2143686433": {
+  "stock": "Sí",
+  "precio": "219998",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA2143907049": {
+  "stock": "Sí",
+  "precio": "43998",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA626199504": {
+  "stock": "Sí",
+  "precio": "635248",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA746763918": {
+  "stock": "Sí",
+  "precio": "69298",
+  "editado": "2026-12-28T16:10:00.000Z"
+ },
+ "MLA1144344501": {
+  "stock": "Sí",
+  "precio": "19633",
+  "editado": "2026-12-28T16:10:00.000Z"
  }
 }
