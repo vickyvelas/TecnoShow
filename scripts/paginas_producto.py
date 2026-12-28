@@ -29,6 +29,42 @@ def slug(t):
 def precio(n): return '$ ' + f'{int(n):,}'.replace(',', '.')
 
 E = html.escape
+# slugs de todos los productos (los relacionados los necesitan antes de escribir las páginas)
+SLUG, _v = {}, set()
+for x in cat:
+    if not x.get('nombre') or x['sku'] in ocultos: continue
+    s = slug(x['nombre'])
+    if s in _v: s = s + '-' + x['sku'].lower()
+    _v.add(s); SLUG[x['sku']] = s
+numv = lambda v: int(re.sub(r'\D', '', str(v)) or 0)
+GRUPO = {}
+for x in cat:
+    if x['sku'] in SLUG and x.get('stock') != 'No' and float(x.get('precio') or 0) and 'http' in x.get('imagenes', ''):
+        for k in {(x.get('categoria'), x.get('subcategoria')), (x.get('categoria'), None)}: GRUPO.setdefault(k, []).append(x)
+for g in GRUPO.values(): g.sort(key=lambda x: (-numv(x.get('vendidos')), -float(x['precio'])))
+def relacionados(x):
+    out, vistos = [], {x['nombre'].lower()}
+    for k in ((x.get('categoria'), x.get('subcategoria')), (x.get('categoria'), None)):
+        for y in GRUPO.get(k, []):
+            if y['sku'] != x['sku'] and y['nombre'].lower() not in vistos and len(out) < 6: out.append(y); vistos.add(y['nombre'].lower())
+    return out
+MENU = [('Audio', 'Parlantes y amplificación'), ('Iluminación', 'Iluminación'), ('DJ', 'DJ y consolas'), ('Micrófonos', 'Micrófonos'),
+        ('Auriculares', 'Auriculares'), ('Humo', 'Máquinas de humo'), ('Soportes', 'Soportes, fundas y estructuras'), ('Cables', 'Cables y conectores')]
+NAV = '<a href="/?ofertas=1">Ofertas</a>' + ''.join(f'<a href="/?c={slug(c)}">{t}</a>' for t, c in MENU) + '<a href="/?marketplace=1">Marketplace</a>'
+CSS = """*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1b1930;background:#f5f5f8;line-height:1.45}a{color:inherit}
+.top{background:#fff}.top>div,main,.nav>div{max-width:1120px;margin:auto;padding:12px 16px}.top>div{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.top img{height:42px;display:block}
+.top form{flex:1;min-width:210px;display:flex}.top input{flex:1;min-width:0;border:1px solid #cfcde0;border-right:0;border-radius:8px 0 0 8px;padding:11px 14px;font:inherit}.top form button{border:0;border-radius:0 8px 8px 0;background:#5b35e0;color:#fff;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}
+.nav{background:#1d1a30;color:#fff}.nav>div{display:flex;gap:20px;overflow-x:auto;padding:10px 16px;white-space:nowrap;font-size:15px}.nav a{text-decoration:none}
+.mig{font-size:14px;color:#5d5a72;margin:4px 0 14px}.pv{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;background:#fff;border-radius:14px;padding:22px}
+.big{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px}.th{display:flex;gap:8px;overflow-x:auto;margin-top:10px}.th button{flex:none;width:66px;height:66px;padding:2px;border:1px solid #ddd;border-radius:8px;background:#fff;cursor:pointer}.th button.on{border:2px solid #5b35e0}.th img{width:100%;height:100%;object-fit:contain}
+h1{font-size:25px;line-height:1.25;margin:0 0 10px}h2{font-size:20px;margin:30px 0 12px}.tag{display:inline-block;font-size:13px;border:1px solid #cfcde0;border-radius:20px;padding:3px 11px;margin-right:6px}.tag.us{background:#0b6b5c;border-color:#0b6b5c;color:#fff}
+.ant{color:#6b6880;font-size:16px}.pr{font-size:32px;font-weight:750;margin:2px 0 0}.cu{color:#5d5a72;font-size:14px;margin:0}.tr{background:#e7f6ec;color:#0a5c2b;border-radius:10px;padding:12px 14px;margin:14px 0}.tr b{font-size:21px;display:block}
+.b{display:block;width:100%;text-align:center;border:0;border-radius:10px;padding:14px;font:inherit;font-weight:650;text-decoration:none;margin-top:10px;cursor:pointer}.mp{background:#0077b6;color:#fff}.wa{background:#12813f;color:#fff}
+.li{list-style:none;padding:0;margin:18px 0 0;font-size:15px}.li li{padding:9px 0;border-top:1px solid #ececf2}table{border-collapse:collapse;width:100%;background:#fff;border-radius:10px;overflow:hidden}td,th{border-bottom:1px solid #ececf2;padding:9px 12px;text-align:left;font-size:15px;vertical-align:top}th{width:38%;font-weight:600}pre{white-space:pre-wrap;font:inherit;background:#fff;border-radius:10px;padding:16px;margin:0}
+.rel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.rel a{background:#fff;border-radius:10px;padding:10px;text-decoration:none;font-size:14px}.rel img{width:100%;aspect-ratio:1;object-fit:contain}.rel span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:6px 0}.rel b{font-size:16px}
+@media(max-width:820px){.pv{grid-template-columns:minmax(0,1fr);padding:14px;gap:16px}.rel{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:21px}.top form{order:3;flex-basis:100%}}"""
+JS = """document.querySelectorAll('.th button').forEach(function(b){b.onclick=function(){document.querySelector('.big').src=b.firstChild.src;document.querySelectorAll('.th button').forEach(function(x){x.classList.toggle('on',x===b)})}});
+var m=document.querySelector('[data-mp]');if(m)m.onclick=function(){var t=m.textContent;m.disabled=true;m.textContent='Abriendo Mercado Pago…';fetch('/api/pago',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:m.dataset.mp,qty:1})}).then(function(r){return r.json()}).then(function(d){if(!d.url)throw 0;location.href=d.url}).catch(function(){m.disabled=false;m.textContent=t;location.href='/#'+m.dataset.mp})}"""
 usados, urls, gfeed = set(), [], []
 for x in cat:
     if not x.get('nombre') or x['sku'] in ocultos: continue
@@ -47,23 +83,28 @@ for x in cat:
     usado = x.get('condicion') == 'Usado'
     ld['offers']['itemCondition'] = 'https://schema.org/' + ('UsedCondition' if usado else 'NewCondition')
     if x.get('marca'): ld['brand'] = {"@type": "Brand", "name": x['marca']}
+    rel = relacionados(x)
     msg = urllib.request.quote(f"Hola TecnoShow! Quería consultar por: {x['nombre']} ({x['sku']})")
     page = f"""<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(x['nombre'])} | TecnoShow Mendoza</title><meta name="description" content="{E(corta)}">
 <link rel="canonical" href="{SITE}/p/{s}/"><meta property="og:title" content="{E(x['nombre'])}"><meta property="og:image" content="{E(imgs[0] if imgs else SITE + '/logo.png')}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script>
-<style>body{{font-family:system-ui,sans-serif;margin:0;color:#1d1d1f;background:#fafafa}}main{{max-width:960px;margin:auto;padding:16px}}
-header{{background:#111;padding:10px 16px}}header a{{color:#fff;font-weight:700;text-decoration:none}}.g{{display:flex;gap:8px;overflow-x:auto}}.g img{{height:260px;background:#fff;border-radius:8px}}
-.pr{{font-size:28px;font-weight:700}}.tr{{color:#0a7d32}}.b{{display:inline-block;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:6px 6px 0 0}}
-.wa{{background:#25d366;color:#fff}}.st{{background:#111;color:#fff}}ul.c{{padding-left:18px}}table{{border-collapse:collapse;width:100%;background:#fff}}td,th{{border-bottom:1px solid #eee;padding:6px;text-align:left;font-size:14px}}pre{{white-space:pre-wrap;font:inherit}}</style>
-<script defer src="/_vercel/insights/script.js"></script></head><body><header><a href="/">TecnoShow</a></header><main>
-<h1>{E(x['nombre'])}</h1><div class="g">{''.join(f'<img src="{E(u)}" alt="{E(x["nombre"])}" loading="lazy">' for u in imgs)}</div>
-{f'<p class="pr">{"<s style=font-size:.6em;color:#888>" + precio(pa) + "</s> " if pa else ""}{precio(p)}{" <b style=font-size:.5em;background:#e00;color:#fff;padding:2px 6px;border-radius:4px>PROMO</b>" if pa else ""}</p><p class="tr">{precio(round(p * .9))} pagando por transferencia (10% OFF)</p>' if p and stock else '<p><b>Sin stock por ahora.</b> Consultanos por reingreso.</p>'}
-<a class="b wa" href="https://wa.me/{WA}?text={msg}">Consultar por WhatsApp</a><a class="b st" href="/#{x['sku']}">Comprar online con Mercado Pago</a>
-<ul class="c">{"<li><b>Producto usado</b></li>" if usado else ""}<li>Garantía 30 días</li><li>Envíos a todo el país: Correo Argentino, OCA, Vía Cargo o el que necesites</li><li>Todos los medios de pago y cuotas</li><li>Retiro en Salta 1577, Ciudad de Mendoza</li></ul>
+<link rel="icon" href="/logo.png"><style>{CSS}</style>
+<script defer src="/_vercel/insights/script.js"></script></head><body>
+<header class="top"><div><a href="/"><img src="/logo.png" alt="TecnoShow, inicio"></a><form action="/" role="search"><input name="q" placeholder="Buscar productos, marcas y más" aria-label="Buscar productos"><button>Buscar</button></form></div></header>
+<nav class="nav" aria-label="Categorías"><div>{NAV}</div></nav><main>
+<p class="mig"><a href="/">Inicio</a> › <a href="/?c={slug(x.get('categoria') or '')}">{E(x.get('categoria') or 'Productos')}</a></p>
+<div class="pv"><div>{f'<img class="big" src="{E(imgs[0])}" alt="{E(x["nombre"])}">' if imgs else ''}
+{'<div class="th">' + ''.join(f'<button{" class=on" if i == 0 else ""} aria-label="Foto {i + 1}"><img src="{E(u)}" alt=""></button>' for i, u in enumerate(imgs)) + '</div>' if len(imgs) > 1 else ''}</div>
+<div><h1>{E(x['nombre'])}</h1><span class="tag{' us' if usado else ''}">{'Producto usado' if usado else 'Nuevo'}</span><span class="tag">Garantía 30 días</span>
+{f'<p class="pr">{"<s class=ant>" + precio(pa) + "</s> " if pa else ""}{precio(p)}</p><p class="cu">Con tarjeta o Mercado Pago, en cuotas</p><p class="tr"><b>{precio(round(p * .9))}</b>10% OFF pagando por transferencia</p>' if p and stock else '<p><b>Sin stock por ahora.</b> Escribinos y te avisamos cuando reingresa.</p>'}
+{f'<button class="b mp" data-mp="{x["sku"]}">Pagar con Mercado Pago</button>' if p and stock else ''}<a class="b wa" href="https://wa.me/{WA}?text={msg}">{'Comprar por WhatsApp' if p and stock else 'Consultar por WhatsApp'}</a>
+<ul class="li"><li>Envíos a todo el país: Correo Argentino, OCA, Vía Cargo o el que necesites</li><li>Todos los medios de pago y cuotas</li><li>Retiro en Salta 1577, Ciudad de Mendoza</li></ul></div></div>
 {('<h2>Características</h2><table>' + ''.join(f'<tr><th>{E(k.strip())}</th><td>{E(v.strip())}</td></tr>' for k, v in attrs) + '</table>') if attrs else ''}
 {f'<h2>Descripción</h2><pre>{E(desc)}</pre>' if desc else ''}
-</main><footer style="max-width:960px;margin:24px auto;padding:16px;font-size:14px;color:#555;border-top:1px solid #ddd"><b>TecnoShow</b> · Salta 1577, Ciudad de Mendoza, Argentina · Lunes a viernes de 10 a 16 hs · Tel. y WhatsApp 261 418 9999 · tecnoshow@hotmail.com.ar<br><a href="/nosotros/">Quiénes somos</a> · <a href="/envios/">Envíos</a> · <a href="/devoluciones/">Cambios, devoluciones y garantía</a> · <a href="/medios-de-pago/">Medios de pago</a> · <a href="/terminos/">Términos y condiciones</a> · <a href="/privacidad/">Privacidad</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tecnoshow%20Salta%201577%20Mendoza&amp;query_place_id=ChIJR26k8CEJfpYRD_7q823Gb1I">Opiniones de clientes en Google</a></footer></body></html>"""
+{'<h2>También te puede interesar</h2><div class="rel">' + ''.join(f'<a href="/p/{SLUG[y["sku"]]}/"><img src="{E(re.split(r"[ ,]+", y["imagenes"].strip())[0])}" alt="" loading="lazy"><span>{E(y["nombre"])}</span><b>{precio(float(y["precio"]))}</b></a>' for y in rel) + '</div>' if rel else ''}
+<script>{JS}</script>
+</main><footer style="max-width:1120px;margin:24px auto;padding:16px;font-size:14px;color:#555;border-top:1px solid #ddd"><b>TecnoShow</b> · Salta 1577, Ciudad de Mendoza, Argentina · Lunes a viernes de 10 a 16 hs · Tel. y WhatsApp 261 418 9999 · tecnoshow@hotmail.com.ar<br><a href="/nosotros/">Quiénes somos</a> · <a href="/envios/">Envíos</a> · <a href="/devoluciones/">Cambios, devoluciones y garantía</a> · <a href="/medios-de-pago/">Medios de pago</a> · <a href="/terminos/">Términos y condiciones</a> · <a href="/privacidad/">Privacidad</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Tecnoshow%20Salta%201577%20Mendoza&amp;query_place_id=ChIJR26k8CEJfpYRD_7q823Gb1I">Opiniones de clientes en Google</a></footer></body></html>"""
     os.makedirs(os.path.join(OUT, s), exist_ok=True); open(os.path.join(OUT, s, 'index.html'), 'w', encoding='utf-8').write(page)
     urls.append(f"{SITE}/p/{s}/")
     if p and stock and imgs:
