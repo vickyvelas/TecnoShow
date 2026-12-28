@@ -50,7 +50,7 @@ def relacionados(x):
     return out
 MENU = [('Audio', 'Parlantes y amplificación'), ('Iluminación', 'Iluminación'), ('DJ', 'DJ y consolas'), ('Micrófonos', 'Micrófonos'),
         ('Auriculares', 'Auriculares'), ('Humo', 'Máquinas de humo'), ('Soportes', 'Soportes, fundas y estructuras'), ('Cables', 'Cables y conectores')]
-NAV = '<a href="/?ofertas=1">Ofertas</a>' + ''.join(f'<a href="/?c={slug(c)}">{t}</a>' for t, c in MENU) + '<a href="/?usados=1">Usados</a>'
+NAV = '<a href="/?ofertas=1">Ofertas</a>' + ''.join(f'<a href="/?c={slug(c)}">{t}</a>' for t, c in MENU) + '<a href="/?marketplace=1">Marketplace</a>'
 CSS = """*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#1b1930;background:#f5f5f8;line-height:1.45}a{color:inherit}
 .top{background:#fff}.top>div,main,.nav>div{max-width:1120px;margin:auto;padding:12px 16px}.top>div{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.top img{height:42px;display:block}
 .top form{flex:1;min-width:210px;display:flex}.top input{flex:1;min-width:0;border:1px solid #cfcde0;border-right:0;border-radius:8px 0 0 8px;padding:11px 14px;font:inherit}.top form button{border:0;border-radius:0 8px 8px 0;background:#5b35e0;color:#fff;padding:0 16px;font:inherit;font-weight:600;cursor:pointer}
