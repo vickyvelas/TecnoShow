@@ -141,6 +141,8 @@ for x in cat:
                       f'{(pa or p):.2f} ARS', f'{SITE}/p/{s}/', (CDN + x['sku'] + '.jpg') if x['sku'] in FIMG else imgs[0].replace('-F.webp', '-F.jpg'),
                       ','.join(u.replace('-F.webp', '-F.jpg') for u in imgs[1:6]), (x.get('marca') or 'TecnoShow').strip()[:70],
                       x.get('categoria', ''), 'no', f'{p:.2f} ARS' if pa else '', col])
+try: exec(open(os.path.join(D, 'paginas_uso.py'), encoding='utf-8').read())  # páginas por uso; suma sus direcciones al sitemap
+except Exception as e: print('páginas por uso: error', repr(e))
 with open(os.path.join(PUB, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     f.write(f'  <url><loc>{SITE}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>\n')

@@ -48,5 +48,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/h/:codigo((?!agotados\\.json$)[^/]+)",
+      "destination": "/h/index.html"
+    }
   ]
 }

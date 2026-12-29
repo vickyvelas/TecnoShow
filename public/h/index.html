@@ -1,0 +1,21 @@
+<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>TecnoPromo | TecnoShow Mendoza</title><link rel="icon" href="/logo.png">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0d0b1c;color:#fff;line-height:1.4}main{max-width:900px;margin:auto;padding:14px 16px 28px;display:grid;gap:18px}.lg{height:38px;background:#fff;border-radius:8px;padding:5px 10px}
+.fl{width:100%;border-radius:14px;display:block;aspect-ratio:9/16;object-fit:contain;background:#17142b}h1{font-size:23px;line-height:1.25;margin:0 0 6px}.pr{font-size:36px;font-weight:800;margin:0 0 4px}.no{background:#3a2130;border-radius:10px;padding:12px;margin:0 0 6px}.b{display:block;text-align:center;border-radius:12px;padding:16px;font-weight:700;font-size:17px;text-decoration:none;margin-top:12px;color:#fff}.wa{background:#12813f}.v{border:2px solid #6d6a8c}.d{color:#c9c6dd;font-size:15px;margin:18px 0 0}.d a{color:#fff}@media(min-width:760px){main{grid-template-columns:minmax(0,380px) 1fr;align-items:start}header{grid-column:1/-1}}</style>
+<script defer src="/_vercel/insights/script.js"></script></head><body><main><header><a href="/"><img class="lg" src="/logo.png" alt="TecnoShow, ir a la tienda"></a></header><div id="f"></div><div id="i"><h1>Cargando la promo…</h1></div></main>
+<script>
+// Página de cada flyer: /h/177. Lee promos.json en vivo, así que un flyer nuevo funciona sin publicar la web de nuevo.
+(async()=>{const R="https://raw.githubusercontent.com/vickyvelas/TecnoShow/main/public",$=s=>document.querySelector(s),cod=decodeURIComponent(location.pathname.split("/").filter(Boolean)[1]||"");
+const j=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject()),nom=x=>x.img.split("/").pop().replace(/\.\w+$/,"");
+const [L,no]=await Promise.all([j(R+"/promos.json?"+Math.floor(Date.now()/3e5)).catch(()=>j("/promos.json")).catch(()=>[]),j("/h/agotados.json").catch(()=>[])]);
+const x=L.find(p=>nom(p)===cod)||L.find(p=>nom(p).split("-")[0]===cod&&/^\d+$/.test(cod));
+const I=$("#i");I.textContent="";const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s)e.textContent=s;I.append(e);return e};
+const wa=t=>"https://wa.me/5492614189999?text="+encodeURIComponent(t);
+if(!x){el("h1","","Esta promo ya terminó");el("p","","Pero tenemos otras. Mirá las ofertas de hoy o escribinos.");el("a","b wa","Escribir por WhatsApp").href=wa("Hola TecnoShow! Qué promos tienen hoy?");el("a","b v","Ver la tienda").href="/?ofertas=1";return}
+const t=x.titulo.replace(/\s*[–-]\s*TecnoPromo\s*$/i,""),ag=(x.productos||[]).some(s=>no.includes(s));document.title=t+" | TecnoShow Mendoza";
+const im=new Image;im.className="fl";im.alt="Flyer: "+t;im.src=x.img.startsWith("/")?R+x.img:x.img;$("#f").append(im);
+el("h1","",t);if(ag)el("p","no","Agotado por ahora. Escribinos y te avisamos cuando vuelve a entrar.");else if(x.precio)el("p","pr","$ "+Number(x.precio).toLocaleString("es-AR"));
+el("a","b wa",ag?"Avisame cuando entre":"Lo quiero, escribir por WhatsApp").href=wa((ag?"Hola TecnoShow! Avisame cuando vuelva a entrar: ":"Hola TecnoShow! Vi la promo en Instagram y la quiero: ")+t);
+(x.productos||[]).slice(0,5).forEach((s,k,a)=>el("a","b v",a.length>1?"Ver producto "+(k+1):"Ver el producto").href="/#"+s);
+el("p","d","Salta 1577, Ciudad de Mendoza. Lunes a viernes de 10 a 16. Envíos a todo el país.")})();
+</script></body></html>

@@ -1,0 +1,130 @@
+"""Páginas por uso ("luces para fiestas en Mendoza"), para lo que la gente busca en Google.
+Lo ejecuta paginas_producto.py (usa sus variables). Productos, stock y precios salen solos del catálogo."""
+def _es(x, *p): return any(re.search(q, x['nombre'], re.I) for q in p)
+_ilu = lambda x: x['categoria'] == 'Iluminación'
+_par = lambda x: x['categoria'] == 'Parlantes y amplificación'
+_mic = lambda x: x['categoria'] == 'Micrófonos'
+_dj = lambda x: x['categoria'] == 'DJ y consolas'
+_hum = lambda x: x['categoria'] == 'Máquinas de humo'
+f_tachos = lambda x: _ilu(x) and _es(x, r'\btacho', r'bañador led compacto') and not _es(x, r'par[aá]bola', r'z[oó]calo')
+f_laser = lambda x: _ilu(x) and _es(x, r'^(luz )?l[aá]ser', r'^efecto led', r'^spiro') and not _es(x, 'puntero')
+f_bola = lambda x: _es(x, r'^esfera', r'^motor.*(bola|esfera)', r'^pin spot')
+f_maq = lambda x: _hum(x) and _es(x, r'^m[aá]quina', r'^pistola')
+f_liq = lambda x: _hum(x) and _es(x, r'^l[ií]quido', r'^pack \d l[ií]quido')
+f_cab = lambda x: _ilu(x) and _es(x, r'^cabezal', r'^movil moving') 
+f_activo = lambda x: _par(x) and _es(x, r'^(bafle|parlante|jbl).*(activo|potenciado)') and not _es(x, r'subwoofer', r'pasivo woofer', r'^parlante.*pasivo')
+f_bater = lambda x: _par(x) and re.search(r'bater[ií]a|recargable', x['nombre'] + ' ' + (x.get('descripcion') or '') + ' ' + (x.get('caracteristicas') or ''), re.I) and _es(x, r'port[aá]til', 'bater[ií]a') and not _es(x, 'mini mp3', '^caja')
+f_sub = lambda x: _par(x) and _es(x, r'subwoofer', r'sublow', r'sub ?array') and _es(x, 'activo', 'potenciad')
+f_cons = lambda x: _dj(x) and _es(x, r'^(consola|mezcladora|mixer)') and not _es(x, 'para dj', 'mixer kg4', 'dmx')
+f_inal = lambda x: _mic(x) and _es(x, r'^(set|par|kit|micr[oó]fono|sistema).*(inal[aá]mbric|uhf)') and not _es(x, 'para inalambricos')
+f_dina = lambda x: _mic(x) and _es(x, r'din[aá]mic', r'\bsm58', r'pro ?33') and not _es(x, 'inal[aá]mbric', 'uhf')
+f_vinc = lambda x: _mic(x) and _es(x, 'vincha', 'solapero', 'corbatero') and not _es(x, 'celular', r'\bpc\b', '^soporte')
+f_contr = lambda x: _es(x, r'ddj', r'xdj', r'^controlador dj')
+f_aur = lambda x: x['categoria'] == 'Auriculares' and _es(x, r'^auricular') and not _es(x, 'gamer', 'miniplug')
+f_plato = lambda x: _es(x, r'^(pioneer|bandeja).*(plx|bandeja giradisco)')
+f_placa = lambda x: _dj(x) and _es(x, r'^(interfaz|placa de|behringer um)')
+f_cond = lambda x: _mic(x) and _es(x, 'condens') and not _es(x, 'soporte', 'cuello')
+f_monit = lambda x: _es(x, r'^monitor(es)? .*estudio')
+f_dmx = lambda x: _es(x, r'^(consola|controlador|interface).*dmx')
+USOS = [
+ dict(u='luces-para-fiestas-mendoza', t='Luces para fiestas en Mendoza', d='Luces LED, láser, bola espejada y máquinas de humo para cumpleaños, 15 y casamientos. Asesoramiento en el centro de Mendoza y envíos a todo el país.',
+  l='Para que una fiesta se vea bien no hace falta comprar todo. Con dos o cuatro tachos de color, un efecto y un poco de humo ya cambia el ambiente. Acá te contamos por dónde empezar.',
+  g=[('Tachos LED: el color del salón', 'Son la base. Pintan paredes, mesa y pista. Para un living o quincho alcanzan dos; para un salón, conviene pensar en cuatro o más, repartidos en las esquinas.', f_tachos),
+     ('Láser y efectos: el movimiento', 'Se ponen apuntando a la pista. Muchos se mueven solos con la música. El láser va siempre por arriba de la altura de los ojos.', f_laser),
+     ('Bola espejada', 'El clásico. Necesita un motor que la haga girar y una luz puntual que le pegue.', f_bola),
+     ('Máquinas de humo', 'El humo hace que los haces de luz se vean en el aire. Sin humo, el láser se ve solo donde pega.', f_maq)],
+  q=[('¿Qué compro primero si tengo poco presupuesto?', 'Dos tachos LED de color. Después sumás un efecto y, por último, el humo.'),
+     ('¿Hace falta una consola DMX?', 'No para empezar. Muchas luces traen modo automático y modo audiorrítmico. La consola sirve cuando querés manejar todo junto.')]),
+ dict(u='sonido-para-iglesias-mendoza', t='Sonido para iglesias en Mendoza', d='Bafles activos, consolas, micrófonos y cables para iglesias y templos. Te ayudamos a elegir según el tamaño del salón. Envíos a todo el país.',
+  l='En una iglesia lo más importante es que la palabra se entienda en todos los bancos. Después viene la música. Por eso conviene elegir primero micrófonos y bafles, y dejar la consola para cuando sepas cuántos canales necesitás.',
+  g=[('Micrófonos de vincha para predicar', 'Dejan las manos libres y mantienen siempre la misma distancia a la boca.', lambda x: f_vinc(x) and _es(x, 'inal[aá]mbric')),
+     ('Micrófonos inalámbricos de mano', 'Para quien canta, lee o da testimonio.', lambda x: f_inal(x) and not _es(x, 'vincha')),
+     ('Bafles activos', 'Ya traen el amplificador adentro: enchufás, conectás la consola y listo. Van delante de los micrófonos, para evitar el acople.', f_activo),
+     ('Consolas', 'Contá los micrófonos e instrumentos que se usan juntos y sumá algunos canales de más: esa es la medida que necesitás.', f_cons),
+     ('Micrófonos con cable para coro e instrumentos', 'Rinden mucho, no usan pilas y son más económicos.', f_dina)],
+  q=[('¿Por qué se acopla el sonido?', 'Casi siempre porque el micrófono está delante del bafle o muy cerca. Poné los bafles más adelante que los micrófonos y bajá los que no se usan.'),
+     ('¿Cuántos micrófonos necesito?', 'Uno para quien predica, uno para quien dirige y uno por cada voz o instrumento que quieras reforzar.')]),
+ dict(u='equipos-para-dj-mendoza', t='Equipos para DJ en Mendoza', d='Controladores Pioneer DJ, auriculares, mixers y bafles para empezar o crecer como DJ. Retiro en el centro de Mendoza y envíos a todo el país.',
+  l='Para empezar necesitás tres cosas: un controlador, auriculares y dónde escucharte. La computadora o el celular ponen la música.',
+  g=[('Controladores', 'Uno de 2 canales alcanza para aprender y para tocar en fiestas. Fijate con qué programa trabaja antes de elegir.', f_contr),
+     ('Auriculares', 'Con ellos escuchás el tema que viene antes de que suene en la pista. Tienen que aislar bien.', f_aur),
+     ('Bandejas', 'Para tocar o escuchar vinilos.', f_plato),
+     ('Bafles activos', 'Se conectan directo al controlador, sin amplificador aparte.', f_activo)],
+  q=[('¿Puedo empezar sin experiencia?', 'Sí. Un controlador de 2 canales es el camino más usado para aprender.'),
+     ('¿Necesito una potencia?', 'Con bafles activos, no: ya la traen adentro.')]),
+ dict(u='parlantes-para-fiestas-mendoza', t='Parlantes para fiestas y eventos en Mendoza', d='Bafles potenciados con Bluetooth, parlantes con batería y subwoofers para fiestas, salones y eventos. Retiro en Mendoza y envíos a todo el país.',
+  l='La pregunta no es solo cuántos watts tiene. Importa cuánta gente va, si es adentro o al aire libre y si hay enchufe cerca.',
+  g=[('Con batería, para llevar a todos lados', 'Ideales para patio, plaza o clase de baile, donde no hay enchufe a mano.', f_bater),
+     ('Bafles potenciados', 'Para salones y fiestas más grandes. Al aire libre el sonido se pierde más, así que conviene ir a un equipo más grande o usar dos.', f_activo),
+     ('Subwoofers', 'Suman los graves que se sienten en el pecho. Se usan junto con los bafles, no en su lugar.', f_sub)],
+  q=[('¿Qué es la potencia RMS?', 'La que el parlante puede entregar de forma continua. Es la que sirve para comparar; la "pico" siempre es un número más alto.'),
+     ('¿Los puedo conectar al celular?', 'Los que tienen Bluetooth, sí. En cada producto figura si lo tiene.')]),
+ dict(u='maquinas-de-humo-mendoza', t='Máquinas de humo en Mendoza', d='Máquinas de humo de 400 a 2000 W y líquido, para fiestas, bandas y boliches. Retiro en el centro de Mendoza y envíos a todo el país.',
+  l='El humo es lo que hace visibles las luces. La potencia se elige por el tamaño del lugar: las chicas son para casas y quinchos; las de 900 W para arriba, para salones y escenarios.',
+  g=[('Máquinas de humo', 'Se calientan unos minutos antes de tirar el primer disparo. Muchas vienen con control remoto.', f_maq),
+     ('Líquido', 'Usá siempre líquido para máquina de humo. Otros líquidos la arruinan.', f_liq)],
+  q=[('¿Cada cuánto se limpia?', 'Si la usás seguido, conviene limpiarla de vez en cuando para que no se tape. Y no la guardes con líquido por meses.'),
+     ('¿Se puede usar en cualquier salón?', 'Preguntá antes: el humo puede activar los detectores de incendio. Y dejá siempre algo de ventilación.')]),
+ dict(u='microfonos-inalambricos-mendoza', t='Micrófonos inalámbricos en Mendoza', d='Micrófonos inalámbricos UHF de mano, vincha y corbateros para eventos, clases, iglesias y karaoke. Retiro en Mendoza y envíos a todo el país.',
+  l='De mano, de vincha o corbatero: cada uno sirve para algo distinto. Lo primero es saber si vas a cantar, hablar o moverte.',
+  g=[('De mano y sets dobles', 'Para cantar, animar o pasar de una persona a otra.', lambda x: f_inal(x) and not _es(x, 'vincha')),
+     ('De vincha y corbateros', 'Para profes, predicadores, guías y presentadores: dejan las manos libres.', f_vinc)],
+  q=[('¿Qué diferencia hay entre UHF y VHF?', 'Son bandas de frecuencia distintas. Los UHF son los más usados hoy en eventos.'),
+     ('¿Cómo evito que se corte?', 'Poné el receptor a la vista del micrófono, sin paredes en el medio, y arrancá cada evento con pilas nuevas o carga completa.')]),
+ dict(u='iluminacion-para-boliches-y-salones', t='Iluminación para boliches y salones de fiestas', d='Cabezales móviles, láser, tachos LED y consolas DMX para boliches, salones y escenarios. Asesoramiento en Mendoza y envíos a todo el país.',
+  l='Un salón o boliche trabaja todos los fines de semana, así que conviene pensar un equipo que crezca: base de tachos, cabezales para el movimiento y una consola que maneje todo.',
+  g=[('Cabezales móviles', 'Beam para haces finos en el aire, wash para bañar de color, spot para dibujos (gobos).', f_cab),
+     ('Láser y efectos', 'Dan el momento fuerte de la noche. Tienen que instalarse para que el haz no llegue a los ojos del público.', f_laser),
+     ('Tachos LED', 'El color de fondo de todo el salón.', f_tachos),
+     ('Consolas y control DMX', 'Con un solo cable en cadena manejás todas las luces desde un lugar.', f_dmx)],
+  q=[('¿Conviene comprar todo junto?', 'No hace falta. Si elegís luces con DMX desde el principio, después podés ir sumando y manejar todo desde la misma consola.'),
+     ('¿Qué necesito para conectar todo por DMX?', 'Luces con DMX, un control y cable DMX. Se conectan una detrás de otra y a cada una se le da su dirección.')]),
+ dict(u='home-studio-mendoza', t='Equipos para home studio en Mendoza', d='Placas de audio, micrófonos condenser y monitores para grabar en casa, podcast y streaming. Retiro en el centro de Mendoza y envíos a todo el país.',
+  l='Para grabar voz o guitarra en casa alcanza con una placa de audio, un micrófono y auriculares. Los monitores vienen después, cuando empezás a mezclar.',
+  g=[('Placas de audio', 'Conectan el micrófono y los instrumentos a la computadora. Para una persona alcanza con 1 o 2 entradas.', f_placa),
+     ('Micrófonos condenser', 'Captan más detalle que los dinámicos. Casi todos los XLR necesitan phantom de 48 V: fijate que la placa lo tenga.', f_cond),
+     ('Monitores de estudio', 'Suenan parejo, sin inflar los graves, para que la mezcla después funcione en cualquier parlante.', f_monit),
+     ('Auriculares', 'Para grabar sin que el sonido se meta en el micrófono, conviene que sean cerrados.', f_aur)],
+  q=[('¿Sirve un micrófono USB?', 'Para podcast, clases y streaming, sí: va directo a la computadora, sin placa.'),
+     ('¿Condenser o dinámico?', 'Si tu pieza es silenciosa, condenser. Si hay mucho ruido o eco, un dinámico cerca de la boca suele dar mejor resultado.')]),
+]
+CSS2 = CSS + """.ent{font-size:18px;max-width:70ch}.uso h2{margin-bottom:4px}.uso .sub{margin:0 0 12px;max-width:75ch}.rel.r4{grid-template-columns:repeat(4,minmax(0,1fr))}.cta{background:#1d1a30;color:#fff;border-radius:14px;padding:22px;margin:32px 0}.cta p{margin:0 0 4px}.cta .b{max-width:340px}.otros{display:flex;flex-wrap:wrap;gap:10px}.otros a{background:#fff;border-radius:20px;padding:9px 16px;text-decoration:none}@media(max-width:820px){.rel.r4{grid-template-columns:repeat(2,minmax(0,1fr))}.cta .b{max-width:none}}"""
+def _elige(f, usados, n=4):
+    r = [x for x in cat if x.get('sku') in SLUG and x.get('stock') != 'No' and float(x.get('precio') or 0) and 'http' in x.get('imagenes', '') and x.get('condicion') != 'Usado' and f(x)]
+    r.sort(key=lambda x: (-numv(x.get('vendidos')), float(x['precio'])))
+    out, v = [], set()
+    for x in r:
+        k = ' '.join(re.findall(r'[a-z]*\d+[a-z]*', x['nombre'].lower())[:2]) or x['nombre'].lower()[:22]
+        if x['sku'] in usados or k in v: continue
+        v.add(k); out.append(x)
+        if len(out) == n: break
+    usados.update(x['sku'] for x in out); return out
+for U in USOS:
+    us, H, items = set(), '', []
+    for h, p, f in U['g']:
+        s = _elige(f, us)
+        if not s: continue
+        items += s
+        H += f'<h2>{E(h)}</h2><p class="sub">{E(p)}</p><div class="rel r4">' + ''.join(f'<a href="/p/{SLUG[y["sku"]]}/"><img src="{E(re.split(r"[ ,]+", y["imagenes"].strip())[0])}" alt="{E(y["nombre"])}" loading="lazy"><span>{E(y["nombre"])}</span><b>{precio(float(y["precio"]))}</b></a>' for y in s) + '</div>'
+    url = f"{SITE}/{U['u']}/"
+    ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TecnoShow", "item": SITE + '/'}, {"@type": "ListItem", "position": 2, "name": U['t'], "item": url}]},
+          {"@context": "https://schema.org", "@type": "ItemList", "name": U['t'], "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/p/{SLUG[y['sku']]}/"} for i, y in enumerate(items)]}]
+    m = urllib.request.quote(f"Hola TecnoShow! Vi la página de {U['t'].lower()} y quería que me asesoren")
+    og = re.split(r'[ ,]+', items[0]['imagenes'].strip())[0] if items else SITE + '/logo.png'
+    pg = f"""<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(U['t'])} | TecnoShow</title><meta name="description" content="{E(U['d'])}"><link rel="canonical" href="{url}">
+<meta property="og:title" content="{E(U['t'])}"><meta property="og:description" content="{E(U['d'])}"><meta property="og:image" content="{E(og)}">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script>
+<link rel="icon" href="/logo.png"><style>{CSS2}</style><script defer src="/_vercel/insights/script.js"></script></head><body>
+<header class="top"><div><a href="/"><img src="/logo.png" alt="TecnoShow, inicio"></a><form action="/" role="search"><input name="q" placeholder="Buscar productos, marcas y más" aria-label="Buscar productos"><button>Buscar</button></form></div></header>
+<nav class="nav" aria-label="Categorías"><div>{NAV}</div></nav><main class="uso">
+<p class="mig"><a href="/">Inicio</a> › {E(U['t'])}</p><h1>{E(U['t'])}</h1><p class="ent">{E(U['l'])}</p>{H}
+<h2>Preguntas frecuentes</h2>{''.join(f'<p class="sub"><b>{E(a)}</b><br>{E(b)}</p>' for a, b in U['q'])}
+<div class="cta"><p><b>¿No sabés cuál te conviene?</b></p><p>Contanos el lugar, cuánta gente va y tu presupuesto. O vení a Salta 1577, Ciudad de Mendoza, de lunes a viernes de 10 a 16, y te asesoramos.</p><a class="b wa" href="https://wa.me/{WA}?text={m}">Consultar por WhatsApp</a></div>
+<h2>También buscan</h2><div class="otros">{''.join(f'<a href="/{o["u"]}/">{E(o["t"])}</a>' for o in USOS if o is not U)}</div>
+</main><footer style="max-width:1120px;margin:24px auto;padding:16px;font-size:14px;color:#555;border-top:1px solid #ddd"><b>TecnoShow</b> · Salta 1577, Ciudad de Mendoza, Argentina · Lunes a viernes de 10 a 16 hs · Tel. y WhatsApp 261 418 9999<br><a href="/envios/">Envíos</a> · <a href="/devoluciones/">Cambios, devoluciones y garantía</a> · <a href="/medios-de-pago/">Medios de pago</a></footer></body></html>"""
+    os.makedirs(os.path.join(PUB, U['u']), exist_ok=True); open(os.path.join(PUB, U['u'], 'index.html'), 'w', encoding='utf-8').write(pg)
+    urls.append(url)
+os.makedirs(os.path.join(PUB, 'h'), exist_ok=True)
+json.dump([x['sku'] for x in cat if x.get('stock') == 'No'], open(os.path.join(PUB, 'h', 'agotados.json'), 'w'))
+print(len(USOS), 'páginas por uso')
