@@ -12,6 +12,12 @@ f_bola = lambda x: _es(x, r'^esfera', r'^motor.*(bola|esfera)', r'^pin spot')
 f_maq = lambda x: _hum(x) and _es(x, r'^m[aá]quina', r'^pistola')
 f_liq = lambda x: _hum(x) and _es(x, r'^l[ií]quido', r'^pack \d l[ií]quido')
 f_cab = lambda x: _ilu(x) and _es(x, r'^cabezal', r'^movil moving') 
+f_lasbol = lambda x: _ilu(x) and _es(x, r'l[aá]ser', r'tornado', r'legend') and not _es(x, 'puntero', r'^efecto', r'^spiro', r'esfera', r'\bgem\b', r'vertigo', r'galaxy')
+f_cbeam = lambda x: _ilu(x) and _es(x, r'cabezal', r'moving', r'beamer', r'\bhalo\b') and _es(x, r'beam') and not _es(x, r'^l[aá]mpara')
+f_cab = lambda x: _ilu(x) and _es(x, r'^cabezal', r'^movil moving', r'^rack.*cabezal', r'^combo.*cabezal', r'cabezal (doble cara|m[oó]vil)') and not _es(x, r'^l[aá]mpara')
+f_efbol = lambda x: _ilu(x) and _es(x, r'^efecto', r'spiro', r'octobeam', r'moonflower', r'matrix', r'\bgem\b', r'galaxy', r'sunray', r'vertigo', r'gressor', r'mushtec', r'beamtec', r'cuatrotec', r'solar efecto', r'light team')
+f_tabol = lambda x: _ilu(x) and _es(x, r'\btacho', r'^spot .*led', r'^barra led', r'^barral', r'washer', r'^gbr par led', r'^kit .*spot') and not _es(x, 'negra')
+f_clas = lambda x: _ilu(x) and _es(x, r'^esfera', r'^motor.*(bola|esfera)', r'^pin spot', r'strob')
 f_activo = lambda x: _par(x) and _es(x, r'^(bafle|parlante|jbl).*(activo|potenciado)') and not _es(x, r'subwoofer', r'pasivo woofer', r'^parlante.*pasivo')
 f_bater = lambda x: _par(x) and re.search(r'bater[ií]a|recargable', x['nombre'] + ' ' + (x.get('descripcion') or '') + ' ' + (x.get('caracteristicas') or ''), re.I) and _es(x, r'port[aá]til', 'bater[ií]a') and not _es(x, 'mini mp3', '^caja')
 f_sub = lambda x: _par(x) and _es(x, r'subwoofer', r'sublow', r'sub ?array') and _es(x, 'activo', 'potenciad')
@@ -85,13 +91,18 @@ USOS = [
      ('De vincha y corbateros', 'Para profes, predicadores, guías y presentadores: dejan las manos libres.', f_vinc)],
   q=[('¿Qué diferencia hay entre UHF y VHF?', 'Son bandas de frecuencia distintas. Los UHF son los más usados hoy en eventos.'),
      ('¿Cómo evito que se corte?', 'Poné el receptor a la vista del micrófono, sin paredes en el medio, y arrancá cada evento con pilas nuevas o carga completa.')]),
- dict(u='iluminacion-para-boliches-y-salones', t='Iluminación para boliches y salones de fiestas', d='Cabezales móviles, láser, tachos LED y consolas DMX para boliches, salones y escenarios. Asesoramiento en Mendoza y envíos a todo el país.',
-  l='Un salón o boliche trabaja todos los fines de semana, así que conviene pensar un equipo que crezca: base de tachos, cabezales para el movimiento y una consola que maneje todo.',
-  g=[('Cabezales móviles', 'Beam para haces finos en el aire, wash para bañar de color, spot para dibujos (gobos).', f_cab),
-     ('Láser y efectos', 'Dan el momento fuerte de la noche. Tienen que instalarse para que el haz no llegue a los ojos del público.', f_laser),
-     ('Tachos LED', 'El color de fondo de todo el salón.', f_tachos),
-     ('Consolas y control DMX', 'Con un solo cable en cadena manejás todas las luces desde un lugar.', f_dmx)],
-  q=[('¿Conviene comprar todo junto?', 'No hace falta. Si elegís luces con DMX desde el principio, después podés ir sumando y manejar todo desde la misma consola.'),
+ dict(u='iluminacion-para-boliches-y-salones', t='Iluminación para boliches y salones de fiestas', d='Láser Tornado y Legend con app, cabezales beam, wash y spot, efectos LED, tachos, esferas y consolas DMX para boliches, salones y escenarios. Asesoramiento en Mendoza y envíos a todo el país.',
+  l='Un salón o boliche trabaja todos los fines de semana, así que conviene pensar un equipo que crezca: base de tachos, cabezales para el movimiento, láser para el momento fuerte y una consola que maneje todo.',
+  g=[('Láser show: Tornado, Legend y más', 'Los full color RGB dibujan logos, textos y animaciones. Muchos se manejan desde el celular con una app o con DMX/ILDA. Tienen que instalarse para que el haz no llegue a los ojos del público.', f_lasbol, 16),
+     ('Cabezales móviles beam', 'Haces finos y muy intensos que cortan el humo. Son los que hacen el show del boliche.', f_cbeam, 12),
+     ('Cabezales wash, spot y doble cara', 'Wash baña de color, spot proyecta dibujos (gobos) y los doble cara combinan efectos.', f_cab, 12),
+     ('Efectos LED', 'Derby, moonflower, octobeam y efectos 4 en 1: mucho movimiento con un solo equipo.', f_efbol, 12),
+     ('Tachos y barras LED', 'El color de fondo de todo el salón.', f_tabol, 8),
+     ('Esferas, estrobos y clásicos', 'La bola de espejos con pin spot nunca falla.', f_clas, 8),
+     ('Humo para que se vean los haces', 'Sin humo, los beam y el láser casi no se ven.', f_maq, 4),
+     ('Consolas y control DMX', 'Con un solo cable en cadena manejás todas las luces desde un lugar.', f_dmx, 8)],
+  q=[('¿Qué láser conviene para un boliche?', 'Para dibujar logos y animaciones, uno full color RGB con DMX o app, como los Tornado o Legend. Para salones chicos alcanza con uno de 1 a 3 W.'),
+     ('¿Conviene comprar todo junto?', 'No hace falta. Si elegís luces con DMX desde el principio, después podés ir sumando y manejar todo desde la misma consola.'),
      ('¿Qué necesito para conectar todo por DMX?', 'Luces con DMX, un control y cable DMX. Se conectan una detrás de otra y a cada una se le da su dirección.')]),
  dict(u='home-studio-mendoza', t='Equipos para home studio en Mendoza', d='Placas de audio, micrófonos condenser y monitores para grabar en casa, podcast y streaming. Retiro en el centro de Mendoza y envíos a todo el país.',
   l='Para grabar voz o guitarra en casa alcanza con una placa de audio, un micrófono y auriculares. Los monitores vienen después, cuando empezás a mezclar.',

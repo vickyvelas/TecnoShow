@@ -30,8 +30,16 @@ for sku, nombre, antes, ahora, promo in corregir(C, json.load(open(os.path.join(
 def _n(v):
     try: return int(float(re.sub(r'[^\d.]', '', str(v)) or 0))
     except ValueError: return 0
-import re
-subidos = 0
+import re, csv
+# Mínimo de Mercado Libre: el precio más barato del mismo modelo en ML (comparador, confianza Alta/Media).
+# La transferencia nunca puede quedar por debajo de ese mínimo.
+_k = lambda s: re.sub(r'[^a-z0-9]', '', str(s).lower())
+MIN_ML = {}
+try:
+    for r in csv.DictReader(open(os.path.join(PUB, '..', 'scripts', 'precios', 'precios.csv'), encoding='utf-8')):
+        if r.get('Confianza') in ('Alta', 'Media') and _n(r.get('Precio 1')): MIN_ML[_k(r['Producto'])] = _n(r['Precio 1'])
+except Exception as e: print('sin comparador de precios:', e)
+subidos = piso = 0
 for x in C:
     pw, ml = _n(x.get("precio")), _n(PRECIO_ML.get(x["sku"]))
     base = max(pw, ml)
@@ -41,9 +49,12 @@ for x in C:
         x['precio'] = str(base)
     else:
         x['precio'] = str(-(-base * 93 // 90000) * 1000 - 1)
+        mn = MIN_ML.get(_k(x.get('nombre')), 0)
+        if mn and round(_n(x['precio']) * 0.9) < mn:
+            x['precio'] = str(-(-mn * 10 // 9000) * 1000 - 1); piso += 1
     x['ajustado'] = '1'
     if _n(x.get('precio_anterior')) <= _n(x['precio']): x['precio_anterior'] = ''
-print(subidos, 'precios de la web subidos al de Mercado Libre')
+print(subidos, 'precios de la web subidos al de Mercado Libre;', piso, 'subidos para que la transferencia no quede bajo el mínimo de ML')
 json.dump(C, open(p, 'w'), ensure_ascii=False)
 
 # --- Usados: se marcan solos por el título, más los que no lo dicen en el título ---
