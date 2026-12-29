@@ -65,6 +65,33 @@ h1{font-size:25px;line-height:1.25;margin:0 0 10px}h2{font-size:20px;margin:30px
 @media(max-width:820px){.pv{grid-template-columns:minmax(0,1fr);padding:14px;gap:16px}.rel{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:21px}.top form{order:3;flex-basis:100%}}"""
 JS = """document.querySelectorAll('.th button').forEach(function(b){b.onclick=function(){document.querySelector('.big').src=b.firstChild.src;document.querySelectorAll('.th button').forEach(function(x){x.classList.toggle('on',x===b)})}});
 var m=document.querySelector('[data-mp]');if(m)m.onclick=function(){var t=m.textContent;m.disabled=true;m.textContent='Abriendo Mercado Pago…';fetch('/api/pago',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:m.dataset.mp,qty:1})}).then(function(r){return r.json()}).then(function(d){if(!d.url)throw 0;location.href=d.url}).catch(function(){m.disabled=false;m.textContent=t;location.href='/#'+m.dataset.mp})}"""
+# --- Google: descripción con los datos técnicos que ya están cargados, y color ---
+NOMBRE_COLOR = {'black': 'Negro', 'netgro': 'Negro', 'plata': 'Plateado'}
+COLORES = r'negr[oa]|blanc[oa]|gris|azul|roj[oa]|verde|platead[oa]|dorad[oa]|amarill[oa]|beige|rosa'
+UTILES = ['Modelo', 'Color', 'Color principal', 'Tipos de parlante', 'Tipos de filtros del parlante', 'Potencia de salida (RMS)', 'Potencia de salida', 'Potencia', 'Impedancia',
+          'Diámetro', 'Cantidad de canales', 'Respuesta en frecuencia', 'Conectores de entrada', 'Conectores de salida', 'Conector de entrada', 'Conector de salida', 'Tipo de conector',
+          'Tipos de micrófono', 'Patrones polares', 'Tipos de conexiones', 'Colores de la luz', 'Cantidad de luces LED', 'Modos de control', 'Ángulo de apertura del haz de luz',
+          'Con bluetooth', 'Largo del cable', 'Material', 'Peso máximo soportado', 'Altura máxima', 'Ancho', 'Largo', 'Altura', 'Profundidad', 'Peso']
+def color_google(x, at):
+    c = (at.get('Color principal') or at.get('Color') or '').strip()
+    c = NOMBRE_COLOR.get(c.lower(), c)
+    if not re.fullmatch(rf'(?:{COLORES})(?: (?:claro|oscuro))?', c, re.I):
+        m = re.search(rf'(?:color\s+({COLORES})\b|\b({COLORES})\s*$)', x['nombre'].strip(), re.I); c = (m[1] or m[2]) if m else ''  # solo si el título lo dice claro
+    c = re.sub(r'^(negr|blanc|roj|platead|dorad|amarill)a', r'\1o', c, flags=re.I)
+    return c[:1].upper() + c[1:].lower()
+def desc_google(x, desc, at, color):
+    # sin datos de contacto ni textos de venta: Google los penaliza en la descripción
+    d = re.sub(r'✔[^\n]*', ' ', desc); d = re.sub(r'\s+', ' ', d).strip() or x['nombre'].strip() + '.'
+    datos = []
+    for k in UTILES:
+        v = at.get(k, '').strip()
+        n = re.match(r'[\d.]+', v)
+        if not v or v.lower() in ('no', 'na', 'n/a') or re.match(r'0(\D|$)', v) or k.startswith('Color') and not k.startswith('Colores'): continue
+        if k == 'Respuesta en frecuencia' and not re.search(r'\d.*[-a–].*\d', v): continue
+        if k.startswith('Potencia') and n and float(n[0].rstrip('.')) > 6000: continue  # datos mal cargados en ML
+        datos.append(f'{k}: {v}')
+    if color: datos.insert(0, 'Color: ' + color)
+    return (d[:4000] + (' Ficha técnica: ' + '. '.join(datos) + '.' if datos else ''))[:4900]
 usados, urls, gfeed = set(), [], []
 for x in cat:
     if not x.get('nombre') or x['sku'] in ocultos: continue
@@ -109,10 +136,11 @@ for x in cat:
     os.makedirs(os.path.join(OUT, s), exist_ok=True); open(os.path.join(OUT, s, 'index.html'), 'w', encoding='utf-8').write(page)
     urls.append(f"{SITE}/p/{s}/")
     if p and stock and imgs:
-        gfeed.append([x['sku'], x['nombre'].strip()[:150], re.sub(r'\s+', ' ', desc or x['nombre'])[:4900], 'in_stock', 'used' if usado else 'new',
+        at = {k.strip(): v.strip() for k, v in attrs}; col = color_google(x, at)
+        gfeed.append([x['sku'], x['nombre'].strip()[:150], desc_google(x, desc, at, col), 'in_stock', 'used' if usado else 'new',
                       f'{(pa or p):.2f} ARS', f'{SITE}/p/{s}/', (CDN + x['sku'] + '.jpg') if x['sku'] in FIMG else imgs[0].replace('-F.webp', '-F.jpg'),
                       ','.join(u.replace('-F.webp', '-F.jpg') for u in imgs[1:6]), (x.get('marca') or 'TecnoShow').strip()[:70],
-                      x.get('categoria', ''), 'no', f'{p:.2f} ARS' if pa else ''])
+                      x.get('categoria', ''), 'no', f'{p:.2f} ARS' if pa else '', col])
 with open(os.path.join(PUB, 'sitemap.xml'), 'w') as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     f.write(f'  <url><loc>{SITE}/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>\n')
@@ -124,6 +152,6 @@ import csv
 with open(os.path.join(PUB, 'google-merchant.tsv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f, delimiter='\t')
     w.writerow(['id', 'title', 'description', 'availability', 'condition', 'price', 'link', 'image_link',
-                'additional_image_link', 'brand', 'product_type', 'identifier_exists', 'sale_price'])
+                'additional_image_link', 'brand', 'product_type', 'identifier_exists', 'sale_price', 'color'])
     w.writerows(gfeed)
 print(len(urls), 'páginas de producto,', len(gfeed), 'en google-merchant.tsv')
