@@ -143,7 +143,7 @@ USOS = [
   q=[('¿Cuántas luces necesito?', 'Para un living o quincho alcanzan dos. En un salón, repartí cuatro o más para que no queden zonas apagadas.'),
      ('¿Es peligrosa la luz negra?', 'No hay que mirarla fijo de cerca. Colgala por arriba de la altura de los ojos, como cualquier luz fuerte.')]),
 ]
-CSS2 = CSS + """.ent{font-size:18px;max-width:70ch}.uso h2{margin-bottom:4px}.uso .sub{margin:0 0 12px;max-width:75ch}.rel.r4{grid-template-columns:repeat(4,minmax(0,1fr))}.cta{background:#1d1a30;color:#fff;border-radius:14px;padding:22px;margin:32px 0}.cta p{margin:0 0 4px}.cta .b{max-width:340px}.otros{display:flex;flex-wrap:wrap;gap:10px}.otros a{background:#fff;border-radius:20px;padding:9px 16px;text-decoration:none}@media(max-width:820px){.rel.r4{grid-template-columns:repeat(2,minmax(0,1fr))}.cta .b{max-width:none}}"""
+CSS2 = CSS + """.ent{font-size:18px;max-width:70ch}.uso h2{margin-bottom:4px}.uso .sub{margin:0 0 12px;max-width:75ch}.car{position:relative;margin-bottom:8px}.rel.r4{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px 0 6px}.rel.r4::-webkit-scrollbar{display:none}.rel.r4 a{flex:0 0 calc((100% - 48px)/5);scroll-snap-align:start;min-width:0}.fl{position:absolute;top:38%;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);font-size:22px;line-height:1;cursor:pointer;color:#1b1930}.fl.l{left:-14px}.fl.r{right:-14px}.cta{background:#1d1a30;color:#fff;border-radius:14px;padding:22px;margin:32px 0}.cta p{margin:0 0 4px}.cta .b{max-width:340px}.otros{display:flex;flex-wrap:wrap;gap:10px}.otros a{background:#fff;border-radius:20px;padding:9px 16px;text-decoration:none}@media(max-width:820px){.rel.r4 a{flex-basis:calc((100% - 12px)/2.2)}.fl{display:none}.cta .b{max-width:none}}"""
 def _elige(f, usados, n=4):
     r = [x for x in cat if x.get('sku') in SLUG and x.get('stock') != 'No' and float(x.get('precio') or 0) and 'http' in x.get('imagenes', '') and x.get('condicion') != 'Usado' and f(x)]
     r.sort(key=lambda x: (-numv(x.get('vendidos')), float(x['precio'])))
@@ -160,7 +160,7 @@ for U in USOS:
         s = _elige(f, us, *n)
         if not s: continue
         items += s
-        H += f'<h2>{E(h)}</h2><p class="sub">{E(p)}</p><div class="rel r4">' + ''.join(f'<a href="/p/{SLUG[y["sku"]]}/"><img src="{E(re.split(r"[ ,]+", y["imagenes"].strip())[0])}" alt="{E(y["nombre"])}" loading="lazy"><span>{E(y["nombre"])}</span><b>{precio(float(y["precio"]))}</b></a>' for y in s) + '</div>'
+        H += f'<h2>{E(h)}</h2><p class="sub">{E(p)}</p><div class="car"><button class="fl l" aria-label="Anteriores" onclick="mv(this,-1)">‹</button><div class="rel r4">' + ''.join(f'<a href="/p/{SLUG[y["sku"]]}/"><img src="{E(re.split(r"[ ,]+", y["imagenes"].strip())[0])}" alt="{E(y["nombre"])}" loading="lazy"><span>{E(y["nombre"])}</span><b>{precio(float(y["precio"]))}</b></a>' for y in s) + '</div><button class="fl r" aria-label="Siguientes" onclick="mv(this,1)">›</button></div>'
     url = f"{SITE}/{U['u']}/"
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "TecnoShow", "item": SITE + '/'}, {"@type": "ListItem", "position": 2, "name": U['t'], "item": url}]},
           {"@context": "https://schema.org", "@type": "ItemList", "name": U['t'], "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/p/{SLUG[y['sku']]}/"} for i, y in enumerate(items)]}]
@@ -177,7 +177,7 @@ for U in USOS:
 <h2>Preguntas frecuentes</h2>{''.join(f'<p class="sub"><b>{E(a)}</b><br>{E(b)}</p>' for a, b in U['q'])}
 <div class="cta"><p><b>¿No sabés cuál te conviene?</b></p><p>Contanos el lugar, cuánta gente va y tu presupuesto. O vení a Salta 1577, Ciudad de Mendoza, de lunes a viernes de 10 a 16, y te asesoramos.</p><a class="b wa" href="https://wa.me/{WA}?text={m}">Consultar por WhatsApp</a></div>
 <h2>También buscan</h2><div class="otros">{''.join(f'<a href="/{o["u"]}/">{E(o["t"])}</a>' for o in USOS if o is not U)}</div>
-</main><footer style="max-width:1120px;margin:24px auto;padding:16px;font-size:14px;color:#555;border-top:1px solid #ddd"><b>TecnoShow</b> · Salta 1577, Ciudad de Mendoza, Argentina · Lunes a viernes de 10 a 16 hs · Tel. y WhatsApp 261 418 9999<br><a href="/envios/">Envíos</a> · <a href="/devoluciones/">Cambios, devoluciones y garantía</a> · <a href="/medios-de-pago/">Medios de pago</a></footer></body></html>"""
+</main><script>function mv(b,d){{const r=b.parentNode.querySelector('.rel');const w=r.clientWidth;if(d>0&&r.scrollLeft+w>=r.scrollWidth-5)r.scrollTo({{left:0}});else r.scrollBy({{left:d*w}})}}</script><footer style="max-width:1120px;margin:24px auto;padding:16px;font-size:14px;color:#555;border-top:1px solid #ddd"><b>TecnoShow</b> · Salta 1577, Ciudad de Mendoza, Argentina · Lunes a viernes de 10 a 16 hs · Tel. y WhatsApp 261 418 9999<br><a href="/envios/">Envíos</a> · <a href="/devoluciones/">Cambios, devoluciones y garantía</a> · <a href="/medios-de-pago/">Medios de pago</a></footer></body></html>"""
     os.makedirs(os.path.join(PUB, U['u']), exist_ok=True); open(os.path.join(PUB, U['u'], 'index.html'), 'w', encoding='utf-8').write(pg)
     urls.append(url)
 os.makedirs(os.path.join(PUB, 'h'), exist_ok=True)
