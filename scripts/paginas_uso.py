@@ -26,6 +26,20 @@ f_placa = lambda x: _dj(x) and _es(x, r'^(interfaz|placa de|behringer um)')
 f_cond = lambda x: _mic(x) and _es(x, 'condens') and not _es(x, 'soporte', 'cuello')
 f_monit = lambda x: _es(x, r'^monitor(es)? .*estudio')
 f_dmx = lambda x: _es(x, r'^(consola|controlador|interface).*dmx')
+_cab = lambda x: x['categoria'] == 'Cables y conectores'
+f_xlr = lambda x: _cab(x) and _es(x, r'^cable.*(xlr|canon|dmx)', r'^cable de micr') and not _es(x, 'mini ?plug', r'\brca')
+f_fxlr = lambda x: _cab(x) and _es(x, 'neutrik', 'speakon', r'^ficha plug', r'conector.*(xlr|canon)') and not _es(x, r'^cable')
+f_spk = lambda x: _cab(x) and _es(x, r'^cable.*speakon')
+f_rca = lambda x: _cab(x) and _es(x, r'^cable.*(rca|mini ?plug|plug)') and not _es(x, r'super video')
+f_rf = lambda x: _cab(x) and _es(x, r'\bbnc', r'\buhf', r'\bsma\b', r'\btnc')
+f_woof = lambda x: _par(x) and _es(x, r'^woofer', r'^parlante (woofer|leea woofer|selenium|jbl selenium|pasivo tecshow|tecshow|8 pulgadas|15 pulgadas|jahro)') and not _es(x, 'bafle', 'bluetooth', 'port[aá]til')
+f_driv = lambda x: _par(x) and _es(x, r'^driver', r'^(super )?tweeter', r'^combo de 2 driver')
+f_rep = lambda x: _par(x) and _es(x, r'^repuesto', 'repuesto para driver', r'^divisor', r'^corneta')
+f_crio = lambda x: x['categoria'] == 'Instrumentos' and _es(x, r'^guitarra (cl[aá]sica|criolla)')
+f_acgui = lambda x: x['categoria'] == 'Instrumentos' and _es(x, 'hetfield', 'afinador', 'capodastro', 'banquito', 'atril', r'soporte.*guitarra') and not _es(x, 'huevos', 'maraca')
+f_cuer = lambda x: x['categoria'] == 'Instrumentos' and _es(x, r'^cuerdas.*(criolla|cl[aá]sica|nailon|nylon)', r'^encord.*(criolla|cl[aá]sica|nailon|nylon)')
+f_negra = lambda x: _ilu(x) and _es(x, 'luz negra', r'cosmo uv', r'ultravioleta')
+f_uvc = lambda x: _ilu(x) and _es(x, r'\buv\b') and not _es(x, 'luz negra', 'cosmo uv', 'cabezal', 'gressor')
 USOS = [
  dict(u='luces-para-fiestas-mendoza', t='Luces para fiestas en Mendoza', d='Luces LED, láser, bola espejada y máquinas de humo para cumpleaños, 15 y casamientos. Asesoramiento en el centro de Mendoza y envíos a todo el país.',
   l='Para que una fiesta se vea bien no hace falta comprar todo. Con dos o cuatro tachos de color, un efecto y un poco de humo ya cambia el ambiente. Acá te contamos por dónde empezar.',
@@ -87,6 +101,36 @@ USOS = [
      ('Auriculares', 'Para grabar sin que el sonido se meta en el micrófono, conviene que sean cerrados.', f_aur)],
   q=[('¿Sirve un micrófono USB?', 'Para podcast, clases y streaming, sí: va directo a la computadora, sin placa.'),
      ('¿Condenser o dinámico?', 'Si tu pieza es silenciosa, condenser. Si hay mucho ruido o eco, un dinámico cerca de la boca suele dar mejor resultado.')]),
+ dict(u='conectores-y-cables-de-audio-mendoza', t='Conectores y cables de audio en Mendoza', d='Fichas Neutrik, XLR, Speakon, plug, cables de micrófono, DMX y bafle en el centro de Mendoza. Envíos a todo el país.',
+  l='Casi todas las fallas de un evento terminan siendo un cable o una ficha. Acá tenés los más usados, armados o para soldar, con precio y stock.',
+  g=[('Cables de micrófono y DMX', 'Con fichas XLR (canon). Al ser balanceados, aguantan tiradas largas sin meter ruido.', f_xlr, 8),
+     ('Fichas y conectores para armar', 'Si ya tenés el cable, cambiás solo la ficha.', f_fxlr, 8),
+     ('Cables Speakon para bafles', 'Van de la potencia al bafle pasivo. Traban, así que no se salen con un tirón.', f_spk),
+     ('Cables RCA, plug y miniplug', 'Para conectar celular, computadora, consola o bandeja.', f_rca, 8),
+     ('Conectores BNC, UHF, SMA y TNC', 'Para antenas, radio y video.', f_rf, 8)],
+  q=[('¿Sirve un cable de micrófono para las luces DMX?', 'En tramos cortos muchas veces funciona, porque la ficha es la misma. Para instalaciones largas conviene cable DMX, que está hecho para esa señal.'),
+     ('¿Puedo usar un cable de instrumento para un bafle pasivo?', 'No conviene: es finito para esa potencia y se puede calentar. Para bafles va cable de parlante.')]),
+ dict(u='woofers-y-drivers-mendoza', t='Woofers, drivers y repuestos de parlantes en Mendoza', d='Woofers de 8 a 18 pulgadas, drivers, tweeters, repuestos y divisores de frecuencia: JBL Selenium, Leea, Jahro, Tecshow. Envíos a todo el país.',
+  l='Si se quemó un parlante, no hace falta tirar el bafle. Mirá en la etiqueta del que tenés tres datos: medida, impedancia (ohms) y potencia RMS.',
+  g=[('Woofers', 'Son los que hacen los graves. El reemplazo tiene que ser de la misma medida y los mismos ohms.', f_woof, 12),
+     ('Drivers y tweeters', 'Hacen los agudos. En los drivers, fijate también si van con rosca o con tornillos.', f_driv, 8),
+     ('Repuestos, cornetas y divisores', 'A veces alcanza con cambiar el diafragma y no todo el driver.', f_rep, 8)],
+  q=[('¿Qué pasa si pongo un parlante de otra impedancia?', 'Si tiene menos ohms, le exige más al amplificador y lo puede quemar. Lo seguro es poner los mismos ohms que tenía.'),
+     ('¿Cómo sé cuál me sirve?', 'Mandanos una foto de la etiqueta del parlante roto por WhatsApp y te decimos cuál lo reemplaza.')]),
+ dict(u='guitarras-para-empezar-mendoza', t='Guitarras criollas para empezar en Mendoza', d='Guitarras criollas Gracia para aprender, afinadores, capodastros, cuerdas y accesorios. Retiro en el centro de Mendoza y envíos a todo el país.',
+  l='Para aprender, la criolla es la más elegida: las cuerdas de nailon son más blandas para los dedos y no necesita amplificador.',
+  g=[('Guitarras criollas', 'Las 4/4 son de tamaño adulto. Si es para un chico, contanos la edad y te decimos si le va bien de medida.', f_crio),
+     ('Lo que conviene sumar', 'El afinador es lo primero. Una guitarra desafinada le saca las ganas a cualquiera.', f_acgui),
+     ('Cuerdas para criolla', 'Nunca pongas cuerdas de acero en una criolla: la tensión puede dañarla. Para criolla van de nailon.', f_cuer)],
+  q=[('¿Cada cuánto se cambian las cuerdas?', 'Cuando suenan apagadas o les cuesta mantener la afinación. Si se practica seguido, cada unos meses.'),
+     ('¿Es un buen regalo de Reyes?', 'Sí, sobre todo si viene con afinador, así se puede empezar a tocar el mismo día.')]),
+ dict(u='luz-negra-fiesta-fluo-mendoza', t='Luz negra para fiestas flúo en Mendoza', d='Tachos y barras de luz negra UV para fiestas flúo, cumpleaños de 15 y egresados. Retiro en el centro de Mendoza y envíos a todo el país.',
+  l='La luz negra hace brillar todo lo blanco y lo flúo: remeras, pulseras, maquillaje y carteles. Cuanto más oscuro el lugar, mejor queda.',
+  g=[('Luz negra', 'Tachos y barras que dan solo luz UV. Ponelos apuntando a la pista, desde dos lados distintos.', f_negra),
+     ('Tachos de color que también tienen UV', 'Te sirven para la fiesta flúo y para cualquier otra. Son la compra más rendidora.', f_uvc),
+     ('Para completar', 'Un láser o efecto le da movimiento a la pista.', f_laser)],
+  q=[('¿Cuántas luces necesito?', 'Para un living o quincho alcanzan dos. En un salón, repartí cuatro o más para que no queden zonas apagadas.'),
+     ('¿Es peligrosa la luz negra?', 'No hay que mirarla fijo de cerca. Colgala por arriba de la altura de los ojos, como cualquier luz fuerte.')]),
 ]
 CSS2 = CSS + """.ent{font-size:18px;max-width:70ch}.uso h2{margin-bottom:4px}.uso .sub{margin:0 0 12px;max-width:75ch}.rel.r4{grid-template-columns:repeat(4,minmax(0,1fr))}.cta{background:#1d1a30;color:#fff;border-radius:14px;padding:22px;margin:32px 0}.cta p{margin:0 0 4px}.cta .b{max-width:340px}.otros{display:flex;flex-wrap:wrap;gap:10px}.otros a{background:#fff;border-radius:20px;padding:9px 16px;text-decoration:none}@media(max-width:820px){.rel.r4{grid-template-columns:repeat(2,minmax(0,1fr))}.cta .b{max-width:none}}"""
 def _elige(f, usados, n=4):
@@ -101,8 +145,8 @@ def _elige(f, usados, n=4):
     usados.update(x['sku'] for x in out); return out
 for U in USOS:
     us, H, items = set(), '', []
-    for h, p, f in U['g']:
-        s = _elige(f, us)
+    for h, p, f, *n in U['g']:
+        s = _elige(f, us, *n)
         if not s: continue
         items += s
         H += f'<h2>{E(h)}</h2><p class="sub">{E(p)}</p><div class="rel r4">' + ''.join(f'<a href="/p/{SLUG[y["sku"]]}/"><img src="{E(re.split(r"[ ,]+", y["imagenes"].strip())[0])}" alt="{E(y["nombre"])}" loading="lazy"><span>{E(y["nombre"])}</span><b>{precio(float(y["precio"]))}</b></a>' for y in s) + '</div>'
