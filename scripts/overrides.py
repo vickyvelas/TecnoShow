@@ -23,6 +23,29 @@ from promos_precio import corregir
 for sku, nombre, antes, ahora, promo in corregir(C, json.load(open(os.path.join(PUB, 'promos.json'))), PRECIO_ML):
     print(f'OJO promo más cara que la web: {nombre} ({sku}): {antes} -> {ahora} (promo {promo})')
 
+# --- Precio web (regla de Victoria, 29/12): nunca menos que Mercado Libre; si la web ya estaba más cara, queda la web.
+# Transferencia/efectivo: el cliente paga 7% menos que ese precio. Para mostrar un 10% OFF que sea real,
+# el precio de lista se sube a precio*0.93/0.90 (terminado en 999) y la transferencia es lista*0.90.
+# Si a mano se cargó precio_transferencia (desde /masteredit), se respeta tal cual.
+def _n(v):
+    try: return int(float(re.sub(r'[^\d.]', '', str(v)) or 0))
+    except ValueError: return 0
+import re
+subidos = 0
+for x in C:
+    pw, ml = _n(x.get("precio")), _n(PRECIO_ML.get(x["sku"]))
+    base = max(pw, ml)
+    if not base: continue
+    if base > pw: subidos += 1
+    if _n(x.get('precio_transferencia')):
+        x['precio'] = str(base)
+    else:
+        x['precio'] = str(-(-base * 93 // 90000) * 1000 - 1)
+    x['ajustado'] = '1'
+    if _n(x.get('precio_anterior')) <= _n(x['precio']): x['precio_anterior'] = ''
+print(subidos, 'precios de la web subidos al de Mercado Libre')
+json.dump(C, open(p, 'w'), ensure_ascii=False)
+
 # --- Usados: se marcan solos por el título, más los que no lo dicen en el título ---
 import re
 USADOS = {'MLA4044653628'}  # Bandeja Pioneer PL-Z85

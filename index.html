@@ -1365,6 +1365,8 @@ function aItem(f,i){
   const o={id:g("sku")||("prod-"+i),t,p:num(g("precio")),a:g("agotado")?0:hayStock(g("stock"))};if(g("agotado"))o.ag=1;if(/^usad/i.test(g("condicion"))||/\busad[oa]s?\b/i.test(t))o.us=1;
   const pp=num(g("precio_anterior"));if(pp>o.p&&o.p)o.pp=pp;
   const pt=num(g("precio_transferencia"));if(pt&&o.p&&pt<o.p)o.pt=pt;
+  // productos que no vienen de Mercado Libre: misma regla que scripts/overrides.py (lista = precio*0.93/0.90, transferencia 10% de la lista)
+  if(o.p&&!o.pt&&!g("ajustado"))o.p=Math.ceil(o.p*0.93/0.9/1000)*1000-1;
   o.of=/^(s|x|1|oferta)/i.test(norm(g("oferta")))||!!o.pp?1:0;
   // Ofertas: se les bajó 20%; si no está cargado el precio anterior, se calcula
   if(o.of&&!o.pp&&o.p)o.pp=Math.round(o.p/0.8);
