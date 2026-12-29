@@ -953,7 +953,7 @@ function destacados(){
   const RG=/auricular|parlante|bluetooth|micr[oó]fono|l[aá]ser|controlador|karaoke|giradisco|bandeja|bola|esfera|efecto|humo|burbuj|placa de audio|teclado|guitarra|ukelele|luz|led/i,NO=/cable|ficha|adaptador|soporte|repuesto|funda|bolso|valija|rack|driver|tweeter|parche|cuerda|fuente|l[ií]quido/i;
   const rg=new Date()<new Date("2027-01-07")?uno(P.filter(p=>p.a&&p.p&&p.p<=400000&&RG.test(p.t)&&!NO.test(p.t)).sort((a,b)=>(b.s||0)-(a.s||0)||b.p-a.p)).slice(0,16):[];
   const rgb=[[50000,"Hasta $50.000"],[150000,"Hasta $150.000"],[400000,"Hasta $400.000"]].map(([v,l])=>`<button class="vermas" onclick="st.max=${v};st.min=null;st.page=1;renderList();scrollTo(0,0)">${l}</button>`).join(" ");
-  return segs+mk+fila("🎁 Regalos para Navidad y Reyes",rg," "+rgb)+fila("🔥 Ofertas",uno(of),` <button class="vermas" onclick="document.querySelector('#cats .ofertas').click()">Ver todas</button>`)+fila("Marketplace de TecnoShow",uno(P.filter(p=>p.us&&p.a&&p.p).sort((a,b)=>b.p-a.p)),` <button class="vermas" data-u="1">Ver todos</button>`)+fila("Equipos destacados",uno(fu))+`<h2 class="todos">Todos los productos</h2>`;
+  return segs+mk+fila("🎁 Regalos para Reyes",rg," "+rgb)+fila("🔥 Ofertas",uno(of),` <button class="vermas" onclick="document.querySelector('#cats .ofertas').click()">Ver todas</button>`)+fila("Marketplace de TecnoShow",uno(P.filter(p=>p.us&&p.a&&p.p).sort((a,b)=>b.p-a.p)),` <button class="vermas" data-u="1">Ver todos</button>`)+fila("Equipos destacados",uno(fu))+`<h2 class="todos">Todos los productos</h2>`;
 }
 function renderList(){
   document.querySelector("main .wrap").classList.remove("solo");
