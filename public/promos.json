@@ -1685,5 +1685,98 @@
   ],
   "precio": 4299999,
   "titulo": "Yamaha DM3"
+ },
+ {
+  "img": "/promos/167-pioneer-xdj-xz-controlador-dj.jpg",
+  "mini": "/promos/167-pioneer-xdj-xz-controlador-dj-mini.jpg",
+  "productos": [
+   "MLA4239937564"
+  ],
+  "precio": 4999999,
+  "titulo": "Pioneer DJ XDJ-XZ"
+ },
+ {
+  "img": "/promos/168-midas-mr18-mixer-digital.jpg",
+  "mini": "/promos/168-midas-mr18-mixer-digital-mini.jpg",
+  "productos": [
+   "MLA2307316988"
+  ],
+  "precio": 2199999,
+  "titulo": "Midas MR18 M Air"
+ },
+ {
+  "img": "/promos/169-acme-zoom-led-300zs-wash.jpg",
+  "mini": "/promos/169-acme-zoom-led-300zs-wash-mini.jpg",
+  "productos": [
+   "MLA1829948633"
+  ],
+  "precio": 599999,
+  "titulo": "Acme Zoom LED-300ZS"
+ },
+ {
+  "img": "/promos/170-gbr-laser-tornado-3w.jpg",
+  "mini": "/promos/170-gbr-laser-tornado-3w-mini.jpg",
+  "productos": [
+   "MLA3164492660"
+  ],
+  "precio": 699999,
+  "titulo": "GBR Láser Tornado 3W",
+  "video": "/promos/170-gbr-laser-tornado-3w.mp4"
+ },
+ {
+  "img": "/promos/171-focusrite-scarlett-8i6-3gen.jpg",
+  "mini": "/promos/171-focusrite-scarlett-8i6-3gen-mini.jpg",
+  "productos": [
+   "MLA907129173"
+  ],
+  "precio": 659999,
+  "titulo": "Focusrite Scarlett 8i6"
+ },
+ {
+  "img": "/promos/172-skp-drum-7-microfonos-bateria.jpg",
+  "mini": "/promos/172-skp-drum-7-microfonos-bateria-mini.jpg",
+  "productos": [
+   "MLA1746983219"
+  ],
+  "precio": 699999,
+  "titulo": "SKP Drum 7",
+  "video": "/promos/172-skp-drum-7-microfonos-bateria.mp4"
+ },
+ {
+  "img": "/promos/173-behringer-b1-condensador.jpg",
+  "mini": "/promos/173-behringer-b1-condensador-mini.jpg",
+  "productos": [
+   "MLA1546878010"
+  ],
+  "precio": 299999,
+  "titulo": "Behringer B-1"
+ },
+ {
+  "img": "/promos/174-behringer-xenyx-1204usb.jpg",
+  "mini": "/promos/174-behringer-xenyx-1204usb-mini.jpg",
+  "productos": [
+   "MLA3190793302"
+  ],
+  "precio": 599999,
+  "titulo": "Behringer Xenyx 1204USB"
+ },
+ {
+  "img": "/promos/175-gbr-led-gem-6-brazos.jpg",
+  "mini": "/promos/175-gbr-led-gem-6-brazos-mini.jpg",
+  "productos": [
+   "MLA2710630452"
+  ],
+  "precio": 499999,
+  "titulo": "GBR Led Gem 6 brazos",
+  "video": "/promos/175-gbr-led-gem-6-brazos.mp4"
+ },
+ {
+  "img": "/promos/176-gbr-moving-led-600-60w.jpg",
+  "mini": "/promos/176-gbr-moving-led-600-60w-mini.jpg",
+  "productos": [
+   "MLA1432342654"
+  ],
+  "precio": 359999,
+  "titulo": "GBR Moving LED 600"
  }
 ]
