@@ -1258,7 +1258,7 @@ document.addEventListener("keydown",e=>{if($("#rv").hidden){if($("#rpF")&&!/INPU
 
 function infoProd(p,extra){
   const fotos=(p.ph||[]).slice(0,6);const d=(p.d||"").replace(/\s+/g," ").trim();
-  const wa=`https://wa.me/5492614189999?text=${encodeURIComponent("Hola TecnoShow! Vi el video de: "+p.t+" ("+p.id+")")}`;
+  const wa=`https://wa.me/5492614189999?text=${encodeURIComponent("Hola TecnoShow! Vi el video de: "+p.t+" (Cód. "+(SKUV[p.id]||p.id)+")")}`;
   return `<div class="ip">${extra||""}
    ${fotos.length?`<div class="ip-fotos"><img class="ip-main" src="${fotos[0]}" alt="${esc(p.t)}"><div class="ip-th">${fotos.map((f,k)=>`<img src="${f}" alt="" data-ipk="${k}"${k?"":' class="on"'}>`).join("")}</div></div>`:""}
    <b class="ip-t">${esc(p.t)}</b>
