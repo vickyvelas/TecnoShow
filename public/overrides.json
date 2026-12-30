@@ -520,9 +520,10 @@
   "editado": "2026-12-23T15:27:52.251Z"
  },
  "MLA4049204762": {
-  "precio": "799999",
+  "precio": "888999",
   "editado": "2026-12-23T15:27:52.251Z",
-  "precio_fijo": "1"
+  "precio_fijo": "1",
+  "precio_transferencia": "799999"
  },
  "MLA1655077038": {
   "precio": "329999",
