@@ -486,7 +486,7 @@
   "productos": [
    "MLA4049204762"
   ],
-  "precio": 499999,
+  "precio": 799999,
   "titulo": "Tecshow Sparta XL – Promo Reyes"
  },
  {
@@ -877,15 +877,6 @@
   "titulo": "Behringer Powerplay P1 – TecnoPromo"
  },
  {
-  "img": "/promos/77-gbr-led-gem.jpg",
-  "mini": "/promos/77-gbr-led-gem-mini.jpg",
-  "productos": [
-   "MLA2710630452"
-  ],
-  "precio": 439999,
-  "titulo": "Led Gem GBR – TecnoPromo"
- },
- {
   "img": "/promos/78-gbr-agressor-led.jpg",
   "mini": "/promos/78-gbr-agressor-led-mini.jpg",
   "productos": [
@@ -934,15 +925,6 @@
   ],
   "precio": 249999,
   "titulo": "Barra Led Washer Pro 40 Led Pixel GBR – TecnoPromo"
- },
- {
-  "img": "/promos/84-gbr-led-gem-fidelizado.jpg",
-  "mini": "/promos/84-gbr-led-gem-fidelizado-mini.jpg",
-  "productos": [
-   "MLA2710630452"
-  ],
-  "precio": 399999,
-  "titulo": "Led Gem GBR (precio fidelizado $369.999) – TecnoPromo"
  },
  {
   "img": "/promos/85-gbr-wash-led-6.jpg",
