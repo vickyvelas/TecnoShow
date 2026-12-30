@@ -112,7 +112,7 @@ for x in cat:
     ld['offers']['itemCondition'] = 'https://schema.org/' + ('UsedCondition' if usado else 'NewCondition')
     if x.get('marca'): ld['brand'] = {"@type": "Brand", "name": x['marca']}
     rel = relacionados(x)
-    msg = urllib.request.quote(f"Hola TecnoShow! Quería consultar por: {x['nombre']} ({x['sku']})")
+    msg = urllib.request.quote(f"Hola TecnoShow! Quería consultar por: {x['nombre']} (Cód. {SKUV.get(x['sku']) or x['sku']})")
     page = f"""<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(x['nombre'])} | TecnoShow Mendoza</title><meta name="description" content="{E(corta)}">
 <link rel="canonical" href="{SITE}/p/{s}/"><meta property="og:title" content="{E(x['nombre'])}"><meta property="og:image" content="{E(imgs[0] if imgs else SITE + '/logo.png')}">

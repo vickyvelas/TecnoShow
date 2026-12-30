@@ -1016,7 +1016,7 @@ function renderProduct(id){
     else show(0)};
   $("#strip").hidden=true;
   const rel=P.filter(x=>x.sc===p.sc&&x.id!==p.id&&(x.a||!st.stock)).sort((a,b)=>(b.a-a.a)||((b.s||0)-(a.s||0))).slice(0,6);
-  const msg=encodeURIComponent(p.a&&p.p?`Hola TecnoShow! Quiero comprar con el 10% OFF por transferencia: ${p.t} (${p.id})`:`Hola TecnoShow! Quería consultar por: ${p.t} (${p.id})`);
+  const msg=encodeURIComponent(p.a&&p.p?`Hola TecnoShow! Quiero comprar con el 10% OFF por transferencia: ${p.t} (Cód. ${SKUV[p.id]||p.id})`:`Hola TecnoShow! Quería consultar por: ${p.t} (Cód. ${SKUV[p.id]||p.id})`);
   const specs=(p.at||[]);
   const half=Math.ceil(specs.length/2);
   const tbl=rows=>`<table><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</tbody></table>`;
