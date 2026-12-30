@@ -1788,5 +1788,77 @@
   ],
   "precio": 999999,
   "titulo": "Combo Reyes: Pioneer DDJ-FLX4 + auricular HDJ-CUE1"
+ },
+ {
+  "img": "/promos/177-behringer-xenyx-802s-mixer-usb.jpg",
+  "mini": "/promos/177-behringer-xenyx-802s-mixer-usb-mini.jpg",
+  "productos": [
+   "MLA4373697946"
+  ],
+  "precio": 269999,
+  "titulo": "Behringer Xenyx 802S"
+ },
+ {
+  "img": "/promos/178-behringer-x-air-xr18-consola-digital.jpg",
+  "mini": "/promos/178-behringer-x-air-xr18-consola-digital-mini.jpg",
+  "productos": [
+   "MLA818052808"
+  ],
+  "precio": 1299999,
+  "titulo": "Behringer X Air XR18"
+ },
+ {
+  "img": "/promos/179-gbr-galaxy-600-efecto-3-en-1.jpg",
+  "mini": "/promos/179-gbr-galaxy-600-efecto-3-en-1-mini.jpg",
+  "productos": [
+   "MLA1371064714"
+  ],
+  "precio": 549999,
+  "titulo": "GBR Galaxy 600"
+ },
+ {
+  "img": "/promos/180-gbr-spiro-led-beam-6-en-1.jpg",
+  "mini": "/promos/180-gbr-spiro-led-beam-6-en-1-mini.jpg",
+  "productos": [
+   "MLA3823227624"
+  ],
+  "precio": 349999,
+  "titulo": "GBR Spiro Led"
+ },
+ {
+  "img": "/promos/181-gbr-octobeam-barra-led-movil.jpg",
+  "mini": "/promos/181-gbr-octobeam-barra-led-movil-mini.jpg",
+  "productos": [
+   "MLA3690635480"
+  ],
+  "precio": 499999,
+  "titulo": "GBR Octobeam RGBW"
+ },
+ {
+  "img": "/promos/183-lexsen-lex87-microfono-condenser.jpg",
+  "mini": "/promos/183-lexsen-lex87-microfono-condenser-mini.jpg",
+  "productos": [
+   "MLA4209579000"
+  ],
+  "precio": 99999,
+  "titulo": "Lexsen LEX87"
+ },
+ {
+  "img": "/promos/185-gbr-array-700-plus-monitor-activo.jpg",
+  "mini": "/promos/185-gbr-array-700-plus-monitor-activo-mini.jpg",
+  "productos": [
+   "MLA4073829424"
+  ],
+  "precio": 899999,
+  "titulo": "GBR Array 700 Plus"
+ },
+ {
+  "img": "/promos/186-behringer-voice-studio-kit-grabacion.jpg",
+  "mini": "/promos/186-behringer-voice-studio-kit-grabacion-mini.jpg",
+  "productos": [
+   "MLA1341549518"
+  ],
+  "precio": 349999,
+  "titulo": "Behringer Voice Studio"
  }
 ]
