@@ -9,7 +9,7 @@ PRECIO_ML = {x['sku']: x.get('precio') for x in C}
 for x in C:
     o = OV.get(x['sku'])
     if not o: continue
-    for k in ('nombre', 'precio', 'precio_anterior', 'precio_transferencia', 'stock', 'descripcion', 'imagenes'):
+    for k in ('nombre', 'precio', 'precio_anterior', 'precio_transferencia', 'precio_fijo', 'stock', 'descripcion', 'imagenes'):
         if k in o and o[k] not in (None, ''): x[k] = o[k]
     if o.get('stock') == 'No': x['agotado'] = 'Sí'  # agotado a mano: le gana también a la planilla
     # agotado 'ml': agotado mientras Mercado Libre no lo tenga activo; cuando vuelve a ML, vuelve solo a la web
@@ -44,6 +44,8 @@ for x in C:
     pw, ml = _n(x.get("precio")), _n(PRECIO_ML.get(x["sku"]))
     base = max(pw, ml)
     if not base: continue
+    if x.get('precio_fijo'):  # precio que Victoria fijó a mano: se respeta tal cual
+        x['ajustado'] = '1'; continue
     if base > pw: subidos += 1
     if _n(x.get('precio_transferencia')):
         x['precio'] = str(base)
