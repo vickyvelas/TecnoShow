@@ -1842,5 +1842,95 @@
   ],
   "precio": 349999,
   "titulo": "Behringer Voice Studio"
+ },
+ {
+  "img": "/promos/187-behringer-xenyx-502s-consola-5-canales.jpg",
+  "mini": "/promos/187-behringer-xenyx-502s-consola-5-canales-mini.jpg",
+  "productos": [
+   "MLA3189350482"
+  ],
+  "precio": 189999,
+  "titulo": "Behringer Xenyx 502S"
+ },
+ {
+  "img": "/promos/188-behringer-um2-placa-de-sonido-usb.jpg",
+  "mini": "/promos/188-behringer-um2-placa-de-sonido-usb-mini.jpg",
+  "productos": [
+   "MLA3472947648"
+  ],
+  "precio": 119999,
+  "titulo": "Behringer U-Phoria UM2"
+ },
+ {
+  "img": "/promos/189-gbr-pin-spot-led-par36-rgbw.jpg",
+  "mini": "/promos/189-gbr-pin-spot-led-par36-rgbw-mini.jpg",
+  "productos": [
+   "MLA2348906443"
+  ],
+  "precio": 89999,
+  "titulo": "GBR Pin Spot Par36"
+ },
+ {
+  "img": "/promos/190-gbr-beam-led-pro-cabezal-movil-200w.jpg",
+  "mini": "/promos/190-gbr-beam-led-pro-cabezal-movil-200w-mini.jpg",
+  "productos": [
+   "MLA3914952850"
+  ],
+  "precio": 350000,
+  "titulo": "GBR Beam LED Pro"
+ },
+ {
+  "img": "/promos/191-apogee-u-beta-microfono-dinamico.jpg",
+  "mini": "/promos/191-apogee-u-beta-microfono-dinamico-mini.jpg",
+  "productos": [
+   "MLA1876099672"
+  ],
+  "precio": 24999,
+  "titulo": "Apogee U-Beta"
+ },
+ {
+  "img": "/promos/192-lexsen-2h2-microfonos-inalambricos-de-mano.jpg",
+  "mini": "/promos/192-lexsen-2h2-microfonos-inalambricos-de-mano-mini.jpg",
+  "productos": [
+   "MLA1491209855"
+  ],
+  "precio": 129999,
+  "titulo": "Lexsen 2H2"
+ },
+ {
+  "img": "/promos/193-ciclos-bt2115-bafle-amplificado-15.jpg",
+  "mini": "/promos/193-ciclos-bt2115-bafle-amplificado-15-mini.jpg",
+  "productos": [
+   "MLA1374596523"
+  ],
+  "precio": 499999,
+  "titulo": "Ciclos BT2115"
+ },
+ {
+  "img": "/promos/194-apogee-im22-interfaz-de-audio-usb.jpg",
+  "mini": "/promos/194-apogee-im22-interfaz-de-audio-usb-mini.jpg",
+  "productos": [
+   "MLA1655076982"
+  ],
+  "precio": 159999,
+  "titulo": "Apogee iM22"
+ },
+ {
+  "img": "/promos/195-lexsen-lxa-600-amplificador-de-potencia.jpg",
+  "mini": "/promos/195-lexsen-lxa-600-amplificador-de-potencia-mini.jpg",
+  "productos": [
+   "MLA679143399"
+  ],
+  "precio": 499999,
+  "titulo": "Lexsen LXA-600"
+ },
+ {
+  "img": "/promos/196-jbl-selenium-10pw-pro-woofer-10.jpg",
+  "mini": "/promos/196-jbl-selenium-10pw-pro-woofer-10-mini.jpg",
+  "productos": [
+   "MLA1540562492"
+  ],
+  "precio": 199999,
+  "titulo": "JBL Selenium 10PW Pro"
  }
 ]
